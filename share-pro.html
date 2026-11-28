@@ -1283,6 +1283,15 @@ html[data-theme="dark"] .shopGrp td{background:#2a211a}
 .examRow span{flex:1;min-width:0;color:var(--ink);word-break:keep-all}
 .examPts{margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.75;color:var(--ink2)}
 .examPts li{margin:3px 0}
+.examChk li b,.examWarn li b{color:var(--accent2)}
+.examWarn li b{color:#b23b2e}
+html[data-theme="dark"] .examWarn li b{color:#ff9d8a}
+/* 이론 파트 실물 사진 갤러리 */
+.thGal{margin:8px 0 14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.thGal figure{background:var(--surface2)}
+.thGal img{height:160px}
+.thGal figcaption{padding:5px 7px 6px;font-size:10.5px;line-height:1.45;color:var(--muted)}
+.thGal figcaption b{color:var(--accent);margin-right:4px}
 .mbody ul.examPts,.mbody ol{padding-left:19px}
 .tblWrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 html[data-theme="dark"] .xcToggle[aria-expanded="true"]{background:#2a211a}
@@ -1893,6 +1902,8 @@ DB.push(
   tags:['반죽법','버터','파운드','쿠키','기능사'],
   summary:'버터와 설탕을 크림 상태로 만들어 공기를 포집한 뒤 계란을 조금씩 넣고 가루를 섞는 가장 기본적인 반죽형 제법. 부피감이 목표다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thc1" alt="버터 크림화" loading="lazy"><figcaption><b>1</b>크림화가 끝난 버터·설탕 — 색이 밝아지고 부피가 늘었다</figcaption></figure><figure><img data-photo="thc2" alt="커들링 분리 반죽" loading="lazy"><figcaption><b>2</b>커들링 — 계란을 한 번에 넣어 유화가 깨진 상태</figcaption></figure></div>
+  
   <h4>원리</h4>
   <p>버터 결정 사이에 설탕 입자가 박히고, 휘저으면서 결정이 깨지고 공기가 그 자리에 남는다. 이렇게 포집된 공기는 오븐에서 열팽창하고, 베이킹파우더가 만든 가스와 함께 부피를 만든다. 설탕은 단순한 감미료가 아니라 <strong>공기를 가두는 골격</strong>이므로, 크림화가 덜 되면 같은 배합에서도 부피가 10~20% 줄어든다.</p>
   <h4>공정</h4>
@@ -1911,7 +1922,8 @@ DB.push(
     <tr><td>완성 반죽</td><td>20~23°C</td><td>주걱으로 떠서 천천히 끊겨 흐름</td></tr>
   </table>
   <h4>분리되었을 때</h4>
-  <p>계란을 급하게 넣어 반죽이 몽글몽글 갈라지면, 볼을 <strong>35~40°C 물에 잠깐 담가</strong> 저어 주거나 체친 가루 한 숟가락을 넣어 다시 유화시킨다. 분리된 채로 구우면 기름이 흘러나오고 결이 거칠어진다.</p>`,
+  <p>계란을 급하게 넣어 반죽이 몽글몽글 갈라지면, 볼을 <strong>35~40°C 물에 잠깐 담가</strong> 저어 주거나 체친 가루 한 숟가락을 넣어 다시 유화시킨다. 분리된 채로 구우면 기름이 흘러나오고 결이 거칠어진다.</p><h4>커들링 원인과 복구</h4><div class="tblWrap"><table class="wTbl"><tr><th>원인</th><th>증상</th><th>복구</th></tr><tr><td>계란·액체가 차갑다</td><td>반죽이 갈라지고 물이 분리</td><td>볼을 40℃ 중탕에 10초 두고 따뜻한 계란을 소량씩</td></tr><tr><td>한 번에 많은 계란</td><td>덩어리가 지고 매끈하지 않음</td><td>가루 1큰술을 넣어 유화 후 계란을 나눠</td></tr><tr><td>버터 과열(25℃ 이상)</td><td>반죽이 흐르고 공기가 빠짐</td><td>15~18℃로 식힌 뒤 다시 크림화</td></tr><tr><td>너무 빠른 고속 혼합</td><td>거품이 크고 결이 거침</td><td>중속으로 바꾸고 볼을 긁어 내리며</td></tr></table></div><h4>크림화 온도·시간</h4><div class="tblWrap"><table class="wTbl"><tr><th>버터 품온</th><th>시간(중속)</th><th>부피</th><th>판단</th></tr><tr><td>16~18℃</td><td>5~7분</td><td>1.3~1.5배</td><td>단단해 시간이 더 든다</td></tr><tr><td>19~21℃</td><td>3~5분</td><td>1.5~2배</td><td>가장 안정적</td></tr><tr><td>23℃ 이상</td><td>2~3분</td><td>1.2배</td><td>공기가 빠져 부피가 안 난다</td></tr></table></div><p class="note">커들링은 <b>실패가 아니라 상태</b>다. 온도만 맞추면 대부분 되살아난다. 다만 이미 분리된 채로 구우면 단면이 거칠고 부피가 작다.</p>
+  <!--p3add-->`,
   tips:[
     '설탕을 여러 번 나눠 넣으면 공기 포집이 더 좋아진다(입자가 버터에 박히는 면적이 늘어남).',
     '가루를 넣은 뒤에는 믹서를 쓰지 말고 주걱으로 횟수를 세어 섞는다. 글루텐이 서면 파운드가 뻣뻣해진다.',
@@ -2082,6 +2094,8 @@ DB.push(
   tags:['머랭','난백','설탕','기포'],
   summary:'난백 거품에 설탕을 어떻게 넣고 열을 가하느냐에 따라 프렌치·스위스·이탈리안으로 나뉜다. 안정성과 용도가 다르다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thm1" alt="머랭 부드러운 봉우리" loading="lazy"><figcaption><b>1</b>부드러운 봉우리(소프트피크) — 봉우리가 휘고 광택이 있다</figcaption></figure><figure><img data-photo="thm2" alt="머랭 단단한 봉우리" loading="lazy"><figcaption><b>2</b>단단한 봉우리(스티프피크) — 봉우리가 서고 각이 진다</figcaption></figure><figure><img data-photo="thm3" alt="머랭 오버휩" loading="lazy"><figcaption><b>3</b>오버휩 — 거품이 거칠어지고 물이 분리된다</figcaption></figure></div>
+  
   <h4>기포의 원리</h4>
   <p>난백 단백질(오발부민·오보트랜스페린)은 휘저으면 풀려 공기-물 계면에 막을 만든다. 설탕은 이 막의 점도를 높여 기포가 터지지 않게 잡아 준다. 그래서 설탕을 한 번에 넣으면 기포가 늦게 올라가고, 나눠 넣으면 빠르지만 거칠다. 산(레몬즙·주석산)은 단백질을 안정화해 과휘핑을 늦춘다.</p>
   <h4>세 가지 비교</h4>
@@ -2111,7 +2125,8 @@ DB.push(
     <li><strong>분리(과휘핑)</strong>: 광택이 사라지고 물이 나오면 이미 늦다. 초기라면 난백 한 스푼을 넣고 저속으로 되살린다.</li>
     <li><strong>안 올라감</strong>: 볼·휘퍼의 유분, 난황 혼입, 차가운 계란(프렌치). 볼을 식초로 닦고 난백을 17~20°C로 맞춘다.</li>
     <li><strong>입자가 남음</strong>: 설탕이 덜 녹은 것. 스위스는 중탕 시간을, 이탈리안은 시럽 온도를 확인한다.</li>
-  </ul>`,
+  </ul><h4>머랭별 설탕 비율과 안정제</h4><div class="tblWrap"><table class="wTbl"><tr><th>종류</th><th>설탕(난백 100 기준)</th><th>열처리</th><th>안정제</th><th>실패 신호</th></tr><tr><td>프렌치</td><td>50~60</td><td>없음</td><td>레몬즙·주석산 0.3~0.5%</td><td>거품이 거칠고 물이 바닥에 고임</td></tr><tr><td>스위스</td><td>100</td><td>중탕 50~65℃</td><td>없음(열로 살균)</td><td>설탕 입자가 남아 자갈 소리</td></tr><tr><td>이탈리안</td><td>100 + 물 30</td><td>시럽 114~118℃</td><td>없음(시럽이 익힘)</td><td>시럽이 굳어 실처럼 안 떨어짐</td></tr></table></div><h4>오버휩 신호와 복구</h4><ul><li><b>신호</b>: 광택이 사라지고 거품이 거칠어지며, 볼 바닥에 물이 고인다. 주걱으로 떠서 덩어리로 떨어진다.</li><li><b>복구</b>: 새 흰자 1/4 분량을 부드럽게 휘핑해 섞거나, 설탕 1작은술을 넣고 저속으로 10~20초만 돌린다. 이미 물이 분리된 머랭은 구워도 부피가 돌아오지 않는다.</li><li>마카롱은 오버휩 머랭을 쓰면 꼬끄가 갈라지고 속이 비지 않는다. 단단한 피크에서 <b>멈추는 타이밍</b>이 핵심.</li></ul>
+  <!--p3add-->`,
   tips:[
     '거품은 처음엔 중속, 마지막엔 저속으로 정리해야 기포가 균일하고 안정적이다.',
     '머랭은 만든 뒤 바로 쓰는 것이 좋다. 10분 이상 두면 물이 빠져 분리되기 시작한다.',
@@ -2151,6 +2166,8 @@ DB.push(
   tags:['제누와즈','공립법','시트','시럽'],
   summary:'전란을 거품 내 만드는 기본 시트. 탄력 있는 기포와 촉촉한 식감으로 생일 케이크·롤·무스 케이크의 바탕이 된다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thg1" alt="제누와즈 반죽" loading="lazy"><figcaption><b>1</b>전란을 중탕으로 데워 거품을 올린 제누와즈 반죽</figcaption></figure><figure><img data-photo="thg2" alt="제누와즈 케이크" loading="lazy"><figcaption><b>2</b>완성된 제누와즈 — 결이 고르고 높이가 일정하다</figcaption></figure></div>
+  
   <h4>구조</h4>
   <p>제누와즈는 계란 기포가 유일한 팽창원이다(팽창제를 넣지 않는 배합도 많다). 기포벽은 계란 단백질과 전분 입자가 함께 만든다. 그래서 <strong>거품의 질</strong>이 곧 시트의 질이다.</p>
   <h4>배합과 공정</h4>
@@ -2170,7 +2187,8 @@ DB.push(
   <h4>시럽(임비비시옹)</h4>
   <p>제누와즈는 지방이 적어 건조해지기 쉽다. 설탕 20~30% 시럽에 향료(바닐라·럼·시트러스)를 더해 <strong>시트 무게의 15~25%</strong>를 발라 준다. 시럽이 뜨거우면 시트가 뭉개지고, 차가우면 스며들지 않는다. 30~40°C가 적당하다.</p>
   <h4>보관</h4>
-  <p>구운 시트는 완전히 식힌 뒤 랩으로 밀봉해 냉동(-18°C) 보관한다. 사용 전 실온 해동하면 수분이 재분포해 오히려 촉촉해진다.</p>`,
+  <p>구운 시트는 완전히 식힌 뒤 랩으로 밀봉해 냉동(-18°C) 보관한다. 사용 전 실온 해동하면 수분이 재분포해 오히려 촉촉해진다.</p><h4>리본 테스트 3단계</h4><div class="tblWrap"><table class="wTbl"><tr><th>단계</th><th>주걱에서 흘린 반죽</th><th>판단</th><th>조치</th></tr><tr><td>부족</td><td>선이 즉시 사라지고 묽게 흐름</td><td>거품 부족</td><td>38~40℃ 중탕에서 1~2분 더 휘핑</td></tr><tr><td>적정</td><td>선이 2~3초 남았다가 천천히 사라짐</td><td>리본 상태</td><td>체친 가루를 넣고 폴딩</td></tr><tr><td>과다</td><td>덩어리로 뚝뚝 떨어지고 광택 없음</td><td>거품 과다·건조</td><td>가루를 먼저 조금 섞어 되살린다</td></tr></table></div><h4>비중·팬닝·굽기 기준</h4><div class="tblWrap"><table class="wTbl"><tr><th>항목</th><th>기준</th><th>벗어났을 때</th></tr><tr><td>반죽 비중</td><td>0.45~0.50</td><td>0.55 이상이면 무겁고 높이가 낮다</td></tr><tr><td>팬닝</td><td>팬 용적의 60~70%</td><td>넘치면 가운데가 꺼진다</td></tr><tr><td>굽기</td><td>180℃ 20~25분(얇은 시트 10~12분)</td><td>문을 일찍 열면 가라앉는다</td></tr><tr><td>완성 높이</td><td>3호(18cm) 기준 5cm 이상</td><td>3cm 이하면 거품 부족</td></tr></table></div><h4>실무 메모</h4><ul><li>버터를 넣은 반죽 일부를 먼저 떼어 섞은 뒤 되넣으면 버터가 가라앉지 않는다.</li><li>시럽은 30~40℃에서 붓는다. 뜨거우면 시트가 뭉개지고 차가우면 겉만 젖는다.</li></ul>
+  <!--p3add-->`,
   tips:[
     '시트를 자를 때는 칼을 앞뒤로 톱질하듯. 눌러 자르면 기포가 뭉개져 단면이 죽는다.',
     '시럽에 설탕만 쓰면 단맛이 겉돈다. 레몬즙이나 럼을 5~10% 넣으면 향이 산뜻해진다.',
@@ -2335,6 +2353,8 @@ DB.push(
   tags:['슈','호화법','슈크림','크랙클린'],
   summary:'물과 버터를 끓여 가루를 넣고 호화시킨 뒤 계란을 섞어 만드는 반죽. 수증기와 전분 골격으로 부풀며, 속은 비어 있다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="ths1" alt="슈 반죽 짜기" loading="lazy"><figcaption><b>1</b>짜기 좋은 농도의 슈 반죽 — 모양이 퍼지지 않고 서 있다</figcaption></figure><figure><img data-photo="ths2" alt="슈 완성" loading="lazy"><figcaption><b>2</b>완성된 슈 — 표면에 금이 가고 속이 비어 있다</figcaption></figure></div>
+  
   <h4>원리</h4>
   <p>끓는 액체에 밀가루를 넣으면 전분이 호화되어 물을 잡아둔 <strong>단단한 페이스트(panade)</strong>가 된다. 여기에 계란을 넣으면 반죽이 유연해지고, 오븐에서 수분이 수증기로 팽창하면서 껍질을 밀어 올린다. 냉각되면 전분·단백질 골격이 굳어 빈 속이 유지된다.</p>
   <h4>공정</h4>
@@ -2354,7 +2374,8 @@ DB.push(
   </table>
   <div class="note">계란은 무게로 재는 것이 정확하다. 같은 배합도 계란 크기에 따라 반죽 상태가 크게 달라진다.</div>
   <h4>변형</h4>
-  <p>크랙클린(슈 위에 얹는 쿠키 반죽), 슈크림(파티시에르+샹티이), 파리브레스트(아몬드 슈). 물을 전부 우유로 바꾸면 더 부드럽고 갈색이 진해진다.</p>`,
+  <p>크랙클린(슈 위에 얹는 쿠키 반죽), 슈크림(파티시에르+샹티이), 파리브레스트(아몬드 슈). 물을 전부 우유로 바꾸면 더 부드럽고 갈색이 진해진다.</p><h4>V자 테스트 — 계란 양 결정</h4><div class="tblWrap"><table class="wTbl"><tr><th>주걱에 떠서 흘린 모양</th><th>판단</th><th>조치</th></tr><tr><td>V자(4cm)가 유지되며 천천히 떨어짐</td><td>적정</td><td>바로 짜기</td></tr><tr><td>뚝 끊어지고 표면이 거칠다</td><td>계란 부족</td><td>계란 10g씩 추가</td></tr><tr><td>주르륵 흘러내려 V자가 안 생김</td><td>계란 과다</td><td>박력분 1작은술 넣고 30초 볶기</td></tr></table></div><h4>호화와 굽기 수치</h4><div class="tblWrap"><table class="wTbl"><tr><th>단계</th><th>기준</th><th>벗어났을 때</th></tr><tr><td>호화</td><td>가루 투입 후 75~80℃에서 1~2분</td><td>덜 익으면 속이 비지 않고, 과하면 기름이 분리된다</td></tr><tr><td>식히기</td><td>60~65℃</td><td>뜨거우면 계란이 익고, 차가우면 유화가 안 된다</td></tr><tr><td>짜기</td><td>5cm 원형 20개, 간격 5cm</td><td>붙으면 옆면이 하얗게 남는다</td></tr><tr><td>굽기</td><td>200℃ 25분, 문 열지 않음</td><td>중간에 열면 꺼져 다시 부풀지 않는다</td></tr></table></div><p class="note">계란은 반죽 온도에 따라 흡수량이 달라진다. 여름에는 10~20g 적게, 겨울에는 많게 잡는다. 레시피의 계란 양은 절대값이 아니라 <b>농도로 맞추는 기준</b>이다.</p>
+  <!--p3add-->`,
   tips:[
     '가루를 넣은 뒤 충분히 볶아야 전분이 호화되고 수분이 줄어 반죽이 질척하지 않다.',
     '계란은 반죽이 60°C 아래로 식은 뒤 넣는다. 뜨거우면 계란이 익어 덩어리가 된다.',
@@ -2367,6 +2388,8 @@ DB.push(
   tags:['타르트','브리제','쉬크레','사블레','파이'],
   summary:'브리제는 물, 쉬크레는 설탕, 사블레는 버터와 설탕을 크림화해 만드는 세 가지 기본 타르트지. 배합과 식감이 다르다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="tht1" alt="타르트 블라인드 베이킹" loading="lazy"><figcaption><b>1</b>무게추(쌀·콩)를 채운 블라인드 베이킹</figcaption></figure><figure><img data-photo="tht2" alt="타르트 반죽" loading="lazy"><figcaption><b>2</b>링에 깔아 냉장 휴지한 타르트 반죽</figcaption></figure></div>
+  
   <h4>비교</h4>
   <table>
     <tr><th>종류</th><th>배합 특징</th><th>식감</th><th>쓰임</th></tr>
@@ -2384,7 +2407,8 @@ DB.push(
     <li>블라인드 베이킹: 180°C에서 15~20분(무게추 사용), 마지막 5분은 무게추를 빼고 바닥을 익힌다.</li>
   </ol>
   <h4>수축·슬럼핑 방지</h4>
-  <p>반죽을 밀어 넣은 직후 구우면 열에 의해 수축하고 옆면이 흘러내린다. <strong>성형 후 재냉장</strong>, 팬 위로 1cm 남겨 자르기, 밀대를 팬 위에서 굴려 모서리를 눌러 주는 것이 효과적이다.</p>`,
+  <p>반죽을 밀어 넣은 직후 구우면 열에 의해 수축하고 옆면이 흘러내린다. <strong>성형 후 재냉장</strong>, 팬 위로 1cm 남겨 자르기, 밀대를 팬 위에서 굴려 모서리를 눌러 주는 것이 효과적이다.</p><h4>블라인드 베이킹 표준</h4><div class="tblWrap"><table class="wTbl"><tr><th>틀 지름</th><th>온도</th><th>무게추</th><th>시간</th><th>마무리</th></tr><tr><td>8cm</td><td>180℃</td><td>쌀·콩 또는 세라믹</td><td>12~15분</td><td>무게추 빼고 3~5분</td></tr><tr><td>15cm</td><td>180℃</td><td>세라믹·쌀</td><td>18~20분</td><td>무게추 빼고 5분</td></tr><tr><td>20cm</td><td>180℃</td><td>세라믹·콩</td><td>20~25분</td><td>무게추 빼고 5분</td></tr></table></div><h4>수축·슬럼핑을 막는 순서</h4><ol><li>반죽을 3mm로 밀어 팬에 깔고 <b>20~30분 냉장</b>한다.</li><li>유산지를 깔고 무게추를 <b>가장자리까지</b> 채운다(가운데만 채우면 옆면이 흘러내린다).</li><li>굽고 나서 무게추를 뺀 뒤 <b>바닥만 3~5분</b> 더 굽는다. 이 단계를 빼면 바닥이 눅눅하다.</li><li>팬에서 식힌 뒤 꺼낸다. 뜨거울 때 꺼내면 부서진다.</li></ol>
+  <!--p3add-->`,
   tips:[
     '브리제에 설탕을 넣으면 갈변이 빨라지고 바삭함이 줄어든다. 세이보리에는 넣지 않는다.',
     '물은 1큰술씩 넣어 모은다. 반죽이 손에 붙지 않을 정도면 충분하다.',
@@ -2434,6 +2458,8 @@ DB.push(
   tags:['크루아상','라미네이션','이스트','발효'],
   summary:'이스트 발효 반죽에 버터를 접어 넣는 빈페스츄리 계열. 발효와 라미네이션을 동시에 관리해야 한다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thcr1" alt="크루아상 라미네이션" loading="lazy"><figcaption><b>1</b>버터 블록을 넣고 접는 라미네이션 — 층이 고르게 보인다</figcaption></figure><figure><img data-photo="thcr2" alt="크루아상 단면" loading="lazy"><figcaption><b>2</b>완성 크루아상 단면 — 벌집 모양 기공</figcaption></figure></div>
+  
   <h4>퍼프와 무엇이 다른가</h4>
   <p>퍼프 페이스트리는 이스트가 없고 수증기만으로 부푼다. 크루아상은 <strong>이스트 발효로 생긴 가스</strong>와 버터 층의 수증기가 함께 작용해 더 크게 부푼다. 대신 발효 온도에서 버터가 녹지 않도록 냉장·냉동 휴지를 반복한다.</p>
   <h4>배합</h4>
@@ -2454,7 +2480,8 @@ DB.push(
     <li>190~200°C에서 15~18분. 중간에 온도를 180°C로 낮춰 속까지 익힌다.</li>
   </ol>
   <h4>판단</h4>
-  <p>발효가 부족하면 층이 터지고 부피가 작다. 과하면 버터가 반죽에 흡수되어 층이 사라지고 신맛이 난다. 손으로 눌렀을 때 <strong>천천히 되돌아오는</strong> 정도가 적당하다.</p>`,
+  <p>발효가 부족하면 층이 터지고 부피가 작다. 과하면 버터가 반죽에 흡수되어 층이 사라지고 신맛이 난다. 손으로 눌렀을 때 <strong>천천히 되돌아오는</strong> 정도가 적당하다.</p><h4>접기 횟수와 층수</h4><div class="tblWrap"><table class="wTbl"><tr><th>접기</th><th>층수 계산</th><th>최종 층수</th><th>결과</th></tr><tr><td>3절 1회</td><td>3</td><td>3</td><td>층이 굵고 버터가 보인다</td></tr><tr><td>3절 2회</td><td>3×3</td><td>9</td><td>가정용 기본, 층이 또렷</td></tr><tr><td>3절 3회</td><td>3×3×3</td><td>27</td><td>전문점 표준, 얇고 바삭</td></tr><tr><td>4절 1회 + 3절 1회</td><td>4×3</td><td>12</td><td>층이 두껍고 볼륨이 크다</td></tr></table></div><h4>버터와 반죽의 경도</h4><div class="tblWrap"><table class="wTbl"><tr><th>항목</th><th>기준</th><th>벗어났을 때</th></tr><tr><td>반죽 온도</td><td>24~25℃</td><td>높으면 버터가 녹아 층이 붙는다</td></tr><tr><td>버터 블록</td><td>15~18℃</td><td>차가우면 깨지고, 무르면 반죽에 스며든다</td></tr><tr><td>휴지</td><td>접기 사이 냉장 30분</td><td>생략하면 버터가 새어 나온다</td></tr><tr><td>2차 발효</td><td>26~27℃·습도 75~80%</td><td>28℃ 이상이면 버터가 흘러 층이 사라진다</td></tr></table></div><p class="note">단면의 벌집(허니콤)은 <b>발효 가스 + 버터 층의 수증기</b>가 함께 만든다. 층이 붙어 단면이 빵처럼 되면 접기 중 버터가 녹은 것이다.</p>
+  <!--p3add-->`,
   tips:[
     '발효 온도가 28°C를 넘으면 버터가 녹아 층이 뭉개진다. 여름에는 발효실 온도를 낮추고 시간을 늘린다.',
     '성형 후 반죽을 20분 냉장하면 구울 때 모양이 흐트러지지 않는다.',
@@ -2467,6 +2494,8 @@ DB.push(
   tags:['크림','앙글레즈','커드','온도'],
   summary:'우유·난황·설탕으로 만드는 붓는 커스터드. 82~84°C에서 농도가 잡히고 85°C를 넘으면 커드가 진다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="tha1" alt="크렘 앙글레즈" loading="lazy"><figcaption><b>1</b>크렘 앙글레즈 — 나프 상태로 주걱에 코팅된다</figcaption></figure></div>
+  
   <h4>원리</h4>
   <p>난황 단백질이 열에 변성되며 물 분자를 붙잡아 그물을 만든다. 설탕은 이 변성 온도를 끌어올려 안전 여유를 만든다. 그래서 같은 난황이라도 설탕이 많으면 더 높은 온도까지 견딘다.</p>
   <table>
@@ -2486,7 +2515,8 @@ DB.push(
     <li>즉시 체에 걸러 얼음물 위 볼로 옮긴다.</li>
   </ol>
   <h4>커드가졌을 때</h4>
-  <p>불에서 내려 찬 볼로 옮기고 <strong>핸드블렌더로 10~20초</strong> 갈면 단백질 덩어리가 다시 분산되어 매끈해진다. 다만 점도는 약간 묽어진다. 커드가 심하면 새로 만드는 편이 낫다.</p>`,
+  <p>불에서 내려 찬 볼로 옮기고 <strong>핸드블렌더로 10~20초</strong> 갈면 단백질 덩어리가 다시 분산되어 매끈해진다. 다만 점도는 약간 묽어진다. 커드가 심하면 새로 만드는 편이 낫다.</p><h4>나페 테스트 3가지</h4><ul><li><b>주걱 코팅</b>: 주걱 뒷면에 크림을 묻혀 손가락으로 가로 선을 긋는다. 선이 유지되고 크림이 흘러내리지 않으면 나프.</li><li><b>온도</b>: 82~84℃. 85℃를 넘기면 단백질이 수축해 커드가 진다.</li><li><b>김</b>: 표면에서 김이 오르고 거품이 가장자리에만 생기는 상태. 끓기 시작하면 이미 늦다.</li></ul><h4>농도별 용도</h4><div class="tblWrap"><table class="wTbl"><tr><th>농도(난황/우유)</th><th>상태</th><th>용도</th></tr><tr><td>18~20%</td><td>묽은 소스</td><td>플랑·소스·아이스크림 베이스</td></tr><tr><td>22~25%</td><td>나프</td><td>과일 타르트 옆 소스, 트라이플</td></tr><tr><td>28% 이상</td><td>진한 커스터드</td><td>크렘 브륄레·파리 브레스트 필링</td></tr></table></div><p class="note">커드가 지면 불에서 내려 찬 볼로 옮기고 핸드블렌더로 10~20초 돌린다. 체에 걸러 덩어리를 제거하면 대부분 되살아난다.</p>
+  <!--p3add-->`,
   tips:[
     '81°C에서 불을 끄면 잔열로 83~84°C까지 오른다. 목표보다 2°C 낮게 내리는 것이 안전하다.',
     '설탕과 난황을 오래 방치하면 설탕이 단백질을 변성시켜 입자가 생긴다. 바로 섞는다.',
@@ -2923,6 +2953,8 @@ DB.push(
   tags:['캐러멜','설탕','소금','착색'],
   summary:'설탕을 160~180°C로 가열해 갈변시키는 공정. 건식과 습식, 결정화 방지, 유지·크림 첨가 시점이 결과를 가른다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thcar1" alt="카라멜 색 단계" loading="lazy"><figcaption><b>1</b>같은 반죽을 온도별로 끓인 카라멜 — 연한 금색에서 진한 갈색까지</figcaption></figure></div>
+  
   <h4>건식과 습식</h4>
   <table>
     <tr><th>방식</th><th>특징</th><th>주의</th></tr>
@@ -2939,7 +2971,8 @@ DB.push(
   <h4>첨가 시점</h4>
   <p>불에서 내린 뒤 <strong>따뜻한 생크림</strong>을 조금씩 넣는다. 차가운 크림을 넣으면 급격히 끓어 넘친다. 버터는 60°C 이하에서 넣어 유화시키고, 소금은 마지막에 넣어 간을 맞춘다.</p>
   <h4>결정화 방지</h4>
-  <p>냄비 벽의 설탕 결정이 씨앗이 되어 전체가 굳는다. 물엿·전화당을 10~20% 넣거나, 벽을 물 묻힌 붓으로 씻어 내린다. 한 번 결정이 생기면 물을 조금 넣고 다시 끓여 녹인다.</p>`,
+  <p>냄비 벽의 설탕 결정이 씨앗이 되어 전체가 굳는다. 물엿·전화당을 10~20% 넣거나, 벽을 물 묻힌 붓으로 씻어 내린다. 한 번 결정이 생기면 물을 조금 넣고 다시 끓여 녹인다.</p><h4>제품별 최종 온도</h4><div class="tblWrap"><table class="wTbl"><tr><th>제품</th><th>최종 온도</th><th>색</th><th>메모</th></tr><tr><td>카라멜 소스</td><td>170~175℃</td><td>연한 호박색</td><td>생크림을 넣어 식히면 흐르는 소스</td></tr><tr><td>가나슈용 카라멜</td><td>175~180℃</td><td>호박~진한 갈색</td><td>쓴맛이 살짝 있어 초콜릿과 균형</td></tr><tr><td>누가·누가틴</td><td>155~160℃</td><td>연한 금색</td><td>아몬드·헤이즐넛과 섞어 굳힌다</td></tr><tr><td>장식용 카라멜</td><td>180~185℃</td><td>진한 갈색</td><td>얇게 부어 굳혀 장식</td></tr></table></div><h4>색으로 보는 판단</h4><ul><li>연한 금색 → 단맛 위주, 우유·버터를 넣은 소스에 적합.</li><li>호박색 → 단맛과 쓴맛의 균형. 가장 쓰기 좋은 구간.</li><li>진한 갈색 → 쓴맛이 강해 초콜릿·커피와 잘 맞는다. 검게 변하기 전에 불을 끈다.</li><li>온도계가 없으면 <b>색과 냄새</b>로 판단한다. 탄 냄새가 나면 이미 190℃를 넘겼다.</li></ul>
+  <!--p3add-->`,
   tips:[
     '캐러멜은 160°C를 넘으면 몇 초 만에 색이 바뀐다. 불을 낮추고 냄비를 흔들어 균일하게 한다.',
     '소금 캐러멜은 소금 0.5~1%를 넣고, 플레이크 소금은 마지막에 뿌려 식감을 남긴다.',
@@ -3070,6 +3103,8 @@ DB.push(
   tags:['밀가루','단백질','회분','글루텐'],
   summary:'빵의 구조는 밀가루 단백질이 만드는 글루텐에서 나온다. 단백질량·회분·글루텐의 질로 강력분·중력분·박력분을 구분한다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thi1" alt="밀가루" loading="lazy"><figcaption><b>1</b>밀가루 — 단백질·회분 함량으로 박력·중력·강력이 갈린다</figcaption></figure></div>
+  
   <h4>무엇을 보는가</h4>
   <p>빵용 밀가루는 <strong>단백질 함량</strong>과 <strong>글루텐의 질</strong>이 핵심이다. 단백질이 많고 강하면 가스를 오래 붙잡아 큰 부피를 낸다. 회분(ash)은 미네랄 양으로, 제분도(껍질이 얼마나 섞였는지)를 보여준다. 회분이 높으면 향과 영양은 좋아지지만 글루텐 형성이 방해받는다.</p>
   <table>
@@ -3082,7 +3117,8 @@ DB.push(
   <p>표시된 단백질에는 글루텐을 만들지 못하는 단백질도 포함된다. 통밀가루는 단백질이 11~13%로 높게 표시되지만 상당 부분이 겨와 배아에서 오기 때문에 실제 팽창력은 낮다. 그래서 통밀빵은 강력분과 섞거나 수분을 더 넣는다.</p>
   <h4>글루텐의 질</h4>
   <p>같은 12%라도 <strong>W값(반죽의 힘)</strong>이 다르면 결과가 다르다. W가 높으면 긴 발효와 큰 부피에 유리하고, 낮으면 짧은 공정·부드러운 식감에 맞는다. 프랑스 T65는 단백질 10.5~11.5%로 낮지만 W가 130~200으로 길게 발효해도 견딘다.</p>
-  <div class="note">제과와 제빵의 가장 큰 차이는 글루텐을 '얼마나 만들지'다. 제과는 억제하고, 제빵은 최대한 발달시킨다.</div>`,
+  <div class="note">제과와 제빵의 가장 큰 차이는 글루텐을 '얼마나 만들지'다. 제과는 억제하고, 제빵은 최대한 발달시킨다.</div><h4>제품별 밀가루 선택</h4><div class="tblWrap"><table class="wTbl"><tr><th>제품</th><th>밀가루</th><th>이유</th></tr><tr><td>케이크·쿠키·슈</td><td>박력분 100%</td><td>단백질 7~9%, 글루텐이 약해 부드럽다</td></tr><tr><td>식빵·단과자</td><td>강력분 100%</td><td>단백질 11.5~13.5%, 가스를 오래 잡는다</td></tr><tr><td>바게트</td><td>강력분 + T65</td><td>향과 회분, 적당한 글루텐 강도</td></tr><tr><td>크루아상·페이스트리</td><td>강력분 + T45</td><td>층 형성과 결 유지</td></tr><tr><td>통밀빵</td><td>강력분 70~80% + 통밀 20~30%</td><td>통밀만으로는 부피가 안 난다</td></tr></table></div><h4>회분과 향</h4><p>회분이 높을수록 껍질 향과 미네랄은 늘지만 글루텐 형성이 방해받는다. 같은 강력분이라도 회분 0.4%와 0.5%는 향과 발효 속도가 다르다. 제품의 정체성이 향이면 회분을, 부피가 중요하면 단백질을 먼저 본다.</p>
+  <!--p3add-->`,
   tips:[
     '빵이 잘 안 부풀면 단백질량만 보지 말고 반죽 온도·발효 시간·소금량을 함께 확인한다.',
     '여름철 습도가 높으면 밀가루가 수분을 먹어 실제 함수율이 낮아진다. 물을 2~3% 줄여 시작한다.',
@@ -3095,6 +3131,8 @@ DB.push(
   tags:['밀가루','프랑스','회분','T65'],
   summary:'프랑스는 회분량으로 밀가루를 T45~T150으로 분류한다. 숫자가 높을수록 껍질(겨)이 많이 섞여 향은 강하고 팽창력은 약하다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thi2" alt="T55 밀가루" loading="lazy"><figcaption><b>1</b>프랑스 T55 밀가루 — 흰 빵·바게트의 기본</figcaption></figure></div>
+  
   <h4>분류 기준</h4>
   <p>'T' 뒤의 숫자는 <strong>건조물 100g을 태웠을 때 남는 회분의 mg 수</strong>다. T45는 회분 0.45% 이하, T150은 1.4% 이상을 뜻한다. 숫자가 낮을수록 순백에 가깝고, 높을수록 통밀에 가깝다.</p>
   <table>
@@ -3109,7 +3147,8 @@ DB.push(
   <h4>한국 밀가루와 대응</h4>
   <p>T45는 박력분과 중력분 사이, T55는 중력분~강력분, T65는 강력분에 가깝다. 다만 <strong>회분과 단백질은 별개</strong>이므로 1:1로 대응시키면 안 된다. 프랑스 밀가루는 단백질이 낮아도 글루텐이 질겨서, 한국 강력분으로 바게트를 만들면 오히려 뻣뻣해질 수 있다.</p>
   <h4>실무</h4>
-  <p>T65로 바게트를 만들 때 수분은 68~75%(베이커스 퍼센트). T80·T110을 섞으면 향이 좋아지지만 20~30%를 넘기면 부피가 줄어든다. 통밀(T150)은 20%까지 섞는 것이 무난하다.</p>`,
+  <p>T65로 바게트를 만들 때 수분은 68~75%(베이커스 퍼센트). T80·T110을 섞으면 향이 좋아지지만 20~30%를 넘기면 부피가 줄어든다. 통밀(T150)은 20%까지 섞는 것이 무난하다.</p><h4>T타입별 우리 빵 매칭</h4><div class="tblWrap"><table class="wTbl"><tr><th>타입</th><th>회분</th><th>어울리는 빵</th><th>대체</th></tr><tr><td>T45</td><td>0.50% 미만</td><td>크루아상·슈·페이스트리</td><td>박력분+강력분 혼합</td></tr><tr><td>T55</td><td>0.50~0.60%</td><td>바게트·피자·흰 빵</td><td>강력분 100%</td></tr><tr><td>T65</td><td>0.62~0.75%</td><td>전통 바게트·캄파뉴</td><td>강력분+통밀 10%</td></tr><tr><td>T80</td><td>0.75~0.90%</td><td>비스·캄파뉴</td><td>강력분+통밀 20%</td></tr><tr><td>T110</td><td>1.00~1.20%</td><td>세미통밀</td><td>통밀 50% + 강력분</td></tr><tr><td>T150</td><td>1.40% 이상</td><td>통밀빵</td><td>통밀 100%(수분 증량)</td></tr></table></div><p class="note">T55라도 제분소·단백질 함량에 따라 흡수율이 다르다. 처음 쓰는 밀가루는 물을 <b>5% 적게</b> 넣고 반죽 상태를 보며 추가한다.</p>
+  <!--p3add-->`,
   tips:[
     '프랑스 밀가루는 단백질보다 W값과 P/L(탄성/신장성 비)이 중요하다. P/L 0.4~0.6이 다루기 좋다.',
     'T45는 단백질이 낮아 빵에는 부적합하지만, 페이스트리에서는 결이 고와진다.',
@@ -3157,6 +3196,8 @@ DB.push(
   tags:['반죽','믹싱','글루텐','단계'],
   summary:'믹싱은 픽업→초기 발달→클린업→최종 발달→레트다운→브레이크다운의 6단계로 진행된다. 최종 발달에서 멈추는 것이 핵심이다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thb1" alt="글루텐 막" loading="lazy"><figcaption><b>1</b>반죽을 늘려 글루텐 막을 확인하는 모습</figcaption></figure></div>
+  
   <h4>6단계</h4>
   <table>
     <tr><th>단계</th><th>상태</th><th>판단</th></tr>
@@ -3177,7 +3218,8 @@ DB.push(
     <li>소금을 늦게 넣어 글루텐이 먼저 과도하게 발달</li>
   </ul>
   <h4>믹싱 후</h4>
-  <p>믹싱 직후 반죽 온도가 목표(24~27°C)인지 확인한다. 1°C 차이는 발효 시간을 10~15분 앞당기거나 늦춘다. 온도가 높으면 볼 발효를 짧게, 냉장 휴지를 길게 가져간다.</p>`,
+  <p>믹싱 직후 반죽 온도가 목표(24~27°C)인지 확인한다. 1°C 차이는 발효 시간을 10~15분 앞당기거나 늦춘다. 온도가 높으면 볼 발효를 짧게, 냉장 휴지를 길게 가져간다.</p><h4>윈도우페인 4단계</h4><div class="tblWrap"><table class="wTbl"><tr><th>단계</th><th>늘렸을 때</th><th>판단</th></tr><tr><td>1</td><td>바로 찢어지고 가장자리가 거칠다</td><td>믹싱 부족 — 계속</td></tr><tr><td>2</td><td>짧은 막, 가장자리가 톱니처럼</td><td>거의 됨 — 1~2분 더</td></tr><tr><td>3</td><td>얇고 반투명한 막, 가장자리가 둥글다</td><td>최종 발달 — 멈춘다</td></tr><tr><td>4</td><td>막이 힘없이 늘어지고 찢어진다</td><td>과반죽 — 회복 어렵다</td></tr></table></div><h4>반죽 온도가 글루텐에 미치는 영향</h4><ul><li>24℃ 이하: 글루텐이 팽팽해 믹싱 시간이 길고, 발효가 느리다.</li><li>26~27℃: 표준. 글루텐 형성과 발효가 균형을 이룬다.</li><li>28℃ 이상: 글루텐이 늘어지고 과반죽되기 쉽다. 냉장 휴지로 온도를 낮춘다.</li></ul>
+  <!--p3add-->`,
   tips:[
     '소금·설탕·지방은 글루텐이 어느 정도 선 뒤 넣으면 믹싱 시간이 짧아지고 반죽이 덜 뜨거워진다.',
     '클린업 단계에서 물을 추가하면(플러스 워터) 수화가 좋아지고 기공이 열린다.',
@@ -3223,6 +3265,8 @@ DB.push(
   tags:['발효','온도','습도','펀치'],
   summary:'발효는 이스트의 가스 생성과 효소·산에 의한 글루텐 변화가 함께 진행되는 과정이다. 온도·습도·시간이 맛과 기공을 결정한다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thb2" alt="반죽 손가락 테스트" loading="lazy"><figcaption><b>1</b>1차 발효 후 손가락으로 눌러 자국을 확인하는 핑거 테스트</figcaption></figure></div>
+  
   <h4>무슨 일이 일어나는가</h4>
   <p>①이스트가 가스를 만든다 ②밀가루의 아밀라아제가 전분을 당으로 분해한다 ③단백질분해효소가 글루텐을 부드럽게 한다 ④유기산과 에스터가 향을 만든다. 즉 발효는 <strong>팽창 + 숙성</strong>의 두 얼굴을 가진다.</p>
   <h4>환경</h4>
@@ -3243,7 +3287,8 @@ DB.push(
   <h4>펀치</h4>
   <p>발효 중 반죽의 가스를 빼고 접는 작업이다. 큰 기포를 잘게 나누고, 반죽 온도를 고르게 하며, 글루텐을 재정렬한다. 30~45분 간격으로 1~2회. 과하면 기포가 모두 빠져 부피가 줄어든다.</p>
   <h4>손가락 테스트</h4>
-  <p>가루를 묻힌 손가락으로 반죽을 1cm 눌렀을 때 자국이 <strong>천천히 절반만 돌아오면 적정</strong>, 바로 돌아오면 미발효, 그대로 남으면 과발효다.</p>`,
+  <p>가루를 묻힌 손가락으로 반죽을 1cm 눌렀을 때 자국이 <strong>천천히 절반만 돌아오면 적정</strong>, 바로 돌아오면 미발효, 그대로 남으면 과발효다.</p><h4>핑거 테스트 판별</h4><div class="tblWrap"><table class="wTbl"><tr><th>자국</th><th>판단</th><th>다음</th></tr><tr><td>즉시 되돌아온다</td><td>미발효</td><td>10~15분 더</td></tr><tr><td>천천히 절반만 돌아온다</td><td>적정</td><td>분할·성형</td></tr><tr><td>자국이 그대로 남는다</td><td>과발효</td><td>바로 성형해 2차를 짧게</td></tr><tr><td>반죽이 꺼진다</td><td>과발효 심함</td><td>다시 반죽해 1차부터(품질 회복 어려움)</td></tr></table></div><h4>1차와 2차의 차이</h4><div class="tblWrap"><table class="wTbl"><tr><th>구분</th><th>목적</th><th>온도</th><th>시간</th><th>판단</th></tr><tr><td>1차(볼 발효)</td><td>가스 생산 + 숙성</td><td>24~27℃</td><td>60~90분</td><td>2배 부피·핑거 테스트</td></tr><tr><td>2차(호화)</td><td>성형 후 부피</td><td>28~38℃</td><td>30~60분</td><td>부피 1.5~2배, 손으로 눌러 천천히 복원</td></tr></table></div><p class="note">시간은 온도·이스트 양·반죽 온도로 달라진다. 레시피의 시간보다 <b>부피와 손가락 자국</b>을 먼저 본다.</p>
+  <!--p3add-->`,
   tips:[
     '발효는 시간이 아니라 반죽 상태로 판단한다. 온도·이스트량·수분에 따라 2배 차이가 난다.',
     '슬럼프가 생기면 접기(fold)로 가스를 재분배하면 회복되는 경우가 많다.',
@@ -3409,6 +3454,8 @@ DB.push(
   tags:['공법','탕종','호화','보습'],
   summary:'가루 일부를 뜨거운 물로 호화시켜 넣는 방법. 전분이 물을 붙잡아 촉촉함과 부드러움이 오래간다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thtg1" alt="탕종 반죽" loading="lazy"><figcaption><b>1</b>호화된 탕종 — 반죽이 되직하고 광택이 있다</figcaption></figure></div>
+  
   <h4>원리</h4>
   <p>전분은 60~80°C에서 호화되어 물을 흡수하고 팽윤한다. 한 번 호화된 전분은 노화 속도가 느려, 빵이 <strong>며칠 지나도 촉촉</strong>하다. 일본·대만의 탕종법, 일본의 유단법이 같은 원리다.</p>
   <h4>비율</h4>
@@ -3424,7 +3471,8 @@ DB.push(
     <li>본반죽 재료와 함께 넣고 믹싱. 물은 탕종 수분을 고려해 3~5% 줄인다.</li>
   </ol>
   <h4>결과</h4>
-  <p>조직이 촘촘하고 결이 고와지며, 부피는 약간 줄고 보습성은 크게 늘어난다. 식빵·모닝롤·번에 잘 맞는다.</p>`,
+  <p>조직이 촘촘하고 결이 고와지며, 부피는 약간 줄고 보습성은 크게 늘어난다. 식빵·모닝롤·번에 잘 맞는다.</p><h4>탕종 온도·시간별 상태</h4><div class="tblWrap"><table class="wTbl"><tr><th>방식</th><th>온도·시간</th><th>호화 정도</th><th>쓰임</th></tr><tr><td>65℃ 탕종</td><td>65℃까지 저으며 5분</td><td>부분 호화</td><td>식빵·모닝롤, 보습 중심</td></tr><tr><td>유단(100℃)</td><td>끓는 물 부어 1분</td><td>완전 호화</td><td>촉촉한 식빵·번</td></tr><tr><td>냉장 숙성</td><td>냉장 12시간</td><td>수화 안정</td><td>풍미·보습 강화</td></tr></table></div><h4>물량 보정</h4><p>탕종에 들어간 물을 총 물량에서 빼지 않으면 반죽이 질어진다. 탕종이 총 가루의 10%라면 본반죽 물을 <b>3~5%</b> 줄여 시작한다. 탕종은 냉장 보관 시 1~3일 안에 쓴다.</p>
+  <!--p3add-->`,
   tips:[
     '탕종은 완전히 식힌 뒤 넣는다. 뜨거우면 이스트를 죽인다.',
     '호화가 덜 되면(흰 가루가 보이면) 보습 효과가 거의 없다.',
@@ -3536,6 +3584,8 @@ DB.push(
   tags:['굽기','오븐스프링','메일라드','호화'],
   summary:'오븐에 들어간 반죽은 5~10분 안에 급격히 부풀고, 전분이 호화되며, 표면에서 메일라드와 캐러멜화가 일어난다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thb4" alt="오븐 스프링" loading="lazy"><figcaption><b>1</b>오븐 스프링으로 크게 부푼 바게트</figcaption></figure></div>
+  
   <h4>세 가지 변화</h4>
   <table>
     <tr><th>현상</th><th>온도</th><th>내용</th></tr>
@@ -3561,7 +3611,8 @@ DB.push(
     <tr><td>식빵(틀)</td><td>190~210°C</td><td>30~40분</td></tr>
     <tr><td>치아바타</td><td>220~240°C</td><td>20~25분</td></tr>
     <tr><td>단과자빵</td><td>180~200°C</td><td>12~18분</td></tr>
-  </table>`,
+  </table><h4>오븐 스프링을 죽이는 원인</h4><ul><li><b>2차 발효 부족</b> — 반죽이 팽창할 여력이 없다. 80~90%까지 발효.</li><li><b>초기 온도가 낮다</b> — 200℃ 이상으로 시작해 5~10분 안에 부피를 잡는다.</li><li><b>스팀 부족</b> — 표면이 먼저 마르면 껍질이 굳어 팽창을 막는다.</li><li><b>커프 없음·얕음</b> — 팽창 방향이 열리지 않아 옆으로 터진다.</li><li><b>과발효·낮은 반죽 온도</b> — 가스가 이미 빠졌거나 이스트 활동이 약하다.</li></ul><h4>굽기 단계별 판단</h4><div class="tblWrap"><table class="wTbl"><tr><th>구간</th><th>시간</th><th>보는 것</th></tr><tr><td>초기</td><td>0~10분</td><td>부피가 급격히 오르고 커프가 벌어지는가</td></tr><tr><td>중기</td><td>10~20분</td><td>색이 연한 갈색으로 올라오는가</td></tr><tr><td>후기</td><td>20~30분</td><td>밑면이 노릇하고 두드리면 속이 빈 소리</td></tr></table></div>
+  <!--p3add-->`,
   tips:[
     '속까지 익었는지는 중심 온도 93~96°C로 확인한다. 껍질 색만 보면 속이 덜 익기 쉽다.',
     '구운 뒤 식힘망에서 완전히 식혀야 껍질이 바삭해진다. 바로 봉투에 넣으면 김이 차서 질척해진다.',
@@ -3608,6 +3659,8 @@ DB.push(
   tags:['성형','커프','텐션','바게트'],
   summary:'성형은 반죽 표면에 텐션을 만들어 가스를 붙잡게 한다. 커프는 팽창 방향을 정해 균열을 예쁘게 만든다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thb3" alt="바게트 칼집" loading="lazy"><figcaption><b>1</b>비스듬히 그은 바게트 쿠프 — 귀가 일어난다</figcaption></figure></div>
+  
   <h4>텐션의 원리</h4>
   <p>표면을 팽팽하게 당기면 글루텐 막이 얇고 균일해져 가스를 잘 붙잡는다. 텐션이 약하면 2차 발효에서 퍼지고, 너무 강하면 커프가 터지며 옆으로 갈라진다.</p>
   <h4>성형 단계</h4>
@@ -3625,7 +3678,8 @@ DB.push(
     <tr><td>캄파뉴</td><td>십자 또는 격자</td></tr>
     <tr><td>식빵</td><td>커프 없음(틀)</td></tr>
     <tr><td>치아바타</td><td>커프 없음, 표면에 가루</td></tr>
-  </table>`,
+  </table><h4>칼집 각도와 결과</h4><div class="tblWrap"><table class="wTbl"><tr><th>각도</th><th>깊이</th><th>결과</th></tr><tr><td>20~30°(눕힌 칼)</td><td>5~8mm</td><td>길게 벌어지고 귀가 얇게 선다</td></tr><tr><td>30~45°(표준)</td><td>1cm</td><td>둥근 귀, 부피 균형</td></tr><tr><td>60~90°(세운 칼)</td><td>1cm</td><td>칼집이 벌어지지 않고 찢어진다</td></tr></table></div><h4>제품별 커프</h4><div class="tblWrap"><table class="wTbl"><tr><th>제품</th><th>줄 수</th><th>간격</th><th>비고</th></tr><tr><td>바게트</td><td>3~5줄</td><td>5~6cm</td><td>서로 겹치지 않게, 1/3 지점부터</td></tr><tr><td>캄파뉴</td><td>십자 1회</td><td>—</td><td>중심에 깊게</td></tr><tr><td>사워도우</td><td>1~2줄</td><td>—</td><td>45°, 1cm</td></tr><tr><td>식빵</td><td>없음</td><td>—</td><td>틀에서 부피로</td></tr></table></div><p class="note">커프는 <b>오븐 스프링이 벌어질 방향</b>을 정한다. 칼집을 여러 번 그으면 찢어지고, 너무 얕으면 터지며 옆으로 갈라진다.</p>
+  <!--p3add-->`,
   tips:[
     '커프는 2차 발효가 끝난 직후, 오븐에 넣기 전에 긋는다. 미리 그으면 발효 중에 벌어진다.',
     '칼은 면도날처럼 얇고 날카로운 것을 쓴다. 톱니칼은 반죽을 찢는다.',
@@ -3728,6 +3782,8 @@ DB.push(
   tags:['버터','마가린','쇼트닝','오일'],
   summary:'유지는 풍미·조직·보습·노화 지연을 담당한다. 수분과 유지방 함량, 가소성이 제품별로 다르다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thi4" alt="버터 종류" loading="lazy"><figcaption><b>1</b>발효버터·가염버터 — 유지방과 수분, 발효향이 다르다</figcaption></figure></div>
+  
   <h4>비교</h4>
   <table>
     <tr><th>종류</th><th>유지방</th><th>수분</th><th>특징</th></tr>
@@ -3746,7 +3802,8 @@ DB.push(
     <li><strong>마가린</strong>: 대량 생산, 층상 반죽, 비용 절감.</li>
     <li><strong>쇼트닝</strong>: 쿠키의 퍼짐 억제, 케이크의 부피.</li>
     <li><strong>오일</strong>: 시폰·브라우니·촉촉한 케이크. 냉장해도 굳지 않음.</li>
-  </ul>`,
+  </ul><h4>버터 대체 표</h4><div class="tblWrap"><table class="wTbl"><tr><th>대체</th><th>비율</th><th>보정</th><th>결과</th></tr><tr><td>마가린</td><td>버터 1:1</td><td>소금 줄임(가염이면)</td><td>향은 중립, 가소성 좋아 층에 유리</td></tr><tr><td>쇼트닝</td><td>버터 1:1</td><td>물 3~5% 추가</td><td>바삭하지만 풍미 약함</td></tr><tr><td>식용유</td><td>버터 100 → 80</td><td>액체 3~5% 줄임</td><td>촉촉하지만 크림화 불가</td></tr><tr><td>코코넛오일</td><td>버터 1:1</td><td>실온 24℃ 이상에서 액체</td><td>향이 강해 초콜릿·과일과</td></tr></table></div><p class="note">버터를 다른 유지로 바꾸면 <b>수분·향·가소성</b>이 함께 바뀐다. 특히 크루아상·페이스트리는 버터 외 대체가 어렵다.</p>
+  <!--p3add-->`,
   tips:[
     '버터를 녹여 식혀 쓰면 유화력이 사라진다. 크림화에는 반드시 연화 버터를 쓴다.',
     '마가린을 버터로 1:1 대체하면 수분 차이로 반죽이 질어질 수 있다. 물을 2~3% 줄인다.',
@@ -3785,6 +3842,8 @@ DB.push(
   tags:['설탕','물엿','꿀','트레할로스','전화당'],
   summary:'당은 감미뿐 아니라 기포 안정·보습·착색·노화 지연을 담당한다. 종류별 수분·흡습성·결정성이 다르다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thi3" alt="설탕 종류" loading="lazy"><figcaption><b>1</b>백설탕·황설탕·흑설탕 — 결정과 당밀 함량이 다르다</figcaption></figure></div>
+  
   <h4>비교</h4>
   <table>
     <tr><th>종류</th><th>주성분</th><th>특징</th><th>용도</th></tr>
@@ -3804,7 +3863,8 @@ DB.push(
     <li><strong>결정화</strong>: 퐁당·캐러멜에서는 결정 크기가 질감을 결정한다.</li>
   </ul>
   <h4>대체</h4>
-  <p>설탕 10%를 꿀로 바꾸면 보습이 좋아지고 갈변이 빨라진다. 20%를 넘기면 반죽이 질고 마카롱·머랭이 불안정해진다. 트레할로스는 단맛이 낮아 설탕의 1.1~1.2배를 넣어야 같은 단맛이 난다.</p>`,
+  <p>설탕 10%를 꿀로 바꾸면 보습이 좋아지고 갈변이 빨라진다. 20%를 넘기면 반죽이 질고 마카롱·머랭이 불안정해진다. 트레할로스는 단맛이 낮아 설탕의 1.1~1.2배를 넣어야 같은 단맛이 난다.</p><h4>설탕 대체 감미료</h4><div class="tblWrap"><table class="wTbl"><tr><th>감미료</th><th>단맛(설탕=100)</th><th>갈변</th><th>주의</th></tr><tr><td>알룰로스</td><td>70</td><td>적음</td><td>머랭이 안 서고 결정이 잘 생긴다</td></tr><tr><td>에리스리톨</td><td>60~70</td><td>없음</td><td>흡열로 입안이 시원, 쿠키가 퍼지지 않는다</td></tr><tr><td>자일로스</td><td>90</td><td>보통</td><td>흡습성 강해 눅눅해진다</td></tr><tr><td>스테비아</td><td>200~300</td><td>없음</td><td>쓴 뒷맛, 설탕 부피를 대체하려면 증량제 필요</td></tr></table></div><h4>설탕이 하는 일 5가지</h4><ul><li><b>기포 안정</b> — 머랭 점도를 높여 거품막을 보강.</li><li><b>보습</b> — 전화당·물엿·꿀이 물을 붙잡아 노화를 늦춘다.</li><li><b>갈변</b> — 캐러멜화·메일라드의 기질.</li><li><b>연화</b> — 쿠키 퍼짐과 케이크 결을 부드럽게.</li><li><b>보존</b> — 잼·시럽의 삼투압으로 미생물 억제.</li></ul>
+  <!--p3add-->`,
   tips:[
     '설탕을 줄이면 부피와 보습이 함께 줄어든다. 10% 이상 줄일 때는 유지·액체를 보정한다.',
     '물엿은 종류(DE)에 따라 점도와 단맛이 다르다. 캐러멜에는 전화당·물엿을 10~20% 넣어 결정을 막는다.',
@@ -3850,6 +3910,8 @@ DB.push(
   tags:['생크림','마스카포네','크림치즈','유지방','휘핑','산미','제과','제빵','활용'],
   summary:'유제품은 유지방 함량에 따라 휘핑성·산도·풍미가 달라진다. 생크림·마스카포네·크림치즈를 제과/제빵 어디에 쓰면 좋은지, 그때 식감·풍미·유지력·굽기 후 변화가 어떻게 나오는지 정리.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thi6" alt="생크림" loading="lazy"><figcaption><b>1</b>동물성 생크림 — 유지방 35~38%, 휘핑하면 부피가 2배 이상</figcaption></figure></div>
+  
   <h4>제과 vs 제빵 — 어디에 쓰면 좋은가</h4>
   <table class="wTbl dairyTbl">
     <tr><th>유제품</th><th>제과에서 (품목·공정)</th><th>제빵에서 (품목·공정)</th><th>피해야 할 곳</th></tr>
@@ -3915,7 +3977,8 @@ DB.push(
     <li><strong>굽는 제품엔 크림을 나중에</strong>: 생크림·마스카포네 필링은 오븐 후 주입(크림빵·슈). 미리 넣으면 수분이 빠져 무거워지고 빵이 눌린다.</li>
     <li><strong>마스카포네는 냉동 금지</strong>: 해동 후 유청이 분리돼 입자가 거칠어진다. 크림치즈는 냉동 후에도 쓰지만 유화가 약해져 휘핑하면 분리되기 쉽다.</li>
     <li><strong>유지력 기준</strong>: 38% 생크림 아이싱 2~3일, 마스카포네 크림 1~2일, 크림치즈 프로스팅 3~4일(냉장 4~8℃).</li>
-  </ul>`,
+  </ul><h4>크림별 휘핑·안정성</h4><div class="tblWrap"><table class="wTbl"><tr><th>크림</th><th>유지방</th><th>휘핑</th><th>안정성</th><th>주의</th></tr><tr><td>동물성 생크림</td><td>35~38%</td><td>8~9부피</td><td>보통(설탕 8~10%)</td><td>과휘핑 시 분리</td></tr><tr><td>식물성 크림</td><td>25~35%</td><td>10부피</td><td>높음</td><td>향·맛이 중립, 녹는 느낌 약함</td></tr><tr><td>마스카포네</td><td>40~45%</td><td>거의 안 됨</td><td>높음</td><td>생크림 10~20% 섞어 안정화</td></tr><tr><td>사워크림</td><td>18~20%</td><td>안 됨</td><td>가열 시 분리</td><td>산미, 차갑게 사용</td></tr></table></div><p class="note">동물성 생크림은 유지방이 낮으면 휘핑이 안 되고, 높으면 분리된다. <b>35~38%</b>가 샌티이에 가장 안정적이다.</p>
+  <!--p3add-->`,
   tips:[
     '샹티이는 볼과 휘퍼를 차갑게 하고, 8분 정도 지나면 멈춰 상태를 확인한다. 과휘핑은 분리로 이어진다.',
     '식물성 크림에 젤라틴을 넣으면 더 단단해지지만 입에서 녹지 않는다. 동물성으로 대체를 권한다.',
@@ -4080,6 +4143,8 @@ DB.push(
   tags:['초콜릿','코코아','카카오','더치'],
   summary:'초콜릿은 카카오 고형분·카카오버터·설탕의 비율로 성격이 정해진다. 코코아 파우더는 알칼리화 여부가 색과 맛을 바꾼다.',
   body:`
+  <!--p3fig--><div class="recipeGallery stepGal thGal"><figure><img data-photo="thi5" alt="초콜릿" loading="lazy"><figcaption><b>1</b>초콜릿 — 카카오버터 함량에 따라 커버춰과 컴파운드로 갈린다</figcaption></figure></div>
+  
   <h4>성분</h4>
   <table>
     <tr><th>재료</th><th>카카오버터</th><th>특징</th></tr>
@@ -4092,7 +4157,8 @@ DB.push(
   <h4>코코아 파우더</h4>
   <p>더치(알칼리화) 코코아는 산을 중화해 색이 진하고 쓴맛이 줄며 물에 잘 풀린다. 대신 베이킹소다와 함께 쓰면 반응이 일어나지 않아 팽창이 부족할 수 있다. 천연 코코아는 산성이 강해 베이킹소다와 잘 반응한다.</p>
   <h4>대체</h4>
-  <p>초콜릿을 코코아 파우더로 바꿀 때는 <strong>코코아 1 : 유지 0.5~1 : 설탕 1</strong> 정도가 대략적인 등가다. 정확한 대체는 제품의 수분·지방 균형을 보고 조정한다.</p>`,
+  <p>초콜릿을 코코아 파우더로 바꿀 때는 <strong>코코아 1 : 유지 0.5~1 : 설탕 1</strong> 정도가 대략적인 등가다. 정확한 대체는 제품의 수분·지방 균형을 보고 조정한다.</p><h4>커버춰 vs 컴파운드</h4><div class="tblWrap"><table class="wTbl"><tr><th>항목</th><th>커버춰</th><th>컴파운드</th></tr><tr><td>유지</td><td>카카오버터 30~40%</td><td>카카오버터 0, 식물성 대체유</td></tr><tr><td>템퍼링</td><td>필수</td><td>불필요</td></tr><tr><td>광택·수축</td><td>광택 좋고 이형 시 수축</td><td>광택 약하고 잘 붙는다</td></tr><tr><td>맛</td><td>카카오 향이 진하고 깔끔</td><td>유지 맛이 남는다</td></tr><tr><td>가격</td><td>높다</td><td>낮다</td></tr><tr><td>쓰임</td><td>봉봉·장식·코팅</td><td>대량 코팅·몰드 초콜릿</td></tr></table></div><p class="note">커버춰는 카카오버터가 많아 <b>25~28℃</b>에서 작업해야 한다. 컴파운드는 템퍼링이 없어 편하지만 입에서 녹는 느낌과 광택이 다르다.</p>
+  <!--p3add-->`,
   tips:[
     '코코아 파우더는 지방이 많아 체에 걸리면 뭉친다. 뜨거운 물 소량에 풀어 넣으면 잘 섞인다.',
     '초콜릿을 녹일 때 50°C를 넘기면 카카오버터가 분리되고 향이 날아간다.',
@@ -9424,6 +9490,15 @@ var VIDEOLINKS = {
     related: ['도구·구매', '파이핑 깍지 종류 & 모양 가이드', '장비']
   });
 })();
+/* 도구·구매 인덱스 — gen_tools.py 생성 (data-tool.js 보다 먼저 로드) */
+DB.push({
+  id: 'tl11', cat: 'tool', title: '🛠️ 제과·제빵 실무 도구 전체 목록 — 45종', en: 'Complete pastry & bakery tool list', exam: false,
+  tags: ['도구', '도구목록', '제과도구', '제빵도구', '구매처', '베이킹몬', '이홈베이커리', '비앤씨마켓', '구매'],
+  summary: '계량·혼합·성형·팬·굽기·마무리 45종 — 사진·규격·시세·구매처.',
+  body: "<h4>🛠️ 제과·제빵 실무 도구 전체 목록 <span class=\"wUnit\">46항목 · 도구 45종</span></h4><p>제과·제빵 현장에서 쓰는 도구를 <b>계량 → 혼합 → 성형 → 팬 → 굽기·마무리</b> 순서로 모았습니다. 이름을 누르면 <b>사진·규격·2026-11 시세·고르는 기준·주의·구매처</b>가 열립니다. 이미지가 있는 항목은 목록 오른쪽에 사진이 붙습니다.</p><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>분류</th><th>도구</th></tr><tr class=\"exGrp\"><td colspan=\"2\">📏 계량·온도 <span style=\"font-weight:600;color:#8a7867\">저울·온도계·당도계 · 8종</span></td></tr><tr><td>8종</td><td><button type=\"button\" class=\"exLink\" data-open=\"tl04\">온도계·저울 — 테스토·써마펜·타니타·드레텍</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt01\">0.01g 미량 저울</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt02\">업소용 대용량 저울</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt03\">적외선 온도계</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt04\">탐침 온도계</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt05\">사탕·기름 온도계</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt06\">오븐 내부 온도계</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt07\">당도계 (브릭스)</button></td></tr><tr class=\"exGrp\"><td colspan=\"2\">🥣 혼합·반죽 <span style=\"font-weight:600;color:#8a7867\">볼·주걱·스패츌러·스크래퍼·버터커터 · 10종</span></td></tr><tr><td>10종</td><td><button type=\"button\" class=\"exLink\" data-open=\"gt08\">스텐 믹싱볼 세트</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt09\">핸드블렌더</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt10\">고운 체</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt11\">전동체 (진동체)</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt12\">실리콘 주걱</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt13\">L자 스패츌러</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt14\">일자 스패츌러</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt15\">스텐 도우 스크래퍼</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt16\">실리콘 도우 스크래퍼</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt17\">버터커터</button></td></tr><tr class=\"exGrp\"><td colspan=\"2\">🔪 성형·커팅 <span style=\"font-weight:600;color:#8a7867\">밀대·가이드링·휠커터·스쿱·짤주머니·콤 · 9종</span></td></tr><tr><td>9종</td><td><button type=\"button\" class=\"exLink\" data-open=\"tl05\">빵칼·제과칼 — 빅토리녹스·글로벌·미소노</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt18\">아크릴 밀대봉</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt19\">두께 가이드 링</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt20\">긴 밀대 (라미네이션)</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt21\">페이스트리 휠 커터</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt22\">쿠키 스쿱</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt23\">짤주머니·커플러</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt24\">아이싱 콤</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt26\">실패트 타공 매트</button></td></tr><tr class=\"exGrp\"><td colspan=\"2\">🍳 철판·틀·매트 <span style=\"font-weight:600;color:#8a7867\">타공판·실패트·무스링·타르트링·회전판·식힘망·스톤·바네통 · 10종</span></td></tr><tr><td>10종</td><td><button type=\"button\" class=\"exLink\" data-open=\"tl01\">실리콘 매트 — 실팻 vs 실페인 vs 국산</button> · <button type=\"button\" class=\"exLink\" data-open=\"tl02\">몰드·팬 — 실리코마트·파보니·치요다·마지마야·우성</button> · <button type=\"button\" class=\"exLink\" data-open=\"tl10\">가성비 철판 & 모양틀 추천</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt25\">타공 철판</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt27\">무스링</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt28\">타르트링</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt29\">스텐 회전판</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt30\">3단 식힘망</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt31\">베이킹 스톤·스틸</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt32\">라탄 바네통</button></td></tr><tr class=\"exGrp\"><td colspan=\"2\">🔥 굽기·마무리·데코 <span style=\"font-weight:600;color:#8a7867\">토치·쿠프칼·분무기·대리석·초콜릿몰드·제스터 · 8종</span></td></tr><tr><td>8종</td><td><button type=\"button\" class=\"exLink\" data-open=\"tl03\">깍지·스패출러 — 윌튼·아테코·마테퍼</button> · <button type=\"button\" class=\"exLink\" data-open=\"tl09\">파이핑 깍지 종류 & 모양 가이드</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt33\">주방 토치</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt34\">쿠프칼·라메</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt35\">물 분무기</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt36\">템퍼링 대리석판</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt37\">폴리카보네이트 초콜릿 몰드</button> · <button type=\"button\" class=\"exLink\" data-open=\"gt38\">마이크로플레인 제스터</button></td></tr></table></div><h4>🛒 구매처 — 어디서 사나</h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>구매처</th><th>강점</th><th>주소</th></tr><tr><td>베이킹몬</td><td>도구·팬·포장재가 넓고 업장용 규격이 많다.</td><td><a href=\"https://bakingmon.com\" target=\"_blank\" rel=\"noopener noreferrer\">bakingmon.com</a></td></tr><tr><td>이홈베이커리</td><td>소량 도구·재료, 실기 준비물을 한 번에.</td><td><a href=\"https://homebakery.co.kr\" target=\"_blank\" rel=\"noopener noreferrer\">homebakery.co.kr</a></td></tr><tr><td>베이킹스쿨</td><td>실기·클래스용 도구와 재료를 함께.</td><td><a href=\"https://bakingschool.co.kr\" target=\"_blank\" rel=\"noopener noreferrer\">bakingschool.co.kr</a></td></tr><tr><td>비앤씨마켓</td><td>제과 도구·틀·깍지 카테고리가 세분화되어 있다.</td><td><a href=\"https://bncmarket.com\" target=\"_blank\" rel=\"noopener noreferrer\">bncmarket.com</a></td></tr><tr><td>마미스베이킹</td><td>틀·몰드·데코 소품.</td><td><a href=\"https://mamisbaking.com\" target=\"_blank\" rel=\"noopener noreferrer\">mamisbaking.com</a></td></tr><tr><td>브레드가든</td><td>제빵 도구·재료, 홈베이킹 세트.</td><td><a href=\"https://breadgarden.co.kr\" target=\"_blank\" rel=\"noopener noreferrer\">breadgarden.co.kr</a></td></tr><tr><td>스파코리아(장비)</td><td>반죽기·대형 장비 A/S.</td><td><a href=\"https://spakorea.com\" target=\"_blank\" rel=\"noopener noreferrer\">spakorea.com</a></td></tr></table></div><p class=\"note\">가격은 2026-11 온라인 시세 범위이며, 확인되지 않은 개별 상품 URL은 만들지 않았습니다. 각 도구의 <b>네이버·쿠팡</b>은 낮은가격순 검색, <b>전문몰</b>은 해당 몰 내 검색으로 연결됩니다. 업장 도구는 A/S·규격 호환(오븐 텐판 600×400, 밀대봉 지름)을 먼저 확인하세요.</p>",
+  tips: ['도구는 자주 쓰는 것부터 규격을 맞춘다. 오븐 텐판·밀대봉 지름을 먼저 확인.', '가격은 2026-11 시세 범위이므로 결제 전 판매처에서 확인.'],
+  related: ['도구·구매', '제과기능사 실기', '베이킹 공부']
+});
 /* 업장용 도구 · 브랜드 비교 · 구매 사이트 (URL은 2026-11 확인) */
 function shopLinks(list) {
   var h = '<div class="videoLinks shopLinks"><b>🛒 구매 사이트</b>';
@@ -9555,6 +9630,349 @@ DB.push({
   `,
   tips: ['빵칼은 앞뒤로 톱질하듯, 케이크는 뜨거운 칼을 닦아가며 자르세요.', '제과칼은 사용 후 바로 건조해 녹을 방지합니다.'],
   related: ['온도계·저울 — 테스토·써마펜·타니타·드레텍', '도구·구매', '빵칼·제과칼 — 빅토리녹스·글로벌·미소노']
+});
+/* Phase 3 — 제과·제빵 실무 도구 38종 (gen_tools.py 생성). 사진 img/h/<id>.webp */
+
+DB.push({
+  id: "gt01", cat: 'tool', title: "0.01g 미량 저울", en: "0.01 g precision scale", exam: false,
+  tags: ["measure", "도구", "0.01g 미량 저울", "0.01 g precision scale", "저울"],
+  summary: "0.01g 단위 / 200~500g 용량 · 젤라틴·소금·이스트·색소·향료처럼 1g 미만을 계량할 때 · 3만~15만원 (0.01g·200g급)",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>0.01g 단위 / 200~500g 용량 · 계량팬 포함 · 건전지 또는 어댑터</td></tr><tr><td>확인가(2026-11 시세)</td><td>3만~15만원 (0.01g·200g급)</td></tr><tr><td>주 용도</td><td>젤라틴·소금·이스트·색소·향료처럼 1g 미만을 계량할 때. 마카롱·초콜릿·젤리 소량 배합.</td></tr><tr><td>대표 브랜드</td><td>카스(CAS) · AND · 오하우스 · 드레텍</td></tr></table></div><h4>고르는 기준</h4><ul><li>0.01g은 대개 200~500g 모델이다. 1kg 이상을 재려면 0.1g 저울을 따로 둔다.</li><li>계량팬 무게를 빼는 영점(Tare) 버튼과 자동 꺼짐 시간을 확인한다.</li><li>바람이 없는 곳, 수평한 작업대에 둔다. 에어컨 바람만으로도 0.01g은 흔들린다.</li></ul><h4>실무 주의</h4><p>과부하(용량 초과)는 센서를 망가뜨린다. 0.1g 저울과 혼동해 무거운 재료를 올리지 않는다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=0.01g%20%EB%AF%B8%EB%9F%89%20%EC%A0%80%EC%9A%B8%200.01%20g%20precision%20scale&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=0.01g%20%EB%AF%B8%EB%9F%89%20%EC%A0%80%EC%9A%B8%200.01%20g%20precision%20scale&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%200.01g%20%EB%AF%B8%EB%9F%89%20%EC%A0%80%EC%9A%B8%200.01%20g%20precision%20scale\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%200.01g%20%EB%AF%B8%EB%9F%89%20%EC%A0%80%EC%9A%B8%200.01%20g%20precision%20scale\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%200.01g%20%EB%AF%B8%EB%9F%89%20%EC%A0%80%EC%9A%B8%200.01%20g%20precision%20scale\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["젤라틴 2g, 소금 1.5g처럼 미세한 값을 재려면 0.01g 저울이 사실상 필수다.", "계량 전 빈 팬을 올리고 영점을 누른 뒤 재료를 넣는다."],
+  related: ['도구·구매', '도구 전체 목록', "0.01g 미량 저울"]
+});
+
+DB.push({
+  id: "gt02", cat: 'tool', title: "업소용 대용량 저울", en: "Heavy-duty bench scale", exam: false,
+  tags: ["measure", "도구", "업소용 대용량 저울", "Heavy-duty bench scale", "저울"],
+  summary: "10 / 20 / 30kg · 밀가루·설탕 포대 분할, 원료 입고 검수, 반죽 분할, 대량 생산 · 5만~20만원 (30kg·5g급)",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>10 / 20 / 30kg · 1~5g 단위 · 스테인리스 상판 · 어댑터</td></tr><tr><td>확인가(2026-11 시세)</td><td>5만~20만원 (30kg·5g급)</td></tr><tr><td>주 용도</td><td>밀가루·설탕 포대 분할, 원료 입고 검수, 반죽 분할, 대량 생산.</td></tr><tr><td>대표 브랜드</td><td>카스(CAS) · 대화 · 동양 · 필립스</td></tr></table></div><h4>고르는 기준</h4><ul><li>30kg 모델은 최소 표시가 5g인 경우가 많다. 소량 계량은 미량 저울로 나눠 쓴다.</li><li>상판이 스테인리스이고 분리 세척되는 모델이 위생적이다.</li><li>건전지형은 현장에서 갑자기 꺼진다. 어댑터 겸용을 고른다.</li></ul><h4>실무 주의</h4><p>상판에 물기·반죽이 묻으면 오차가 생긴다. 사용 후 바로 닦는다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%97%85%EC%86%8C%EC%9A%A9%20%EB%8C%80%EC%9A%A9%EB%9F%89%20%EC%A0%80%EC%9A%B8%20Heavy-duty%20bench%20scale&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%97%85%EC%86%8C%EC%9A%A9%20%EB%8C%80%EC%9A%A9%EB%9F%89%20%EC%A0%80%EC%9A%B8%20Heavy-duty%20bench%20scale&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%97%85%EC%86%8C%EC%9A%A9%20%EB%8C%80%EC%9A%A9%EB%9F%89%20%EC%A0%80%EC%9A%B8%20Heavy-duty%20bench%20scale\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%97%85%EC%86%8C%EC%9A%A9%20%EB%8C%80%EC%9A%A9%EB%9F%89%20%EC%A0%80%EC%9A%B8%20Heavy-duty%20bench%20scale\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%97%85%EC%86%8C%EC%9A%A9%20%EB%8C%80%EC%9A%A9%EB%9F%89%20%EC%A0%80%EC%9A%B8%20Heavy-duty%20bench%20scale\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["포대(25kg)를 그대로 올릴 수 있는 30kg급이 한 대 있으면 입고·분할이 빨라진다.", "분할무게를 맞출 때는 0.1g 저울과 함께 쓰면 편하다."],
+  related: ['도구·구매', '도구 전체 목록', "업소용 대용량 저울"]
+});
+
+DB.push({
+  id: "gt03", cat: 'tool', title: "적외선 온도계", en: "Infrared thermometer", exam: false,
+  tags: ["measure", "도구", "적외선 온도계", "Infrared thermometer", "온도계"],
+  summary: "-50~400℃ · 오븐 팬·철판 표면 온도, 시럽·캐러멜 표면, 냉장고·쇼케이스 온도 확인 · 3만~20만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>-50~400℃ · 비접촉 · 방사율 0.95 · 거리비 8:1~12:1</td></tr><tr><td>확인가(2026-11 시세)</td><td>3만~20만원</td></tr><tr><td>주 용도</td><td>오븐 팬·철판 표면 온도, 시럽·캐러멜 표면, 냉장고·쇼케이스 온도 확인.</td></tr><tr><td>대표 브랜드</td><td>테스토(Testo) · 플루크(Fluke) · 보쉬 · 드레텍</td></tr></table></div><h4>고르는 기준</h4><ul><li>표면 온도만 잰다. 반죽·크림 중심 온도는 탐침 온도계로 잰다.</li><li>거리비(D:S)가 8:1이면 20cm에서 지름 2.5cm를 본다. 멀리서 재면 주변 온도가 섞인다.</li><li>스팀·반사되는 금속 표면은 실제보다 낮게 나온다.</li></ul><h4>실무 주의</h4><p>오븐 문을 열고 재는 동안 오븐 온도는 떨어진다. 짧게 재고 바로 닫는다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%A0%81%EC%99%B8%EC%84%A0%20%EC%98%A8%EB%8F%84%EA%B3%84%20Infrared%20thermometer&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%A0%81%EC%99%B8%EC%84%A0%20%EC%98%A8%EB%8F%84%EA%B3%84%20Infrared%20thermometer&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%A0%81%EC%99%B8%EC%84%A0%20%EC%98%A8%EB%8F%84%EA%B3%84%20Infrared%20thermometer\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%A0%81%EC%99%B8%EC%84%A0%20%EC%98%A8%EB%8F%84%EA%B3%84%20Infrared%20thermometer\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%A0%81%EC%99%B8%EC%84%A0%20%EC%98%A8%EB%8F%84%EA%B3%84%20Infrared%20thermometer\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["팬 예열 상태를 확인할 때 유용하다. 200℃ 팬은 손을 10cm 위에 3초 두기 힘들다.", "방사율 설정이 0.95 근처인지 확인한다."],
+  related: ['도구·구매', '도구 전체 목록', "적외선 온도계"]
+});
+
+DB.push({
+  id: "gt04", cat: 'tool', title: "탐침 온도계", en: "Probe thermometer", exam: false,
+  tags: ["measure", "도구", "탐침 온도계", "Probe thermometer", "온도계"],
+  summary: "-50~300℃ · 반죽 온도(24~27℃), 시럽·우유·커스터드 중심, 고기·빵 중심 온도 · 1.5만~15만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>-50~300℃ · 1~3초 응답 · 접이식 또는 케이블 · 방수</td></tr><tr><td>확인가(2026-11 시세)</td><td>1.5만~15만원</td></tr><tr><td>주 용도</td><td>반죽 온도(24~27℃), 시럽·우유·커스터드 중심, 고기·빵 중심 온도.</td></tr><tr><td>대표 브랜드</td><td>써마펜(Thermapen) · 테스토 · 라쿠텐 · 드레텍</td></tr></table></div><h4>고르는 기준</h4><ul><li>응답 1~3초 모델은 반죽 온도를 여러 곳 재기에 좋다.</li><li>침 끝 1/3 이상을 넣고 3초 기다린 뒤 읽는다.</li><li>접이식은 침이 짧아 두꺼운 반죽 중심까지 닿지 않을 수 있다.</li></ul><h4>실무 주의</h4><p>케이블형은 100℃ 이상 기름에 오래 담그면 피복이 상한다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%ED%83%90%EC%B9%A8%20%EC%98%A8%EB%8F%84%EA%B3%84%20Probe%20thermometer&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%ED%83%90%EC%B9%A8%20%EC%98%A8%EB%8F%84%EA%B3%84%20Probe%20thermometer&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%ED%83%90%EC%B9%A8%20%EC%98%A8%EB%8F%84%EA%B3%84%20Probe%20thermometer\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%ED%83%90%EC%B9%A8%20%EC%98%A8%EB%8F%84%EA%B3%84%20Probe%20thermometer\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%ED%83%90%EC%B9%A8%20%EC%98%A8%EB%8F%84%EA%B3%84%20Probe%20thermometer\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["반죽 온도는 밀가루·물 온도로 미리 계산(DDP)하고, 실제 온도를 재서 보정한다.", "빵 중심 온도 93℃ 이상이면 다 익었다고 본다."],
+  related: ['도구·구매', '도구 전체 목록', "탐침 온도계"]
+});
+
+DB.push({
+  id: "gt05", cat: 'tool', title: "사탕·기름 온도계", en: "Candy / frying thermometer", exam: false,
+  tags: ["measure", "도구", "사탕·기름 온도계", "Candy / frying thermometer", "온도계"],
+  summary: "100~200℃ · 캐러멜·시럽 온도, 튀김 기름 온도(175℃ 전후), 누가·설탕 공예 · 1만~4만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>100~200℃ · 다이얼 또는 디지털 · 클립 · 스테인리스 줄기</td></tr><tr><td>확인가(2026-11 시세)</td><td>1만~4만원</td></tr><tr><td>주 용도</td><td>캐러멜·시럽 온도, 튀김 기름 온도(175℃ 전후), 누가·설탕 공예.</td></tr><tr><td>대표 브랜드</td><td>테일러 · 웨버 · 드레텍 · 국산 다이얼</td></tr></table></div><h4>고르는 기준</h4><ul><li>다이얼은 100~200℃ 구간을 크게 읽을 수 있어 시럽에 편하다.</li><li>클립이 있으면 냄비 옆에 고정할 수 있어 손을 덜 쓴다.</li><li>디지털은 200℃ 이상도 재지만, 유리 온도계는 급격한 온도 변화에 깨진다.</li></ul><h4>실무 주의</h4><p>설탕 시럽은 170℃를 넘으면 금세 탄다. 목표 온도 10℃ 전부터 불을 줄인다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%82%AC%ED%83%95%C2%B7%EA%B8%B0%EB%A6%84%20%EC%98%A8%EB%8F%84%EA%B3%84%20Candy%20/%20frying%20thermometer&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%82%AC%ED%83%95%C2%B7%EA%B8%B0%EB%A6%84%20%EC%98%A8%EB%8F%84%EA%B3%84%20Candy%20/%20frying%20thermometer&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%82%AC%ED%83%95%C2%B7%EA%B8%B0%EB%A6%84%20%EC%98%A8%EB%8F%84%EA%B3%84%20Candy%20/%20frying%20thermometer\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%82%AC%ED%83%95%C2%B7%EA%B8%B0%EB%A6%84%20%EC%98%A8%EB%8F%84%EA%B3%84%20Candy%20/%20frying%20thermometer\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%82%AC%ED%83%95%C2%B7%EA%B8%B0%EB%A6%84%20%EC%98%A8%EB%8F%84%EA%B3%84%20Candy%20/%20frying%20thermometer\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["캐러멜 색은 온도보다 색으로 판단하는 편이 안전하다. 연한 호박색~진한 갈색.", "튀김은 175℃가 기준. 온도가 낮으면 기름을 머금는다."],
+  related: ['도구·구매', '도구 전체 목록', "사탕·기름 온도계"]
+});
+
+DB.push({
+  id: "gt06", cat: 'tool', title: "오븐 내부 온도계", en: "Oven thermometer", exam: false,
+  tags: ["measure", "도구", "오븐 내부 온도계", "Oven thermometer", "온도계"],
+  summary: "0~300℃ · 오븐 표시 온도와 실제 온도 차이 확인, 단별 편차 측정 · 1만~3만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>0~300℃ · 스탠드 또는 걸이형 · 아날로그</td></tr><tr><td>확인가(2026-11 시세)</td><td>1만~3만원</td></tr><tr><td>주 용도</td><td>오븐 표시 온도와 실제 온도 차이 확인, 단별 편차 측정.</td></tr><tr><td>대표 브랜드</td><td>테일러 · 라쿠텐 · 국산</td></tr></table></div><h4>고르는 기준</h4><ul><li>오븐 가운데에 세우고 20분 이상 예열 후 읽는다.</li><li>단이 여러 개면 단마다 따로 잰다. 위 단이 5~15℃ 높은 경우가 많다.</li></ul><h4>실무 주의</h4><p>문 유리 온도와 챔버 온도는 다르다. 유리에 붙은 온도계는 참고만 한다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%98%A4%EB%B8%90%20%EB%82%B4%EB%B6%80%20%EC%98%A8%EB%8F%84%EA%B3%84%20Oven%20thermometer&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%98%A4%EB%B8%90%20%EB%82%B4%EB%B6%80%20%EC%98%A8%EB%8F%84%EA%B3%84%20Oven%20thermometer&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%98%A4%EB%B8%90%20%EB%82%B4%EB%B6%80%20%EC%98%A8%EB%8F%84%EA%B3%84%20Oven%20thermometer\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%98%A4%EB%B8%90%20%EB%82%B4%EB%B6%80%20%EC%98%A8%EB%8F%84%EA%B3%84%20Oven%20thermometer\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%98%A4%EB%B8%90%20%EB%82%B4%EB%B6%80%20%EC%98%A8%EB%8F%84%EA%B3%84%20Oven%20thermometer\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["새 오븐은 빈 트레이에 온도계를 두고 3회 이상 재서 단별 표를 만든다.", "표시 180℃가 실제 165℃라면 레시피 온도를 15℃ 올려 잡는다."],
+  related: ['도구·구매', '도구 전체 목록', "오븐 내부 온도계"]
+});
+
+DB.push({
+  id: "gt07", cat: 'tool', title: "당도계 (브릭스)", en: "Brix refractometer", exam: false,
+  tags: ["measure", "도구", "당도계 (브릭스)", "Brix refractometer"],
+  summary: "0~32 / 0~90 Brix · 퓨레·시럽·젤리·아이싱·음료의 당도 관리, 과일 숙도 판정 · 2만~10만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>0~32 / 0~90 Brix · 굴절식 · ATC(자동온도보정)</td></tr><tr><td>확인가(2026-11 시세)</td><td>2만~10만원</td></tr><tr><td>주 용도</td><td>퓨레·시럽·젤리·아이싱·음료의 당도 관리, 과일 숙도 판정.</td></tr><tr><td>대표 브랜드</td><td>아타고(ATAGO) · 밀워키 · 국산</td></tr></table></div><h4>고르는 기준</h4><ul><li>ATC(자동온도보정) 표시가 있는 모델을 고른다.</li><li>증류수로 영점을 맞추고, 측정 전 프리즘을 닦는다.</li><li>점도가 높은 퓨레는 소량 희석해 재고 희석배수를 곱한다.</li></ul><h4>실무 주의</h4><p>프리즘에 손상이 가면 값이 틀어진다. 렌즈천으로 닦는다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EB%8B%B9%EB%8F%84%EA%B3%84%20%28%EB%B8%8C%EB%A6%AD%EC%8A%A4%29%20Brix%20refractometer&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EB%8B%B9%EB%8F%84%EA%B3%84%20%28%EB%B8%8C%EB%A6%AD%EC%8A%A4%29%20Brix%20refractometer&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EB%8B%B9%EB%8F%84%EA%B3%84%20%28%EB%B8%8C%EB%A6%AD%EC%8A%A4%29%20Brix%20refractometer\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EB%8B%B9%EB%8F%84%EA%B3%84%20%28%EB%B8%8C%EB%A6%AD%EC%8A%A4%29%20Brix%20refractometer\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EB%8B%B9%EB%8F%84%EA%B3%84%20%28%EB%B8%8C%EB%A6%AD%EC%8A%A4%29%20Brix%20refractometer\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["젤리는 당도 30~40 Brix가 탄력과 보존의 균형점이다.", "시럽은 65~70 Brix면 상온 보관성이 생긴다."],
+  related: ['도구·구매', '도구 전체 목록', "당도계 (브릭스)"]
+});
+
+DB.push({
+  id: "gt08", cat: 'tool', title: "스텐 믹싱볼 세트", en: "Stainless mixing bowls", exam: false,
+  tags: ["mix", "도구", "스텐 믹싱볼 세트", "Stainless mixing bowls", "볼"],
+  summary: "18-8 스텐 · 머랭·크림 휘핑, 반죽 혼합, 중탕, 재료 담기 · 2만~8만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>18-8 스텐 · 16~30cm 3~5개 세트 · 바닥 라운드 · 뚜껑 옵션</td></tr><tr><td>확인가(2026-11 시세)</td><td>2만~8만원</td></tr><tr><td>주 용도</td><td>머랭·크림 휘핑, 반죽 혼합, 중탕, 재료 담기.</td></tr><tr><td>대표 브랜드</td><td>리한 · 키친아트 · 국산 18-8 · 스타우브(에나멜)</td></tr></table></div><h4>고르는 기준</h4><ul><li>볼 지름은 재료 부피의 3배 이상이어야 휘핑이 잘 된다.</li><li>바닥이 라운드인 볼이 주걱으로 긁기 좋다.</li><li>중탕용은 내열 유리나 스텐. 알루미늄은 산성 재료에 반응한다.</li></ul><h4>실무 주의</h4><p>알루미늄 볼에 머랭을 만들면 변색·금속 냄새가 날 수 있다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%8A%A4%ED%85%90%20%EB%AF%B9%EC%8B%B1%EB%B3%BC%20%EC%84%B8%ED%8A%B8%20Stainless%20mixing%20bowls&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%8A%A4%ED%85%90%20%EB%AF%B9%EC%8B%B1%EB%B3%BC%20%EC%84%B8%ED%8A%B8%20Stainless%20mixing%20bowls&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%8A%A4%ED%85%90%20%EB%AF%B9%EC%8B%B1%EB%B3%BC%20%EC%84%B8%ED%8A%B8%20Stainless%20mixing%20bowls\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%8A%A4%ED%85%90%20%EB%AF%B9%EC%8B%B1%EB%B3%BC%20%EC%84%B8%ED%8A%B8%20Stainless%20mixing%20bowls\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%8A%A4%ED%85%90%20%EB%AF%B9%EC%8B%B1%EB%B3%BC%20%EC%84%B8%ED%8A%B8%20Stainless%20mixing%20bowls\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["머랭은 24cm, 크림은 20cm, 소스는 16cm처럼 크기를 나눠 쓰면 편하다.", "뚜껑이 있는 볼은 냉장 숙성에 그대로 쓴다."],
+  related: ['도구·구매', '도구 전체 목록', "스텐 믹싱볼 세트"]
+});
+
+DB.push({
+  id: "gt09", cat: 'tool', title: "핸드블렌더", en: "Stick / immersion blender", exam: false,
+  tags: ["mix", "도구", "핸드블렌더", "Stick / immersion blender"],
+  summary: "200~600W · 퓨레·가나슈·커스터드 유화, 수프, 소량 크림 · 2만~10만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>200~600W · 스틱형 · 분리 세척 · 벨·날 세트</td></tr><tr><td>확인가(2026-11 시세)</td><td>2만~10만원</td></tr><tr><td>주 용도</td><td>퓨레·가나슈·커스터드 유화, 수프, 소량 크림.</td></tr><tr><td>대표 브랜드</td><td>브라운 · 필립스 · 테팔 · 키첸</td></tr></table></div><h4>고르는 기준</h4><ul><li>분리 세척되는 날 부분이 위생적이다.</li><li>500W 이상이면 퓨레가 매끈하다. 약하면 덩어리가 남는다.</li><li>볼에 밀착해 기울이면 공기가 덜 들어간다.</li></ul><h4>실무 주의</h4><p>반죽기 대용으로 쓰지 않는다. 모터가 과열되고 글루텐이 과도하게 발달한다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%ED%95%B8%EB%93%9C%EB%B8%94%EB%A0%8C%EB%8D%94%20Stick%20/%20immersion%20blender&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%ED%95%B8%EB%93%9C%EB%B8%94%EB%A0%8C%EB%8D%94%20Stick%20/%20immersion%20blender&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%ED%95%B8%EB%93%9C%EB%B8%94%EB%A0%8C%EB%8D%94%20Stick%20/%20immersion%20blender\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%ED%95%B8%EB%93%9C%EB%B8%94%EB%A0%8C%EB%8D%94%20Stick%20/%20immersion%20blender\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%ED%95%B8%EB%93%9C%EB%B8%94%EB%A0%8C%EB%8D%94%20Stick%20/%20immersion%20blender\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["가나슈 유화는 40~45℃에서 핸드블렌더로 30초만 돌린다.", "거품이 생기면 10분 두면 대부분 올라온다."],
+  related: ['도구·구매', '도구 전체 목록', "핸드블렌더"]
+});
+
+DB.push({
+  id: "gt10", cat: 'tool', title: "고운 체", en: "Fine sieve", exam: false,
+  tags: ["mix", "도구", "고운 체", "Fine sieve"],
+  summary: "40~60mesh · 박력분·아몬드가루·슈가파우더·코코아 체질, 가루 뿌리기 · 5천~2만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>40~60mesh · 15~20cm · 스텐 이중망</td></tr><tr><td>확인가(2026-11 시세)</td><td>5천~2만원</td></tr><tr><td>주 용도</td><td>박력분·아몬드가루·슈가파우더·코코아 체질, 가루 뿌리기.</td></tr><tr><td>대표 브랜드</td><td>마지마야 · 국산 스텐 · 리한</td></tr></table></div><h4>고르는 기준</h4><ul><li>40~60mesh가 제과용 고운 체다. 20mesh는 굵어서 체질이 거의 안 된다.</li><li>손잡이형과 양손형이 있다. 양손형이 넓게 펼 수 있어 빠르다.</li></ul><h4>실무 주의</h4><p>체에 남은 덩어리를 누르지 말고 버린다. 누르면 굵은 알갱이가 내려간다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EA%B3%A0%EC%9A%B4%20%EC%B2%B4%20Fine%20sieve&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EA%B3%A0%EC%9A%B4%20%EC%B2%B4%20Fine%20sieve&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EA%B3%A0%EC%9A%B4%20%EC%B2%B4%20Fine%20sieve\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EA%B3%A0%EC%9A%B4%20%EC%B2%B4%20Fine%20sieve\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EA%B3%A0%EC%9A%B4%20%EC%B2%B4%20Fine%20sieve\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["가루는 두 번 체로 치면 공기가 고르게 섞인다.", "아몬드가루는 체질 후 남은 껍질을 버려야 질감이 고와진다."],
+  related: ['도구·구매', '도구 전체 목록', "고운 체"]
+});
+
+DB.push({
+  id: "gt11", cat: 'tool', title: "전동체 (진동체)", en: "Electric sifter", exam: false,
+  tags: ["mix", "도구", "전동체 (진동체)", "Electric sifter"],
+  summary: "진동식 · 대량 가루 체질(아몬드가루·박력분·슈가파우더), 업장 생산 · 15만~40만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>진동식 · 20~30cm · 220V · 시간 조절</td></tr><tr><td>확인가(2026-11 시세)</td><td>15만~40만원</td></tr><tr><td>주 용도</td><td>대량 가루 체질(아몬드가루·박력분·슈가파우더), 업장 생산.</td></tr><tr><td>대표 브랜드</td><td>국산 업소용 · 수입</td></tr></table></div><h4>고르는 기준</h4><ul><li>1회 1kg 이하로 넣는다. 많이 넣으면 망이 막힌다.</li><li>망은 소모품이다. 예비 망을 함께 두는 편이 좋다.</li><li>소량만 쓴다면 손 체로 충분하다.</li></ul><h4>실무 주의</h4><p>진동으로 가루가 날린다. 후드나 물티슈로 덮고 쓴다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%A0%84%EB%8F%99%EC%B2%B4%20%28%EC%A7%84%EB%8F%99%EC%B2%B4%29%20Electric%20sifter&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%A0%84%EB%8F%99%EC%B2%B4%20%28%EC%A7%84%EB%8F%99%EC%B2%B4%29%20Electric%20sifter&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%A0%84%EB%8F%99%EC%B2%B4%20%28%EC%A7%84%EB%8F%99%EC%B2%B4%29%20Electric%20sifter\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%A0%84%EB%8F%99%EC%B2%B4%20%28%EC%A7%84%EB%8F%99%EC%B2%B4%29%20Electric%20sifter\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%A0%84%EB%8F%99%EC%B2%B4%20%28%EC%A7%84%EB%8F%99%EC%B2%B4%29%20Electric%20sifter\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["아몬드가루처럼 유분이 있는 가루는 30초 이상 돌리면 뭉친다.", "사용 후 망을 뒤집어 털고 마른 천으로 닦는다."],
+  related: ['도구·구매', '도구 전체 목록', "전동체 (진동체)"]
+});
+
+DB.push({
+  id: "gt12", cat: 'tool', title: "실리콘 주걱", en: "Silicone spatula", exam: false,
+  tags: ["mix", "도구", "실리콘 주걱", "Silicone spatula", "주걱"],
+  summary: "일체형 · 볼 긁기, 머랭 폴딩, 반죽 옮기기 · 3천~2만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>일체형 · 내열 230~250℃ · 25~30cm · 곡면/직선</td></tr><tr><td>확인가(2026-11 시세)</td><td>3천~2만원</td></tr><tr><td>주 용도</td><td>볼 긁기, 머랭 폴딩, 반죽 옮기기.</td></tr><tr><td>대표 브랜드</td><td>레쿠에 · 마테퍼 · 오쿠 · 국산</td></tr></table></div><h4>고르는 기준</h4><ul><li>손잡이가 분리되지 않는 일체형이 위생적이다.</li><li>날이 얇고 유연한 것이 폴딩에 좋다.</li><li>내열 250℃ 이상 표기를 확인한다.</li></ul><h4>실무 주의</h4><p>날이 갈라지거나 변색되면 교체한다. 조각이 떨어져 나갈 수 있다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%8B%A4%EB%A6%AC%EC%BD%98%20%EC%A3%BC%EA%B1%B1%20Silicone%20spatula&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%8B%A4%EB%A6%AC%EC%BD%98%20%EC%A3%BC%EA%B1%B1%20Silicone%20spatula&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%8B%A4%EB%A6%AC%EC%BD%98%20%EC%A3%BC%EA%B1%B1%20Silicone%20spatula\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%8B%A4%EB%A6%AC%EC%BD%98%20%EC%A3%BC%EA%B1%B1%20Silicone%20spatula\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%8B%A4%EB%A6%AC%EC%BD%98%20%EC%A3%BC%EA%B1%B1%20Silicone%20spatula\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["폴딩은 볼을 돌리며 바닥부터 크게 뒤집는다. 30회를 넘기지 않는다.", "버터크림은 주걱으로 눌러 주걱에 묻은 크림이 깨끗하게 떨어지면 완성."],
+  related: ['도구·구매', '도구 전체 목록', "실리콘 주걱"]
+});
+
+DB.push({
+  id: "gt13", cat: 'tool', title: "L자 스패츌러", en: "L-shaped spatula", exam: false,
+  tags: ["mix", "도구", "L자 스패츌러", "L-shaped spatula", "스패츌러"],
+  summary: "스텐 · 팬 옆면·바닥 긁기, 아이싱 마무리, 케이크 옮기기 · 5천~2만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>스텐 · L자 · 15~20cm · 손잡이 일체형</td></tr><tr><td>확인가(2026-11 시세)</td><td>5천~2만원</td></tr><tr><td>주 용도</td><td>팬 옆면·바닥 긁기, 아이싱 마무리, 케이크 옮기기.</td></tr><tr><td>대표 브랜드</td><td>마테퍼 · 마지마야 · 국산</td></tr></table></div><h4>고르는 기준</h4><ul><li>각진 모서리가 팬 구석까지 닿는지 확인한다.</li><li>날이 너무 두꺼우면 아이싱이 두껍게 남는다.</li></ul><h4>실무 주의</h4><p>코팅 팬을 긁으면 코팅이 벗겨진다. 코팅 팬에는 실리콘 주걱을 쓴다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=L%EC%9E%90%20%EC%8A%A4%ED%8C%A8%EC%B8%8C%EB%9F%AC%20L-shaped%20spatula&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=L%EC%9E%90%20%EC%8A%A4%ED%8C%A8%EC%B8%8C%EB%9F%AC%20L-shaped%20spatula&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20L%EC%9E%90%20%EC%8A%A4%ED%8C%A8%EC%B8%8C%EB%9F%AC%20L-shaped%20spatula\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20L%EC%9E%90%20%EC%8A%A4%ED%8C%A8%EC%B8%8C%EB%9F%AC%20L-shaped%20spatula\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20L%EC%9E%90%20%EC%8A%A4%ED%8C%A8%EC%B8%8C%EB%9F%AC%20L-shaped%20spatula\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["케이크 시트를 옮길 때 L자로 바닥을 받치면 부서지지 않는다.", "팬에 남은 반죽을 긁어 모으면 로스가 줄어든다."],
+  related: ['도구·구매', '도구 전체 목록', "L자 스패츌러"]
+});
+
+DB.push({
+  id: "gt14", cat: 'tool', title: "일자 스패츌러", en: "Straight / offset spatula", exam: false,
+  tags: ["mix", "도구", "일자 스패츌러", "Straight / offset spatula", "스패츌러"],
+  summary: "스텐 유연 날 · 케이크 아이싱, 팬닝, 초콜릿 스프레드 · 1만~3만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>스텐 유연 날 · 20~30cm · 오프셋(꺾인)형</td></tr><tr><td>확인가(2026-11 시세)</td><td>1만~3만원</td></tr><tr><td>주 용도</td><td>케이크 아이싱, 팬닝, 초콜릿 스프레드.</td></tr><tr><td>대표 브랜드</td><td>마테퍼 · 아테코 · 마지마야</td></tr></table></div><h4>고르는 기준</h4><ul><li>날이 얇고 탄력 있는 것이 아이싱에 좋다.</li><li>오프셋형은 손이 팬에 닿지 않아 팬닝이 편하다.</li></ul><h4>실무 주의</h4><p>손잡이가 금속이면 열이 전달된다. 가스불 위에 두지 않는다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%9D%BC%EC%9E%90%20%EC%8A%A4%ED%8C%A8%EC%B8%8C%EB%9F%AC%20Straight%20/%20offset%20spatula&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%9D%BC%EC%9E%90%20%EC%8A%A4%ED%8C%A8%EC%B8%8C%EB%9F%AC%20Straight%20/%20offset%20spatula&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%9D%BC%EC%9E%90%20%EC%8A%A4%ED%8C%A8%EC%B8%8C%EB%9F%AC%20Straight%20/%20offset%20spatula\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%9D%BC%EC%9E%90%20%EC%8A%A4%ED%8C%A8%EC%B8%8C%EB%9F%AC%20Straight%20/%20offset%20spatula\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%9D%BC%EC%9E%90%20%EC%8A%A4%ED%8C%A8%EC%B8%8C%EB%9F%AC%20Straight%20/%20offset%20spatula\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["아이싱은 회전판을 돌리며 스패츌러를 세워 세운다.", "초콜릿 스프레드는 30~32℃에서 얇게 편다."],
+  related: ['도구·구매', '도구 전체 목록', "일자 스패츌러"]
+});
+
+DB.push({
+  id: "gt15", cat: 'tool', title: "스텐 도우 스크래퍼", en: "Bench scraper", exam: false,
+  tags: ["mix", "도구", "스텐 도우 스크래퍼", "Bench scraper", "스크래퍼"],
+  summary: "스텐 날 15cm · 반죽 분할, 작업대 청소, 가루 모으기, 초콜릿 판 정리 · 3천~1.5만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>스텐 날 15cm · 높이 5~6cm · 눈금 · 손잡이</td></tr><tr><td>확인가(2026-11 시세)</td><td>3천~1.5만원</td></tr><tr><td>주 용도</td><td>반죽 분할, 작업대 청소, 가루 모으기, 초콜릿 판 정리.</td></tr><tr><td>대표 브랜드</td><td>마테퍼 · 마지마야 · 국산</td></tr></table></div><h4>고르는 기준</h4><ul><li>눈금이 있으면 분할·두께 확인이 빠르다.</li><li>날과 손잡이가 일체형이 흔들리지 않는다.</li></ul><h4>실무 주의</h4><p>날이 날카롭다. 손을 씻을 때 베이지 않게 주의한다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%8A%A4%ED%85%90%20%EB%8F%84%EC%9A%B0%20%EC%8A%A4%ED%81%AC%EB%9E%98%ED%8D%BC%20Bench%20scraper&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%8A%A4%ED%85%90%20%EB%8F%84%EC%9A%B0%20%EC%8A%A4%ED%81%AC%EB%9E%98%ED%8D%BC%20Bench%20scraper&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%8A%A4%ED%85%90%20%EB%8F%84%EC%9A%B0%20%EC%8A%A4%ED%81%AC%EB%9E%98%ED%8D%BC%20Bench%20scraper\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%8A%A4%ED%85%90%20%EB%8F%84%EC%9A%B0%20%EC%8A%A4%ED%81%AC%EB%9E%98%ED%8D%BC%20Bench%20scraper\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%8A%A4%ED%85%90%20%EB%8F%84%EC%9A%B0%20%EC%8A%A4%ED%81%AC%EB%9E%98%ED%8D%BC%20Bench%20scraper\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["반죽 분할은 스크래퍼로 눌러 자르듯이 한다. 잡아당기면 결이 찢어진다.", "작업대에 붙은 반죽은 스크래퍼를 30도로 눕혀 긁는다."],
+  related: ['도구·구매', '도구 전체 목록', "스텐 도우 스크래퍼"]
+});
+
+DB.push({
+  id: "gt16", cat: 'tool', title: "실리콘 도우 스크래퍼", en: "Silicone scraper", exam: false,
+  tags: ["mix", "도구", "실리콘 도우 스크래퍼", "Silicone scraper", "스크래퍼"],
+  summary: "내열 250℃ · 볼 안 반죽 긁기, 팬 반죽 모으기, 코팅 팬 작업 · 5천~2만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>내열 250℃ · 곡면/직선 · 25~30cm</td></tr><tr><td>확인가(2026-11 시세)</td><td>5천~2만원</td></tr><tr><td>주 용도</td><td>볼 안 반죽 긁기, 팬 반죽 모으기, 코팅 팬 작업.</td></tr><tr><td>대표 브랜드</td><td>레쿠에 · 오쿠 · 국산</td></tr></table></div><h4>고르는 기준</h4><ul><li>볼 곡면에 맞는 곡선형과 작업대용 직선형을 하나씩 둔다.</li><li>열에 강한 실리콘은 뜨거운 시럽 작업에도 쓸 수 있다.</li></ul><h4>실무 주의</h4><p>고온 팬에 직접 오래 대면 변형된다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%8B%A4%EB%A6%AC%EC%BD%98%20%EB%8F%84%EC%9A%B0%20%EC%8A%A4%ED%81%AC%EB%9E%98%ED%8D%BC%20Silicone%20scraper&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%8B%A4%EB%A6%AC%EC%BD%98%20%EB%8F%84%EC%9A%B0%20%EC%8A%A4%ED%81%AC%EB%9E%98%ED%8D%BC%20Silicone%20scraper&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%8B%A4%EB%A6%AC%EC%BD%98%20%EB%8F%84%EC%9A%B0%20%EC%8A%A4%ED%81%AC%EB%9E%98%ED%8D%BC%20Silicone%20scraper\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%8B%A4%EB%A6%AC%EC%BD%98%20%EB%8F%84%EC%9A%B0%20%EC%8A%A4%ED%81%AC%EB%9E%98%ED%8D%BC%20Silicone%20scraper\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%8B%A4%EB%A6%AC%EC%BD%98%20%EB%8F%84%EC%9A%B0%20%EC%8A%A4%ED%81%AC%EB%9E%98%ED%8D%BC%20Silicone%20scraper\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["볼에 붙은 반죽을 긁어내면 로스가 5% 줄어든다.", "코팅 팬에는 스텐 대신 실리콘을 쓴다."],
+  related: ['도구·구매', '도구 전체 목록', "실리콘 도우 스크래퍼"]
+});
+
+DB.push({
+  id: "gt17", cat: 'tool', title: "버터커터", en: "Butter cutter", exam: false,
+  tags: ["mix", "도구", "버터커터", "Butter cutter", "커터"],
+  summary: "스텐 와이어 또는 블레이드 · 냉동·냉장 버터를 1cm 큐브로 자르기, 파이지·크루아상용 버터 정형 · 1만~4만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>스텐 와이어 또는 블레이드 · 1cm 간격 · 손잡이</td></tr><tr><td>확인가(2026-11 시세)</td><td>1만~4만원</td></tr><tr><td>주 용도</td><td>냉동·냉장 버터를 1cm 큐브로 자르기, 파이지·크루아상용 버터 정형.</td></tr><tr><td>대표 브랜드</td><td>마테퍼 · 마지마야 · 국산</td></tr></table></div><h4>고르는 기준</h4><ul><li>와이어형은 냉동 버터도 자르지만 큐브가 조금 뭉개진다.</li><li>블레이드형은 모서리가 깔끔해 라미네이션에 좋다.</li><li>간격(1cm·1.5cm)이 용도에 맞는지 확인한다.</li></ul><h4>실무 주의</h4><p>실온 버터는 눌려서 모양이 안 나온다. 5~10℃ 냉장 상태에서 자른다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EB%B2%84%ED%84%B0%EC%BB%A4%ED%84%B0%20Butter%20cutter&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EB%B2%84%ED%84%B0%EC%BB%A4%ED%84%B0%20Butter%20cutter&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EB%B2%84%ED%84%B0%EC%BB%A4%ED%84%B0%20Butter%20cutter\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EB%B2%84%ED%84%B0%EC%BB%A4%ED%84%B0%20Butter%20cutter\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EB%B2%84%ED%84%B0%EC%BB%A4%ED%84%B0%20Butter%20cutter\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["버터는 1cm 큐브가 되면 표면적이 일정해져 크림화가 고르다.", "자른 버터는 유산지 사이에 두고 냉장 보관한다."],
+  related: ['도구·구매', '도구 전체 목록', "버터커터"]
+});
+
+DB.push({
+  id: "gt18", cat: 'tool', title: "아크릴 밀대봉", en: "Acrylic rolling pin", exam: false,
+  tags: ["shape", "도구", "아크릴 밀대봉", "Acrylic rolling pin", "밀대"],
+  summary: "3~5mm 두께 · 쿠키·타르트·페이스트리 반죽을 균일 두께로 밀기 · 1만~3만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>3~5mm 두께 · 30~50cm · 논스틱 · 양끝 손잡이</td></tr><tr><td>확인가(2026-11 시세)</td><td>1만~3만원</td></tr><tr><td>주 용도</td><td>쿠키·타르트·페이스트리 반죽을 균일 두께로 밀기.</td></tr><tr><td>대표 브랜드</td><td>국산 · 마지마야</td></tr></table></div><h4>고르는 기준</h4><ul><li>아크릴은 반죽이 달라붙지 않아 덧가루를 줄일 수 있다.</li><li>지름 3~5cm가 다루기 좋다. 너무 가늘면 힘이 든다.</li></ul><h4>실무 주의</h4><p>열에 약해 뜨거운 물에 담그면 휜다. 미지근한 물로 닦는다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%95%84%ED%81%AC%EB%A6%B4%20%EB%B0%80%EB%8C%80%EB%B4%89%20Acrylic%20rolling%20pin&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%95%84%ED%81%AC%EB%A6%B4%20%EB%B0%80%EB%8C%80%EB%B4%89%20Acrylic%20rolling%20pin&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%95%84%ED%81%AC%EB%A6%B4%20%EB%B0%80%EB%8C%80%EB%B4%89%20Acrylic%20rolling%20pin\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%95%84%ED%81%AC%EB%A6%B4%20%EB%B0%80%EB%8C%80%EB%B4%89%20Acrylic%20rolling%20pin\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%95%84%ED%81%AC%EB%A6%B4%20%EB%B0%80%EB%8C%80%EB%B4%89%20Acrylic%20rolling%20pin\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["반죽은 냉장 휴지 후 밀어야 수축이 적다.", "밀 때는 가운데부터 바깥으로, 한 방향으로 민다."],
+  related: ['도구·구매', '도구 전체 목록', "아크릴 밀대봉"]
+});
+
+DB.push({
+  id: "gt19", cat: 'tool', title: "두께 가이드 링", en: "Rolling pin thickness rings", exam: false,
+  tags: ["shape", "도구", "두께 가이드 링", "Rolling pin thickness rings"],
+  summary: "3 / 5 / 8 / 10mm · 쿠키·타르트 반죽 두께를 규격에 맞춰 균일하게 밀기 · 2만~5만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>3 / 5 / 8 / 10mm · 밀대봉 직경 맞춤 · 2개 1조</td></tr><tr><td>확인가(2026-11 시세)</td><td>2만~5만원</td></tr><tr><td>주 용도</td><td>쿠키·타르트 반죽 두께를 규격에 맞춰 균일하게 밀기.</td></tr><tr><td>대표 브랜드</td><td>마테퍼 · 마지마야 · 국산</td></tr></table></div><h4>고르는 기준</h4><ul><li>밀대봉 지름에 맞는 링을 골라야 헛돌지 않는다.</li><li>3mm는 쿠키, 5mm는 타르트, 8~10mm는 파이지에 쓴다.</li></ul><h4>실무 주의</h4><p>링 안쪽에 반죽이 말려 들어가면 두께가 틀어진다. 중간에 빼서 닦는다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EB%91%90%EA%BB%98%20%EA%B0%80%EC%9D%B4%EB%93%9C%20%EB%A7%81%20Rolling%20pin%20thickness%20rings&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EB%91%90%EA%BB%98%20%EA%B0%80%EC%9D%B4%EB%93%9C%20%EB%A7%81%20Rolling%20pin%20thickness%20rings&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EB%91%90%EA%BB%98%20%EA%B0%80%EC%9D%B4%EB%93%9C%20%EB%A7%81%20Rolling%20pin%20thickness%20rings\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EB%91%90%EA%BB%98%20%EA%B0%80%EC%9D%B4%EB%93%9C%20%EB%A7%81%20Rolling%20pin%20thickness%20rings\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EB%91%90%EA%BB%98%20%EA%B0%80%EC%9D%B4%EB%93%9C%20%EB%A7%81%20Rolling%20pin%20thickness%20rings\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["시험·생산에서 두께 규격을 맞출 때 가장 확실하다.", "링 없이 눈대중으로 밀면 1~2mm 차이가 난다."],
+  related: ['도구·구매', '도구 전체 목록', "두께 가이드 링"]
+});
+
+DB.push({
+  id: "gt20", cat: 'tool', title: "긴 밀대 (라미네이션)", en: "Long rolling pin", exam: false,
+  tags: ["shape", "도구", "긴 밀대 (라미네이션)", "Long rolling pin", "밀대"],
+  summary: "45~60cm · 크루아상·퍼프 페이스트리처럼 넓은 시트를 밀 때 · 2만~6만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>45~60cm · 원목 또는 스텐 · 지름 4~6cm</td></tr><tr><td>확인가(2026-11 시세)</td><td>2만~6만원</td></tr><tr><td>주 용도</td><td>크루아상·퍼프 페이스트리처럼 넓은 시트를 밀 때.</td></tr><tr><td>대표 브랜드</td><td>마지마야 · 국산 원목</td></tr></table></div><h4>고르는 기준</h4><ul><li>길수록 한 번에 넓게 밀 수 있어 층이 고르다.</li><li>원목은 무게가 있어 힘이 덜 들지만 물세척이 안 된다.</li></ul><h4>실무 주의</h4><p>원목 밀대는 물에 담그면 갈라진다. 마른 천으로 닦고 기름을 먹인다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EA%B8%B4%20%EB%B0%80%EB%8C%80%20%28%EB%9D%BC%EB%AF%B8%EB%84%A4%EC%9D%B4%EC%85%98%29%20Long%20rolling%20pin&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EA%B8%B4%20%EB%B0%80%EB%8C%80%20%28%EB%9D%BC%EB%AF%B8%EB%84%A4%EC%9D%B4%EC%85%98%29%20Long%20rolling%20pin&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EA%B8%B4%20%EB%B0%80%EB%8C%80%20%28%EB%9D%BC%EB%AF%B8%EB%84%A4%EC%9D%B4%EC%85%98%29%20Long%20rolling%20pin\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EA%B8%B4%20%EB%B0%80%EB%8C%80%20%28%EB%9D%BC%EB%AF%B8%EB%84%A4%EC%9D%B4%EC%85%98%29%20Long%20rolling%20pin\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EA%B8%B4%20%EB%B0%80%EB%8C%80%20%28%EB%9D%BC%EB%AF%B8%EB%84%A4%EC%9D%B4%EC%85%98%29%20Long%20rolling%20pin\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["라미네이션은 반죽과 버터의 경도가 같아야 층이 깨지지 않는다.", "밀 때는 위에서 눌러 균일하게 편다."],
+  related: ['도구·구매', '도구 전체 목록', "긴 밀대 (라미네이션)"]
+});
+
+DB.push({
+  id: "gt21", cat: 'tool', title: "페이스트리 휠 커터", en: "Pastry wheel cutter", exam: false,
+  tags: ["shape", "도구", "페이스트리 휠 커터", "Pastry wheel cutter", "커터"],
+  summary: "회전 날 · 페이스트리 격자·리본 커팅, 라비올리·쿠키 컷 · 1만~3만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>회전 날 · 1~5륜 · 스테인리스 · 손잡이</td></tr><tr><td>확인가(2026-11 시세)</td><td>1만~3만원</td></tr><tr><td>주 용도</td><td>페이스트리 격자·리본 커팅, 라비올리·쿠키 컷.</td></tr><tr><td>대표 브랜드</td><td>마테퍼 · 아테코 · 국산</td></tr></table></div><h4>고르는 기준</h4><ul><li>1륜은 곡선, 5륜은 격자·직선을 한 번에 낸다.</li><li>날이 흔들리지 않고 잘 도는지 확인한다.</li></ul><h4>실무 주의</h4><p>작업대에 힘을 주면 상판에 자국이 난다. 반죽 위에서만 굴린다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%ED%8E%98%EC%9D%B4%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%9C%A0%20%EC%BB%A4%ED%84%B0%20Pastry%20wheel%20cutter&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%ED%8E%98%EC%9D%B4%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%9C%A0%20%EC%BB%A4%ED%84%B0%20Pastry%20wheel%20cutter&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%ED%8E%98%EC%9D%B4%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%9C%A0%20%EC%BB%A4%ED%84%B0%20Pastry%20wheel%20cutter\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%ED%8E%98%EC%9D%B4%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%9C%A0%20%EC%BB%A4%ED%84%B0%20Pastry%20wheel%20cutter\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%ED%8E%98%EC%9D%B4%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%9C%A0%20%EC%BB%A4%ED%84%B0%20Pastry%20wheel%20cutter\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["격자 무늬는 반죽을 자르지 않고 눌러 표시만 내는 용도로도 쓴다.", "자른 반죽은 바로 옮기지 말고 냉장해 모양을 잡는다."],
+  related: ['도구·구매', '도구 전체 목록', "페이스트리 휠 커터"]
+});
+
+DB.push({
+  id: "gt22", cat: 'tool', title: "쿠키 스쿱", en: "Cookie scoop", exam: false,
+  tags: ["shape", "도구", "쿠키 스쿱", "Cookie scoop", "스쿱"],
+  summary: "3~6cm · 쿠키·머핀·치즈볼 반죽을 같은 크기로 분할 · 5천~2만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>3~6cm · 20~40호 · 스프링 손잡이 · 스테인리스</td></tr><tr><td>확인가(2026-11 시세)</td><td>5천~2만원</td></tr><tr><td>주 용도</td><td>쿠키·머핀·치즈볼 반죽을 같은 크기로 분할.</td></tr><tr><td>대표 브랜드</td><td>아테코 · 국산 · 업소용</td></tr></table></div><h4>고르는 기준</h4><ul><li>호수가 작을수록 크다. 30호는 지름 4cm 정도.</li><li>스프링이 부드럽고 날이 반죽을 잘 떼는지 확인한다.</li></ul><h4>실무 주의</h4><p>단단한 냉장 반죽은 스쿱이 휜다. 16~20℃로 두고 뜬다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%BF%A0%ED%82%A4%20%EC%8A%A4%EC%BF%B1%20Cookie%20scoop&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%BF%A0%ED%82%A4%20%EC%8A%A4%EC%BF%B1%20Cookie%20scoop&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%BF%A0%ED%82%A4%20%EC%8A%A4%EC%BF%B1%20Cookie%20scoop\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%BF%A0%ED%82%A4%20%EC%8A%A4%EC%BF%B1%20Cookie%20scoop\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%BF%A0%ED%82%A4%20%EC%8A%A4%EC%BF%B1%20Cookie%20scoop\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["스쿱으로 뜬 반죽은 손으로 굴리지 않아도 모양이 균일하다.", "분할무게는 스쿱에 한 번 담은 양으로 일정하게 맞춘다."],
+  related: ['도구·구매', '도구 전체 목록', "쿠키 스쿱"]
+});
+
+DB.push({
+  id: "gt23", cat: 'tool', title: "짤주머니·커플러", en: "Piping bag & coupler", exam: false,
+  tags: ["shape", "도구", "짤주머니·커플러", "Piping bag & coupler", "짤주머니"],
+  summary: "30~50cm · 크림·슈·마카롱·가나슈 짜기, 깍지 교체 · 2천~2만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>30~50cm · 1회용 PE/캔버스 · 커플러 2~3피스</td></tr><tr><td>확인가(2026-11 시세)</td><td>2천~2만원</td></tr><tr><td>주 용도</td><td>크림·슈·마카롱·가나슈 짜기, 깍지 교체.</td></tr><tr><td>대표 브랜드</td><td>윌튼 · 아테코 · 국산</td></tr></table></div><h4>고르는 기준</h4><ul><li>커플러가 있으면 깍지를 바꿔 끼울 수 있어 주머니를 여러 개 준비하지 않아도 된다.</li><li>1회용은 위생적이지만 강한 압력에 터진다. 캔버스는 오래 쓴다.</li></ul><h4>실무 주의</h4><p>주머니를 너무 꽉 채우면 손 힘이 약해지고 터진다. 2/3만 채운다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%A7%A4%EC%A3%BC%EB%A8%B8%EB%8B%88%C2%B7%EC%BB%A4%ED%94%8C%EB%9F%AC%20Piping%20bag%20%26%20coupler&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%A7%A4%EC%A3%BC%EB%A8%B8%EB%8B%88%C2%B7%EC%BB%A4%ED%94%8C%EB%9F%AC%20Piping%20bag%20%26%20coupler&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%A7%A4%EC%A3%BC%EB%A8%B8%EB%8B%88%C2%B7%EC%BB%A4%ED%94%8C%EB%9F%AC%20Piping%20bag%20%26%20coupler\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%A7%A4%EC%A3%BC%EB%A8%B8%EB%8B%88%C2%B7%EC%BB%A4%ED%94%8C%EB%9F%AC%20Piping%20bag%20%26%20coupler\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%A7%A4%EC%A3%BC%EB%A8%B8%EB%8B%88%C2%B7%EC%BB%A4%ED%94%8C%EB%9F%AC%20Piping%20bag%20%26%20coupler\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["깍지는 커플러 안쪽에 끝까지 끼우고 링으로 조인다.", "짜는 동안 윗부분을 비틀어 공기를 빼면 모양이 고르다."],
+  related: ['도구·구매', '도구 전체 목록', "짤주머니·커플러"]
+});
+
+DB.push({
+  id: "gt24", cat: 'tool', title: "아이싱 콤", en: "Icing comb", exam: false,
+  tags: ["shape", "도구", "아이싱 콤", "Icing comb", "콤"],
+  summary: "스텐/아크릴 · 케이크 옆면·윗면에 줄무늬·물결 패턴 내기 · 5천~2만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>스텐/아크릴 · 3~5cm 폭 · 톱니 간격 2~5mm</td></tr><tr><td>확인가(2026-11 시세)</td><td>5천~2만원</td></tr><tr><td>주 용도</td><td>케이크 옆면·윗면에 줄무늬·물결 패턴 내기.</td></tr><tr><td>대표 브랜드</td><td>국산 · 아테코</td></tr></table></div><h4>고르는 기준</h4><ul><li>톱니 간격이 다른 콤을 2~3개 두면 패턴을 바꿀 수 있다.</li><li>스텐은 오래가고 아크릴은 가볍다.</li></ul><h4>실무 주의</h4><p>크림이 너무 차가우면 콤이 걸려 줄이 끊긴다. 18~20℃ 크림으로 작업한다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%95%84%EC%9D%B4%EC%8B%B1%20%EC%BD%A4%20Icing%20comb&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%95%84%EC%9D%B4%EC%8B%B1%20%EC%BD%A4%20Icing%20comb&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%95%84%EC%9D%B4%EC%8B%B1%20%EC%BD%A4%20Icing%20comb\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%95%84%EC%9D%B4%EC%8B%B1%20%EC%BD%A4%20Icing%20comb\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%95%84%EC%9D%B4%EC%8B%B1%20%EC%BD%A4%20Icing%20comb\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["회전판에 케이크를 올리고 콤을 45도로 대고 한 번에 긁는다.", "두 번 긁으면 줄이 겹친다."],
+  related: ['도구·구매', '도구 전체 목록', "아이싱 콤"]
+});
+
+DB.push({
+  id: "gt25", cat: 'tool', title: "타공 철판", en: "Perforated baking sheet", exam: false,
+  tags: ["pan", "도구", "타공 철판", "Perforated baking sheet", "철판"],
+  summary: "600×400 · 냉동 생지·페이스트리·건조 과자, 오븐 열 circulation · 1만~4만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>600×400 · 알루미늄/스텐 · 1~2mm · 타공</td></tr><tr><td>확인가(2026-11 시세)</td><td>1만~4만원</td></tr><tr><td>주 용도</td><td>냉동 생지·페이스트리·건조 과자, 오븐 열 circulation.</td></tr><tr><td>대표 브랜드</td><td>우성 · 국산 업소용 · 마지마야</td></tr></table></div><h4>고르는 기준</h4><ul><li>오븐 안쪽 규격(600×400)을 먼저 재고 산다.</li><li>알루미늄은 열전도가 좋고 스텐은 튼튼하다.</li></ul><h4>실무 주의</h4><p>얇은 철판은 고온에서 휜다. 1.5mm 이상을 고른다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%ED%83%80%EA%B3%B5%20%EC%B2%A0%ED%8C%90%20Perforated%20baking%20sheet&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%ED%83%80%EA%B3%B5%20%EC%B2%A0%ED%8C%90%20Perforated%20baking%20sheet&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%ED%83%80%EA%B3%B5%20%EC%B2%A0%ED%8C%90%20Perforated%20baking%20sheet\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%ED%83%80%EA%B3%B5%20%EC%B2%A0%ED%8C%90%20Perforated%20baking%20sheet\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%ED%83%80%EA%B3%B5%20%EC%B2%A0%ED%8C%90%20Perforated%20baking%20sheet\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["타공판은 밑면에 열이 직접 닿아 바닥이 바삭하다.", "식힘망으로도 쓸 수 있어 하나 있으면 편하다."],
+  related: ['도구·구매', '도구 전체 목록', "타공 철판"]
+});
+
+DB.push({
+  id: "gt26", cat: 'tool', title: "실패트 타공 매트", en: "Silpain perforated mat", exam: false,
+  tags: ["shape", "도구", "실패트 타공 매트", "Silpain perforated mat", "매트"],
+  summary: "400×300 / 585×385 · 바게트·치아바타·피자 등 하드계열 밑면 굽기 · 3만~6만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>400×300 / 585×385 · 타공 실리콘 · 유리섬유</td></tr><tr><td>확인가(2026-11 시세)</td><td>3만~6만원</td></tr><tr><td>주 용도</td><td>바게트·치아바타·피자 등 하드계열 밑면 굽기.</td></tr><tr><td>대표 브랜드</td><td>실패트(Silpain) · 국산 타공매트</td></tr></table></div><h4>고르는 기준</h4><ul><li>타공 구멍이 촘촘할수록 밑면 색이 고르다.</li><li>실팻(구멍 없음)과 구분해 산다. 제과에는 실팻, 제빵에는 실패트.</li></ul><h4>실무 주의</h4><p>칼로 자르면 유리섬유가 나온다. 자르지 않는다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%8B%A4%ED%8C%A8%ED%8A%B8%20%ED%83%80%EA%B3%B5%20%EB%A7%A4%ED%8A%B8%20Silpain%20perforated%20mat&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%8B%A4%ED%8C%A8%ED%8A%B8%20%ED%83%80%EA%B3%B5%20%EB%A7%A4%ED%8A%B8%20Silpain%20perforated%20mat&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%8B%A4%ED%8C%A8%ED%8A%B8%20%ED%83%80%EA%B3%B5%20%EB%A7%A4%ED%8A%B8%20Silpain%20perforated%20mat\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%8B%A4%ED%8C%A8%ED%8A%B8%20%ED%83%80%EA%B3%B5%20%EB%A7%A4%ED%8A%B8%20Silpain%20perforated%20mat\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%8B%A4%ED%8C%A8%ED%8A%B8%20%ED%83%80%EA%B3%B5%20%EB%A7%A4%ED%8A%B8%20Silpain%20perforated%20mat\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["타공매트는 밑면이 바삭하고 색이 고르게 난다.", "오븐 텐판 규격에 맞춰 사야 흘러내리지 않는다."],
+  related: ['도구·구매', '도구 전체 목록', "실패트 타공 매트"]
+});
+
+DB.push({
+  id: "gt27", cat: 'tool', title: "무스링", en: "Mousse ring", exam: false,
+  tags: ["pan", "도구", "무스링", "Mousse ring", "무스링"],
+  summary: "12~20cm · 무스·앙트르메·케이크 모양 잡기, 이형 · 1만~3만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>12~20cm · 높이 4~8cm · 스텐/알루미늄</td></tr><tr><td>확인가(2026-11 시세)</td><td>1만~3만원</td></tr><tr><td>주 용도</td><td>무스·앙트르메·케이크 모양 잡기, 이형.</td></tr><tr><td>대표 브랜드</td><td>국산 · 마지마야 · 실리코마트</td></tr></table></div><h4>고르는 기준</h4><ul><li>높이 6cm 이상이면 2층 무스도 넣을 수 있다.</li><li>스텐은 열전도가 있어 토치 이형이 쉽다.</li></ul><h4>실무 주의</h4><p>이형할 때 토치를 오래 대면 크림이 녹는다. 2~3초씩 돌린다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EB%AC%B4%EC%8A%A4%EB%A7%81%20Mousse%20ring&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EB%AC%B4%EC%8A%A4%EB%A7%81%20Mousse%20ring&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EB%AC%B4%EC%8A%A4%EB%A7%81%20Mousse%20ring\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EB%AC%B4%EC%8A%A4%EB%A7%81%20Mousse%20ring\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EB%AC%B4%EC%8A%A4%EB%A7%81%20Mousse%20ring\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["링 안쪽에 아세테이트지를 두르면 이형이 깔끔하다.", "바닥은 아크릴판이나 철판 위에 올려 옮긴다."],
+  related: ['도구·구매', '도구 전체 목록', "무스링"]
+});
+
+DB.push({
+  id: "gt28", cat: 'tool', title: "타르트링", en: "Tart ring", exam: false,
+  tags: ["pan", "도구", "타르트링", "Tart ring", "타르트링"],
+  summary: "7~10cm · 타르트·키슈·미니파이 성형과 굽기 · 1만~4만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>7~10cm · 높이 2cm · 타공 · 20개 세트</td></tr><tr><td>확인가(2026-11 시세)</td><td>1만~4만원</td></tr><tr><td>주 용도</td><td>타르트·키슈·미니파이 성형과 굽기.</td></tr><tr><td>대표 브랜드</td><td>마지마야 · 국산 · 실리코마트</td></tr></table></div><h4>고르는 기준</h4><ul><li>타공링은 밑면에 열이 잘 전달돼 바닥이 눅눅하지 않다.</li><li>지름 8cm가 기능사 실기·카페 판매에 무난하다.</li></ul><h4>실무 주의</h4><p>반죽을 링에 붙일 때 두께가 균일해야 굽는 시간이 맞는다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%ED%83%80%EB%A5%B4%ED%8A%B8%EB%A7%81%20Tart%20ring&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%ED%83%80%EB%A5%B4%ED%8A%B8%EB%A7%81%20Tart%20ring&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%ED%83%80%EB%A5%B4%ED%8A%B8%EB%A7%81%20Tart%20ring\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%ED%83%80%EB%A5%B4%ED%8A%B8%EB%A7%81%20Tart%20ring\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%ED%83%80%EB%A5%B4%ED%8A%B8%EB%A7%81%20Tart%20ring\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["링에 반죽을 대고 손가락으로 눌러 붙인 뒤 스크래퍼로 위를 자른다.", "구운 뒤 링은 뜨거울 때 벗긴다."],
+  related: ['도구·구매', '도구 전체 목록', "타르트링"]
+});
+
+DB.push({
+  id: "gt29", cat: 'tool', title: "스텐 회전판", en: "Cake turntable", exam: false,
+  tags: ["pan", "도구", "스텐 회전판", "Cake turntable", "회전판"],
+  summary: "25~30cm · 케이크 아이싱, 파이핑, 옆면 정리 · 2만~5만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>25~30cm · 스테인리스 · 베어링 · 미끄럼 방지</td></tr><tr><td>확인가(2026-11 시세)</td><td>2만~5만원</td></tr><tr><td>주 용도</td><td>케이크 아이싱, 파이핑, 옆면 정리.</td></tr><tr><td>대표 브랜드</td><td>국산 · 아테코 · 마테퍼</td></tr></table></div><h4>고르는 기준</h4><ul><li>베어링이 부드럽고 흔들림이 없는 것이 좋다.</li><li>지름 30cm면 8~10호 케이크까지 안정적이다.</li></ul><h4>실무 주의</h4><p>미끄러우면 케이크가 돌아간다. 판 위에 실리콘 매트를 깐다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%8A%A4%ED%85%90%20%ED%9A%8C%EC%A0%84%ED%8C%90%20Cake%20turntable&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%8A%A4%ED%85%90%20%ED%9A%8C%EC%A0%84%ED%8C%90%20Cake%20turntable&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%8A%A4%ED%85%90%20%ED%9A%8C%EC%A0%84%ED%8C%90%20Cake%20turntable\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%8A%A4%ED%85%90%20%ED%9A%8C%EC%A0%84%ED%8C%90%20Cake%20turntable\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%8A%A4%ED%85%90%20%ED%9A%8C%EC%A0%84%ED%8C%90%20Cake%20turntable\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["아이싱은 회전판을 천천히 돌리며 스패츌러를 고정한다.", "파이핑은 판을 조금씩 돌려 균일한 간격을 만든다."],
+  related: ['도구·구매', '도구 전체 목록', "스텐 회전판"]
+});
+
+DB.push({
+  id: "gt30", cat: 'tool', title: "3단 식힘망", en: "3-tier cooling rack", exam: false,
+  tags: ["pan", "도구", "3단 식힘망", "3-tier cooling rack", "식힘망"],
+  summary: "3단 접이 · 쿠키·케이크·빵 식히기, 냉각 공간 확보 · 2만~5만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>3단 접이 · 40×60 · 스텐/코팅</td></tr><tr><td>확인가(2026-11 시세)</td><td>2만~5만원</td></tr><tr><td>주 용도</td><td>쿠키·케이크·빵 식히기, 냉각 공간 확보.</td></tr><tr><td>대표 브랜드</td><td>국산 · 업소용</td></tr></table></div><h4>고르는 기준</h4><ul><li>접이식은 쓰지 않을 때 공간을 줄인다.</li><li>망 간격이 촘촘하면 작은 쿠키도 떨어지지 않는다.</li></ul><h4>실무 주의</h4><p>코팅이 벗겨진 망은 녹슨다. 물기를 바로 닦는다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=3%EB%8B%A8%20%EC%8B%9D%ED%9E%98%EB%A7%9D%203-tier%20cooling%20rack&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=3%EB%8B%A8%20%EC%8B%9D%ED%9E%98%EB%A7%9D%203-tier%20cooling%20rack&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%203%EB%8B%A8%20%EC%8B%9D%ED%9E%98%EB%A7%9D%203-tier%20cooling%20rack\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%203%EB%8B%A8%20%EC%8B%9D%ED%9E%98%EB%A7%9D%203-tier%20cooling%20rack\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%203%EB%8B%A8%20%EC%8B%9D%ED%9E%98%EB%A7%9D%203-tier%20cooling%20rack\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["식힘망에 두면 바닥 수증기가 빠져 눅눅하지 않다.", "케이크는 뒤집어 식히면 가라앉지 않는다."],
+  related: ['도구·구매', '도구 전체 목록', "3단 식힘망"]
+});
+
+DB.push({
+  id: "gt31", cat: 'tool', title: "베이킹 스톤·스틸", en: "Baking stone / steel", exam: false,
+  tags: ["pan", "도구", "베이킹 스톤·스틸", "Baking stone / steel", "스톤"],
+  summary: "코르디에라이트 또는 강철 · 피자·바게트·하드계열 밑면 굽기, 오븐 축열 · 3만~12만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>코르디에라이트 또는 강철 · 6~10mm · 30×40 내외</td></tr><tr><td>확인가(2026-11 시세)</td><td>3만~12만원</td></tr><tr><td>주 용도</td><td>피자·바게트·하드계열 밑면 굽기, 오븐 축열.</td></tr><tr><td>대표 브랜드</td><td>국산 · 미국(스틸) 수입</td></tr></table></div><h4>고르는 기준</h4><ul><li>스톤은 축열이 좋고 스틸은 열전도가 빠르다.</li><li>오븐 크기에 맞춰 30×40이 무난하다.</li></ul><h4>실무 주의</h4><p>예열 중 물·기름이 묻으면 얼룩·균열이 생긴다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EB%B2%A0%EC%9D%B4%ED%82%B9%20%EC%8A%A4%ED%86%A4%C2%B7%EC%8A%A4%ED%8B%B8%20Baking%20stone%20/%20steel&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EB%B2%A0%EC%9D%B4%ED%82%B9%20%EC%8A%A4%ED%86%A4%C2%B7%EC%8A%A4%ED%8B%B8%20Baking%20stone%20/%20steel&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EB%B2%A0%EC%9D%B4%ED%82%B9%20%EC%8A%A4%ED%86%A4%C2%B7%EC%8A%A4%ED%8B%B8%20Baking%20stone%20/%20steel\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EB%B2%A0%EC%9D%B4%ED%82%B9%20%EC%8A%A4%ED%86%A4%C2%B7%EC%8A%A4%ED%8B%B8%20Baking%20stone%20/%20steel\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EB%B2%A0%EC%9D%B4%ED%82%B9%20%EC%8A%A4%ED%86%A4%C2%B7%EC%8A%A4%ED%8B%B8%20Baking%20stone%20/%20steel\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["예열 40분 이상 해야 첫 배치부터 밑색이 고르다.", "스톤은 완전히 식힌 뒤 닦는다."],
+  related: ['도구·구매', '도구 전체 목록', "베이킹 스톤·스틸"]
+});
+
+DB.push({
+  id: "gt32", cat: 'tool', title: "라탄 바네통", en: "Banneton proofing basket", exam: false,
+  tags: ["pan", "도구", "라탄 바네통", "Banneton proofing basket", "바네통"],
+  summary: "16~20cm · 사워도우·하드계열 2차 발효 성형 · 2만~5만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>16~20cm · 라탄 · 커버천 포함</td></tr><tr><td>확인가(2026-11 시세)</td><td>2만~5만원</td></tr><tr><td>주 용도</td><td>사워도우·하드계열 2차 발효 성형.</td></tr><tr><td>대표 브랜드</td><td>국산 · 수입</td></tr></table></div><h4>고르는 기준</h4><ul><li>20cm는 1kg 반죽, 16cm는 500g 반죽에 맞는다.</li><li>커버천이 있으면 반죽이 마르지 않는다.</li></ul><h4>실무 주의</h4><p>물세척하면 곰팡이가 낀다. 가루를 털고 완전히 건조한다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EB%9D%BC%ED%83%84%20%EB%B0%94%EB%84%A4%ED%86%B5%20Banneton%20proofing%20basket&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EB%9D%BC%ED%83%84%20%EB%B0%94%EB%84%A4%ED%86%B5%20Banneton%20proofing%20basket&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EB%9D%BC%ED%83%84%20%EB%B0%94%EB%84%A4%ED%86%B5%20Banneton%20proofing%20basket\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EB%9D%BC%ED%83%84%20%EB%B0%94%EB%84%A4%ED%86%B5%20Banneton%20proofing%20basket\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EB%9D%BC%ED%83%84%20%EB%B0%94%EB%84%A4%ED%86%B5%20Banneton%20proofing%20basket\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["사용 전 가루를 충분히 뿌려야 이형이 깔끔하다.", "습도 높은 곳에 두면 곰팡이가 생긴다."],
+  related: ['도구·구매', '도구 전체 목록', "라탄 바네통"]
+});
+
+DB.push({
+  id: "gt33", cat: 'tool', title: "주방 토치", en: "Kitchen torch", exam: false,
+  tags: ["finish", "도구", "주방 토치", "Kitchen torch", "토치"],
+  summary: "부탄/프로판 · 크렘브륄레 표면, 마시멜로, 무스링 이형, 장식 · 2만~5만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>부탄/프로판 · 조절 밸브 · 점화 장치</td></tr><tr><td>확인가(2026-11 시세)</td><td>2만~5만원</td></tr><tr><td>주 용도</td><td>크렘브륄레 표면, 마시멜로, 무스링 이형, 장식.</td></tr><tr><td>대표 브랜드</td><td>이와타니 · 국산 · 캠핑용</td></tr></table></div><h4>고르는 기준</h4><ul><li>불꽃 조절이 세밀한 것이 좋다.</li><li>가스 잔량을 확인할 수 있는 투명 탱크가 편하다.</li></ul><h4>실무 주의</h4><p>실내에서 쓰면 환기한다. 가연물 근처에서 쓰지 않는다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%A3%BC%EB%B0%A9%20%ED%86%A0%EC%B9%98%20Kitchen%20torch&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%A3%BC%EB%B0%A9%20%ED%86%A0%EC%B9%98%20Kitchen%20torch&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%A3%BC%EB%B0%A9%20%ED%86%A0%EC%B9%98%20Kitchen%20torch\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%A3%BC%EB%B0%A9%20%ED%86%A0%EC%B9%98%20Kitchen%20torch\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%A3%BC%EB%B0%A9%20%ED%86%A0%EC%B9%98%20Kitchen%20torch\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["무스 이형은 링에 2~3초씩 대고 돌린다.", "크렘브륄레는 설탕이 녹을 정도로만 짧게."],
+  related: ['도구·구매', '도구 전체 목록', "주방 토치"]
+});
+
+DB.push({
+  id: "gt34", cat: 'tool', title: "쿠프칼·라메", en: "Coupe / lame", exam: false,
+  tags: ["finish", "도구", "쿠프칼·라메", "Coupe / lame", "쿠프칼"],
+  summary: "이중 날 · 바게트·사워도우·식빵 칼집(쿠프) · 3천~2만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>이중 날 · 손잡이 · 날 교체형</td></tr><tr><td>확인가(2026-11 시세)</td><td>3천~2만원</td></tr><tr><td>주 용도</td><td>바게트·사워도우·식빵 칼집(쿠프).</td></tr><tr><td>대표 브랜드</td><td>마지마야 · 국산</td></tr></table></div><h4>고르는 기준</h4><ul><li>날이 얇고 예리해야 칼집이 깔끔하다.</li><li>손잡이가 가볍고 그립이 편한 것을 고른다.</li></ul><h4>실무 주의</h4><p>날이 녹슬면 빵에 검은 자국이 남는다. 사용 후 바로 건조한다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EC%BF%A0%ED%94%84%EC%B9%BC%C2%B7%EB%9D%BC%EB%A9%94%20Coupe%20/%20lame&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EC%BF%A0%ED%94%84%EC%B9%BC%C2%B7%EB%9D%BC%EB%A9%94%20Coupe%20/%20lame&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EC%BF%A0%ED%94%84%EC%B9%BC%C2%B7%EB%9D%BC%EB%A9%94%20Coupe%20/%20lame\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EC%BF%A0%ED%94%84%EC%B9%BC%C2%B7%EB%9D%BC%EB%A9%94%20Coupe%20/%20lame\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EC%BF%A0%ED%94%84%EC%B9%BC%C2%B7%EB%9D%BC%EB%A9%94%20Coupe%20/%20lame\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["칼집은 반죽 표면에 30~45도로 비스듬히 넣는다.", "칼집 깊이는 1~1.5cm. 너무 얕으면 터지고 너무 깊으면 주저앉는다."],
+  related: ['도구·구매', '도구 전체 목록', "쿠프칼·라메"]
+});
+
+DB.push({
+  id: "gt35", cat: 'tool', title: "물 분무기", en: "Water sprayer", exam: false,
+  tags: ["finish", "도구", "물 분무기", "Water sprayer", "분무기"],
+  summary: "미세 안개 · 오븐 스팀 대용, 슈 반죽 물뿌리기, 시럽 분무 · 5천~1.5만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>미세 안개 · 200~500ml · 조절 노즐</td></tr><tr><td>확인가(2026-11 시세)</td><td>5천~1.5만원</td></tr><tr><td>주 용도</td><td>오븐 스팀 대용, 슈 반죽 물뿌리기, 시럽 분무.</td></tr><tr><td>대표 브랜드</td><td>국산 · 다이소 · 정원용</td></tr></table></div><h4>고르는 기준</h4><ul><li>안개가 고운(미세) 제품을 고른다.</li><li>노즐이 막히면 식초물에 담가 씻는다.</li></ul><h4>실무 주의</h4><p>오븐 열선에 직접 뿌리면 열선이 상한다. 벽면·바닥에 뿌린다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EB%AC%BC%20%EB%B6%84%EB%AC%B4%EA%B8%B0%20Water%20sprayer&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EB%AC%BC%20%EB%B6%84%EB%AC%B4%EA%B8%B0%20Water%20sprayer&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EB%AC%BC%20%EB%B6%84%EB%AC%B4%EA%B8%B0%20Water%20sprayer\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EB%AC%BC%20%EB%B6%84%EB%AC%B4%EA%B8%B0%20Water%20sprayer\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EB%AC%BC%20%EB%B6%84%EB%AC%B4%EA%B8%B0%20Water%20sprayer\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["슈는 짜기 전 표면에 물을 뿌리면 균열이 적다.", "스팀이 없는 오븐은 물 분무기로 대신한다."],
+  related: ['도구·구매', '도구 전체 목록', "물 분무기"]
+});
+
+DB.push({
+  id: "gt36", cat: 'tool', title: "템퍼링 대리석판", en: "Marble tempering slab", exam: false,
+  tags: ["finish", "도구", "템퍼링 대리석판", "Marble tempering slab", "대리석"],
+  summary: "40×60 이상 · 초콜릿 템퍼링(콩치), 가나슈 작업, 반죽 냉각 · 10만~30만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>40×60 이상 · 두께 2~5cm · 천연 대리석</td></tr><tr><td>확인가(2026-11 시세)</td><td>10만~30만원</td></tr><tr><td>주 용도</td><td>초콜릿 템퍼링(콩치), 가나슈 작업, 반죽 냉각.</td></tr><tr><td>대표 브랜드</td><td>국산 · 수입</td></tr></table></div><h4>고르는 기준</h4><ul><li>두께가 두꺼울수록 온도 변화가 느려 작업이 편하다.</li><li>표면이 평평하고 흠이 없는 것을 고른다.</li></ul><h4>실무 주의</h4><p>충격에 깨질 수 있고 열에 약하다. 뜨거운 팬을 올리지 않는다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%ED%85%9C%ED%8D%BC%EB%A7%81%20%EB%8C%80%EB%A6%AC%EC%84%9D%ED%8C%90%20Marble%20tempering%20slab&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%ED%85%9C%ED%8D%BC%EB%A7%81%20%EB%8C%80%EB%A6%AC%EC%84%9D%ED%8C%90%20Marble%20tempering%20slab&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%ED%85%9C%ED%8D%BC%EB%A7%81%20%EB%8C%80%EB%A6%AC%EC%84%9D%ED%8C%90%20Marble%20tempering%20slab\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%ED%85%9C%ED%8D%BC%EB%A7%81%20%EB%8C%80%EB%A6%AC%EC%84%9D%ED%8C%90%20Marble%20tempering%20slab\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%ED%85%9C%ED%8D%BC%EB%A7%81%20%EB%8C%80%EB%A6%AC%EC%84%9D%ED%8C%90%20Marble%20tempering%20slab\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["실온 20~22℃에서 쓰면 템퍼링이 안정적이다.", "사용 후 스크래퍼로 긁고 마른 천으로 닦는다."],
+  related: ['도구·구매', '도구 전체 목록', "템퍼링 대리석판"]
+});
+
+DB.push({
+  id: "gt37", cat: 'tool', title: "폴리카보네이트 초콜릿 몰드", en: "Polycarbonate chocolate mold", exam: false,
+  tags: ["finish", "도구", "폴리카보네이트 초콜릿 몰드", "Polycarbonate chocolate mold", "몰드"],
+  summary: "275×175 · 봉봉·바 초콜릿 성형, 광택 있는 표면 · 1만~4만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>275×175 · 3피스(몰드·스크레이퍼·포장) · PC</td></tr><tr><td>확인가(2026-11 시세)</td><td>1만~4만원</td></tr><tr><td>주 용도</td><td>봉봉·바 초콜릿 성형, 광택 있는 표면.</td></tr><tr><td>대표 브랜드</td><td>실리코마트 · 파보니 · 국산</td></tr></table></div><h4>고르는 기준</h4><ul><li>폴리카보네이트(PC)는 광택과 내구성이 좋다.</li><li>PE·실리콘 몰드는 광택이 덜하고 변형된다.</li></ul><h4>실무 주의</h4><p>세척 시 수세미로 긁으면 광택이 죽는다. 부드러운 스펀지로 닦는다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%ED%8F%B4%EB%A6%AC%EC%B9%B4%EB%B3%B4%EB%84%A4%EC%9D%B4%ED%8A%B8%20%EC%B4%88%EC%BD%9C%EB%A6%BF%20%EB%AA%B0%EB%93%9C%20Polycarbonate%20chocolate%20mold&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%ED%8F%B4%EB%A6%AC%EC%B9%B4%EB%B3%B4%EB%84%A4%EC%9D%B4%ED%8A%B8%20%EC%B4%88%EC%BD%9C%EB%A6%BF%20%EB%AA%B0%EB%93%9C%20Polycarbonate%20chocolate%20mold&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%ED%8F%B4%EB%A6%AC%EC%B9%B4%EB%B3%B4%EB%84%A4%EC%9D%B4%ED%8A%B8%20%EC%B4%88%EC%BD%9C%EB%A6%BF%20%EB%AA%B0%EB%93%9C%20Polycarbonate%20chocolate%20mold\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%ED%8F%B4%EB%A6%AC%EC%B9%B4%EB%B3%B4%EB%84%A4%EC%9D%B4%ED%8A%B8%20%EC%B4%88%EC%BD%9C%EB%A6%BF%20%EB%AA%B0%EB%93%9C%20Polycarbonate%20chocolate%20mold\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%ED%8F%B4%EB%A6%AC%EC%B9%B4%EB%B3%B4%EB%84%A4%EC%9D%B4%ED%8A%B8%20%EC%B4%88%EC%BD%9C%EB%A6%BF%20%EB%AA%B0%EB%93%9C%20Polycarbonate%20chocolate%20mold\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["광택은 템퍼링 상태가 결정한다. 몰드 온도 20~22℃.", "초콜릿을 부은 뒤 스크레이퍼로 한 번에 밀어낸다."],
+  related: ['도구·구매', '도구 전체 목록', "폴리카보네이트 초콜릿 몰드"]
+});
+
+DB.push({
+  id: "gt38", cat: 'tool', title: "마이크로플레인 제스터", en: "Microplane zester", exam: false,
+  tags: ["finish", "도구", "마이크로플레인 제스터", "Microplane zester", "제스터"],
+  summary: "스테인리스 에칭 날 · 초콜릿·시트러스 제스트·치즈·육두구 갈기 · 3만~7만원",
+  body: "<h4>규격·확인 시세 <span class=\"wUnit\">2026-11 온라인 시세</span></h4><div class=\"tblWrap\"><table class=\"wTbl\"><tr><th>항목</th><th>내용</th></tr><tr><td>규격·옵션</td><td>스테인리스 에칭 날 · 20~25cm · 손잡이</td></tr><tr><td>확인가(2026-11 시세)</td><td>3만~7만원</td></tr><tr><td>주 용도</td><td>초콜릿·시트러스 제스트·치즈·육두구 갈기.</td></tr><tr><td>대표 브랜드</td><td>마이크로플레인 · 국산</td></tr></table></div><h4>고르는 기준</h4><ul><li>날이 에칭(사진 부식) 방식인 것이 예리하고 오래간다.</li><li>미세( zest)와 굵은(grater) 날을 구분해 산다.</li></ul><h4>실무 주의</h4><p>손가락이 미끄러지면 베인다. 끝을 잡고 한 방향으로만 간다.</p><p class=\"note\">가격은 2026-11 온라인 시세 범위입니다. 판매처·규격·옵션에 따라 다르므로 결제 전에 확인하세요. 아래 링크는 <b>네이버·쿠팡 낮은가격순 검색</b>과 <b>전문몰 내 검색</b>입니다.</p><div class=\"videoLinks shopLinks\"><b>🛒 구매처</b><a class=\"videoBtn\" href=\"https://search.shopping.naver.com/search/all?query=%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%ED%94%8C%EB%A0%88%EC%9D%B8%20%EC%A0%9C%EC%8A%A4%ED%84%B0%20Microplane%20zester&sort=price_asc\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 최저가</a><a class=\"videoBtn\" href=\"https://www.coupang.com/np/search?q=%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%ED%94%8C%EB%A0%88%EC%9D%B8%20%EC%A0%9C%EC%8A%A4%ED%84%B0%20Microplane%20zester&sorter=salePriceAsc\" target=\"_blank\" rel=\"noopener noreferrer\">쿠팡</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abakingmon.com%20%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%ED%94%8C%EB%A0%88%EC%9D%B8%20%EC%A0%9C%EC%8A%A4%ED%84%B0%20Microplane%20zester\" target=\"_blank\" rel=\"noopener noreferrer\">베이킹몬</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Ahomebakery.co.kr%20%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%ED%94%8C%EB%A0%88%EC%9D%B8%20%EC%A0%9C%EC%8A%A4%ED%84%B0%20Microplane%20zester\" target=\"_blank\" rel=\"noopener noreferrer\">이홈베이커리</a><a class=\"videoBtn\" href=\"https://www.google.com/search?q=site%3Abncmarket.com%20%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%ED%94%8C%EB%A0%88%EC%9D%B8%20%EC%A0%9C%EC%8A%A4%ED%84%B0%20Microplane%20zester\" target=\"_blank\" rel=\"noopener noreferrer\">비앤씨마켓</a></div>",
+  tips: ["초콜릿은 차갑게 해야 뭉치지 않는다.", "제스트는 흰 부분만 갈아야 쓴맛이 없다."],
+  related: ['도구·구매', '도구 전체 목록', "마이크로플레인 제스터"]
 });
 /* 무스케이크(앙트르메) 작업 순서 · 주의사항 — 참고 영상은 2026-11 확인 URL */
 DB.push({
@@ -10653,9 +11071,11 @@ DB.push({
       { k: 'cafe', n: '카페·커피 장비', ic: '☕' }
     ],
     tool: [
-      { k: 'deco', n: '깍지·데코', ic: '🍦' },
-      { k: 'pan', n: '철판·모양틀·팬·매트', ic: '🍳' },
-      { k: 'measure', n: '계량·소도구·칼', ic: '📏' }
+      { k: 'measure', n: '계량·온도', ic: '📏' },
+      { k: 'mix', n: '혼합·반죽', ic: '🥣' },
+      { k: 'shape', n: '성형·커팅', ic: '🔪' },
+      { k: 'pan', n: '철판·틀·매트', ic: '🍳' },
+      { k: 'finish', n: '굽기·마무리·데코', ic: '🔥' }
     ],
     practical: [
       { k: 'season', n: '계절·공정·복구', ic: '🌡️' },
@@ -10768,9 +11188,11 @@ DB.push({
       cafe: ['ce01', 'ce02', 'ce03', 'ce04', 'ce05']
     },
     tool: {
-      deco: ['tl03', 'tl09'],
-      pan: ['tl01', 'tl02', 'tl10'],
-      measure: ['tl04', 'tl05']
+      measure: ['tl04', 'gt01', 'gt02', 'gt03', 'gt04', 'gt05', 'gt06', 'gt07'],
+      mix: ['gt08', 'gt09', 'gt10', 'gt11', 'gt12', 'gt13', 'gt14', 'gt15', 'gt16', 'gt17'],
+      shape: ['tl05', 'gt18', 'gt19', 'gt20', 'gt21', 'gt22', 'gt23', 'gt24'],
+      pan: ['tl01', 'tl02', 'tl10', 'gt25', 'gt26', 'gt27', 'gt28', 'gt29', 'gt30', 'gt31', 'gt32'],
+      finish: ['tl03', 'tl09', 'gt33', 'gt34', 'gt35', 'gt36', 'gt37', 'gt38']
     },
     practical: {
       season: ['pr01a', 'pr01b'],
