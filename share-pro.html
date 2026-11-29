@@ -7408,16 +7408,22 @@ function recipeBody(r) {
     total += partTotal;
   });
 
+  if (!(r.parts || []).length) {
+    h += '<p class="note">배합은 아직 등록되지 않았습니다. 매장에서 확인한 완성본·공정 사진만 정리해 두었습니다.</p>';
+  }
+
   var st = r.steps || {};
   var stepsList = [
     ['① 준비·전처리', st.prep], ['② 본반죽·배합', st.mix], ['③ 성형·팬닝', st.shape],
     ['④ 굽기·숙성 (온도·시간)', st.bake], ['⑤ 마무리·보관', st.finish]
   ];
-  h += '<h4>만드는 방법</h4><div class="steps5">';
-  stepsList.forEach(function (s) {
-    h += '<div><b>' + s[0] + '</b><p>' + recipeEsc(s[1] || '—') + '</p></div>';
-  });
-  h += '</div>';
+  if (st.prep || st.mix || st.shape || st.bake || st.finish) {
+    h += '<h4>만드는 방법</h4><div class="steps5">';
+    stepsList.forEach(function (s) {
+      h += '<div><b>' + s[0] + '</b><p>' + recipeEsc(s[1] || '—') + '</p></div>';
+    });
+    h += '</div>';
+  }
 
   if (r.tips && r.tips.length) {
     h += '<h4>' + recipeEsc(r.tipsTitle || '테스트로 찾은 꿀팁') + '</h4><ul class="recipeTips">';
@@ -7431,7 +7437,9 @@ function recipeBody(r) {
   var shots = (false && null) ? null : (r.images || []);
   if (shots && shots.length) {
     var PHM = (typeof PHOTO !== 'undefined' && PHOTO) ? PHOTO : {};
-    h += '<h4>공정 사진</h4><p class="note">보낸 순서대로 넣었습니다. 사진을 누르면 크게 볼 수 있습니다.</p><div class="recipeGallery stepGal">';
+    h += '<h4>' + recipeEsc(r.shotsTitle || '공정 사진') + '</h4><p class="note">' +
+      recipeEsc(r.shotsNote || '보낸 순서대로 넣었습니다. 사진을 누르면 크게 볼 수 있습니다.') +
+      '</p><div class="recipeGallery stepGal">';
     shots.forEach(function (it, i) {
       var key = (typeof it === 'string') ? it : (it.k || '');
       var cap = (typeof it === 'string') ? '' : (it.c || '');
