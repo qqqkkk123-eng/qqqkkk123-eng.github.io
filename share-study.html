@@ -10382,7 +10382,7 @@ DB.push({
   DB.forEach(function (e) {
     if (e.cat !== 'my') return;
     /* 데이터 파일에서 mg를 지정한 항목(도구·기계 / 사용 재료)은 그대로 존중한다 */
-    if (e.mg === 'gear' || e.mg === 'stock') return;
+    if (e.mg === 'gear' || e.mg === 'stock' || e.mg === 'cord') return;
     e.mg = MYG_BY_ID[e.id] || MYG_BY_C[(e.tags || [])[0]] || 'etc';
   });
 
@@ -11135,7 +11135,7 @@ DB.push({
     { k:'ghotel', n:'호텔 제과제빵 재료', s:'실무 원부재료 172 · 색소·허브·장식 · 브랜드 비교', cats:['hotel'], ic:'🏨' },
     { k:'gpan', n:'틀·팬 (제누와즈·쉬폰·무스링·타르트)', s:'틀 25종 · 수입 vs 국산 비교 · 구매처', cats:['pan'], ic:'🍳' },
     { k:'goven', n:'오븐·오븐 도구', s:'우녹스·에카·우성·EGS·LK 비교 · 오븐 도구 4', cats:['oven'], ic:'🔥' },
-    { k:'g3', n:'재료학 & 전재료 DB', s:'재료 이론 14 · 품목 260 · g당 단가', cats:['ingredient','material'], ic:'📦' },
+    { k:'g3', n:'재료학 & 전재료 DB', s:'재료 이론 14 · 품목 271 · g당 단가', cats:['ingredient','material'], ic:'📦' },
     { k:'g4', n:'브랜드 비교 & 장비', s:'재료·오븐·믹서·카페·냉장고 29표 · 장비 5', cats:['brand','equip'], ic:'🏷️' },
     { k:'g5', n:'트러블슈팅 & 실패·R&D', s:'원인·보완·대체·레시피 설계 17항목', cats:['trouble'], ic:'🧪' },
     { k:'g6', n:'레시피 사전', s:'클래식·기본 레시피 · 만드는 방법·편집·사진', cats:['recipe'], ic:'📖' },
@@ -11143,7 +11143,7 @@ DB.push({
     { k:'g8', n:'실무 계산기', s:'원가·변형·배합·비건·음료·R&D' + (window.BAKERY_CALC_EXTRA || '') + ' 등 ' + (window.BAKERY_CALC_COUNT || 8) + '종', cats:['formula'], ic:'🧮' },
     { k:'g9', n:'참고 영상 · 세미나', s:'명장·크리에이터·기업 테크닉 영상', cats:['video'], ic:'🎥' },
     { k:'g10', n:'세계 제과·제빵', s:'프랑스·이탈리아·독일·영미·일본·한국', cats:['world'], ic:'🌍' },
-    { k:'gshop', n:'판매처·원부재료', s:'B2B 발주·제조사 4 · 전문몰 6 · 마트/온라인 · 전재료 260 시세', cats:['shop'], ic:'🛒' },
+    { k:'gshop', n:'판매처·원부재료', s:'B2B 발주·제조사 4 · 전문몰 6 · 마트/온라인 · 전재료 271 시세', cats:['shop'], ic:'🛒' },
     { k:'gstudy', n:'베이킹 공부', s:'장별 핵심 정리 · 도해', cats:['study'], ic:'🎓' },
     { k:'gexamp', n:'제과기능사 실기', s:'제과 20과제 · 배합·분할·굽기·감점 포인트', cats:['exam_p'], ic:'🍰' },
     { k:'gexamb', n:'제빵기능사 실기', s:'제빵 20과제 · 배합·발효·굽기·감점 포인트', cats:['exam_b'], ic:'🍞' },
@@ -11154,7 +11154,7 @@ DB.push({
 
   if (SHARE) {
     HOME_GROUPS = HOME_GROUPS.filter(function (g) { return g.k !== 'gmy' && g.k !== 'gshop'; });
-    /* 공유용: 개인 엑셀·메모에서 온 전재료 260·브랜드 25표는 넣지 않는다 */
+    /* 공유용: 개인 엑셀·메모에서 온 전재료 271·브랜드 25표는 넣지 않는다 */
     HOME_GROUPS = HOME_GROUPS.map(function (g) {
       if (g.k === 'g3') return { k: 'g3', n: '재료학', s: '재료 이론 14 · 글루텐·유지·당·팽창제·젤라틴', cats: ['ingredient'], ic: '📦' };
       if (g.k === 'g4') return { k: 'g4', n: '장비·도구', s: '오븐·믹서·발효기 장비 5 · 도구·구매처', cats: ['equip', 'tool'], ic: '⚙️' };
@@ -13161,7 +13161,7 @@ DB.push({
       if (!open) xcApply(blk, false);
       return;
     }
-    var go = tg.closest('.exLink[data-open]');
+    var go = tg.closest('[data-open]');
     if (go) openModal(go.getAttribute('data-open'));
   });
   mBody.addEventListener('input', function (ev) {
