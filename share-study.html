@@ -9726,10 +9726,24 @@ DB.push({
     h += '<tr><th>g당 단가</th><td>' + (u ? fmtUnit(u) + '원/g' : '—') + '</td></tr>';
     h += '<tr><th>주요 발주처</th><td>' + esc(m.v) + '</td></tr>';
     h += '<tr><th>용도·특징</th><td>' + esc(m.u) + '</td></tr>';
+    if (m.manu) h += '<tr><th>제조사·소재지</th><td>' + esc(m.manu) + '</td></tr>';
+    if (m.origin) h += '<tr><th>원재료·원산지</th><td>' + esc(m.origin) + '</td></tr>';
+    if (m.report) h += '<tr><th>품목보고번호</th><td>' + esc(m.report) + '</td></tr>';
+    if (m.keep) h += '<tr><th>보관</th><td>' + esc(m.keep) + '</td></tr>';
+    if (m.cup) h += '<tr><th>커핑노트</th><td>' + esc(m.cup) + '</td></tr>';
     h += '<tr><th>분류</th><td>' + esc(m.c) + '</td></tr>';
     h += '</table>';
     h += '<h4>대체 재료</h4><p><strong>' + esc(m.a) + '</strong></p><p>' + esc(m.an) + '</p>';
+    if (m.desc) h += '<h4>포장·제품 표기</h4><p>' + esc(m.desc) + '</p>';
     if (m.src) h += '<h4>가격 기준</h4><p class="note">' + esc(m.src) + '</p>';
+    if (m.shops && m.shops.length) {
+      h += '<div class="shopBox"><h5>🛒 구매·문의처</h5><div class="shopRow">';
+      m.shops.forEach(function (x) {
+        var tel = /^tel:/.test(x[0]) ? ' data-tel="1"' : ' target="_blank" rel="noopener noreferrer"';
+        h += '<a class="videoBtn shopBtn" href="' + x[0] + '"' + tel + '>' + esc(x[1]) + '</a>';
+      });
+      h += '</div><p class="note">링크는 2026-11-29 확인한 주소입니다. 공식몰에 가격이 표시되지 않아 판매가는 B2B 문의로 확인해야 합니다.</p></div>';
+    }
     if (m.bv) {
       h += '<div class="brandLink"><button type="button" class="brandBtn" data-openbrand="' + m.bv + '">🏷️ 같은 재료 브랜드 비교표 보기</button></div>';
     }
