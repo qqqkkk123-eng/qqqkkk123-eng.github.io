@@ -917,6 +917,7 @@ html[data-theme="dark"] .diag .bad{color:#f0a08a}
 .recipeGallery figcaption{display:flex;gap:5px;align-items:flex-start;padding:5px 6px;font-size:10.5px;line-height:1.35;color:#6b5748}
 html[data-theme="dark"] .recipeGallery figcaption{color:#cdbba7}
 .recipeGallery figcaption b{flex:0 0 15px;height:15px;border-radius:50%;background:#8a5a2b;color:#fff;font-size:9.5px;display:flex;align-items:center;justify-content:center}
+.recipeGallery figcaption span{flex:1 1 auto;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
 .recipeGallery img{cursor:zoom-in}
 /* 브랜드 비교 — 행별 제품 썸네일 */
 img.rowImg{width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:zoom-in;display:inline-block;vertical-align:middle}
@@ -7445,7 +7446,7 @@ function recipeBody(r) {
       var cap = (typeof it === 'string') ? '' : (it.c || '');
       if (!key) return;
       h += '<figure><img data-photo="' + recipeEsc(key) + '" alt="' + recipeEsc(r.n) + ' 공정 사진 ' + (i + 1) + (cap ? ' · ' + recipeEsc(cap) : '') +
-        '" data-zoom="1" loading="lazy" decoding="async"><figcaption><b>' + (i + 1) + '</b>' + recipeEsc(cap) + '</figcaption></figure>';
+        '" data-zoom="1" loading="lazy" decoding="async"><figcaption><b>' + (i + 1) + '</b><span>' + recipeEsc(cap) + '</span></figcaption></figure>';
     });
     h += '</div>';
   }
