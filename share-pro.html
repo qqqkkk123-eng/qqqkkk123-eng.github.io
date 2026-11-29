@@ -1094,8 +1094,22 @@ html[data-theme="dark"] .modalStar.on{color:#f3c064}
   margin:10px 0 12px;padding:10px 11px 9px;border:1px solid var(--line);
   border-radius:12px;background:var(--surface2);
 }
-.scHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+.scHead{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;margin-bottom:7px;flex-wrap:wrap}
 .scHead b{font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+/* 원본 기준 배지 — 1배가 몇 개·몇 판·몇 배 배합인지 */
+.scBasis{
+  display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;line-height:1.2;
+  color:#fff;background:var(--accent);border-radius:999px;padding:3px 9px;white-space:nowrap;
+  letter-spacing:-.02em;box-shadow:0 1px 5px rgba(138,90,43,.28);
+}
+html[data-theme="dark"] .scBasis{color:#1b1510}
+.scBasis.sm{font-size:10px;padding:2px 7px;background:var(--accent-soft);color:var(--accent);box-shadow:none;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent)}
+.scHead .scBasis{margin-right:auto}
+html[data-theme="dark"] .scBasis.sm{color:var(--accent2)}
+.scQty{display:inline-flex;align-items:center;gap:4px;font-weight:750;color:var(--ink2)}
+.scQ{width:62px;height:30px;padding:0 4px;border:1px solid var(--accent);border-radius:8px;
+  background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:800;text-align:center}
+.scQk{font-weight:800;color:var(--accent);white-space:nowrap}
 .scNow{font-size:11px;font-weight:750;color:var(--accent);white-space:nowrap}
 .scBtns{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .scBtn{
@@ -1113,6 +1127,21 @@ html[data-theme="dark"] .scBtn.on{color:#1b1510}
   background:var(--surface);color:var(--ink);font-size:12px;font-weight:700;text-align:center;
 }
 .scHint{flex:1 1 150px;min-width:0}
+/* 전체 배합 배수 + 파트별 개별 배수 */
+.scBar .scNow.wrap{white-space:normal;text-align:right;line-height:1.35;max-width:66%}
+.scBar.multi{border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}
+.scAllBar{margin-bottom:8px}
+.scPartBar{margin:7px 0 9px;padding:8px 9px 7px;border-radius:11px;background:var(--surface)}
+.scPartBar.scActive{border-color:var(--accent);background:var(--surface2)}
+.scPartBar .scHead{margin-bottom:6px;gap:6px}
+.scPartBar .scHead b{font-size:11.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scPartBar .scMini{display:inline-flex;align-items:center;gap:2px;font-size:10.5px;font-weight:800;color:var(--accent);white-space:nowrap}
+.scPartBar .scIn{width:48px;height:26px;font-size:11px;border-radius:7px}
+.scPartBar .scBtns{gap:4px}
+.scPartBar .scBtn{height:34px;font-size:12.5px;border-radius:9px}
+.scPX{font-style:normal;font-weight:800;color:var(--accent);font-size:11px;margin-left:4px}
+html[data-theme="dark"] .scPX{color:var(--accent2)}
+@media (max-width:360px){.scPartBar .scBtn{height:31px;font-size:11.5px}.scPartBar .scIn{width:42px}}
 .scOn{color:var(--accent);font-weight:800}
 html[data-theme="dark"] .scOn{color:var(--accent2)}
 @media (max-width:360px){.scBtn{height:40px;font-size:12.5px}.scBtns{gap:4px}}
@@ -12416,15 +12445,26 @@ DB.push({
 
   /* ---------- 배합 배수(1~5배) 변환 ----------
      레시피 모달의 배합표에서 '재료 중량'과 '파트 합계'만 배수로 다시 쓴다.
+     · 파트가 1개인 레시피 → 배합표 위 배수 바 1개 (v6.3과 동일)
+     · 파트가 2개 이상 → 맨 위 '✖️ 전체 배합 배수' + 배합표마다 '✖️ ○○ 배수'
+       전체 바는 모든 파트를 한 값으로 맞추고, 파트 바는 그 표만 바꾼다.
      비율(베이커스%·비중)과 비고 문구는 원본 그대로 둔다.
-     모달을 닫거나 다른 레시피를 열면 1배로 돌아간다. */
+     모달을 닫거나 다른 레시피를 열면 모든 파트가 1배로 돌아간다. */
   var SCALE_CATS = { my: 1, recipe: 1, world: 1, exam_p: 1, exam_b: 1 };
   var SCALE_STEPS = [1, 2, 3, 4, 5];
   var SCALE_MAX = 99;
   var SC_UNIT = /kg|mg|ml|mL|L|g|개|장|알|줄기|컵|봉|팩|판|잎|조각|방울|oz|ea|원/gi;
-  var scaleNow = {};      /* id → 화면에 보이는 배수 (계산기 연동에 쓴다) */
+  var scaleNow = {};      /* id → {gk, parts:[{name, k}], …}  (계산기 연동에 쓴다) */
+  var scState = null;     /* 지금 열려 있는 모달의 배수 상태 */
 
   function scRound(v) { return Math.round(v * 100) / 100; }
+  /* 배수(×1.5) 자체는 소수 셋째 자리까지 보여 준다 — 목표 개수 30/48 = 0.625배 */
+  function scFmtK(k) { return String(Math.round(Number(k) * 1000) / 1000); }
+  function scClamp(k) {
+    k = Number(k);
+    return (isFinite(k) && k > 0) ? Math.min(SCALE_MAX, Math.round(k * 10000) / 10000) : 1;
+  }
+  function scName(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
 
   /* 배수 곱한 숫자 → 문자열. 원본에 콤마가 있던 칸만 콤마를 유지한다. */
   function scFmt(v, comma) {
@@ -12450,14 +12490,28 @@ DB.push({
   }
 
   /* "소계 7,959원 · 비중 69.9% · 695g" 처럼 섞인 문장 → 원·g 숫자만 */
-  function scMoneyGram(txt, k) {
+  function scMoneyGram(txt, k, comma) {
     return String(txt)
       .replace(/(\d[\d,]*(?:\.\d+)?)(\s*원)/g, function (m, n, u) {
-        return scFmt(parseFloat(n.replace(/,/g, '')) * k, n.indexOf(',') >= 0) + u;
+        return scFmt(parseFloat(n.replace(/,/g, '')) * k, comma || n.indexOf(',') >= 0) + u;
       })
       .replace(/(\d[\d,]*(?:\.\d+)?)(\s*g)(?![a-zA-Z])/g, function (m, n, u) {
-        return scFmt(parseFloat(n.replace(/,/g, '')) * k, n.indexOf(',') >= 0) + u;
+        return scFmt(parseFloat(n.replace(/,/g, '')) * k, comma || n.indexOf(',') >= 0) + u;
       });
+  }
+
+  /* g 숫자만 (엑셀 표의 중량 열처럼 콤마를 안 쓰는 칸) */
+  function scGrams(txt, k) {
+    return String(txt).replace(/(\d[\d,]*(?:\.\d+)?)(\s*g)(?![a-zA-Z])/g, function (m, n, u) {
+      return scFmt(parseFloat(n.replace(/,/g, '')) * k) + u;
+    });
+  }
+
+  /* 원 숫자만 (엑셀 표의 재료비 열처럼 콤마를 쓰는 칸) */
+  function scWons(txt, k) {
+    return String(txt).replace(/(\d[\d,]*(?:\.\d+)?)(\s*원)/g, function (m, n, u) {
+      return scFmt(parseFloat(n.replace(/,/g, '')) * k, true) + u;
+    });
   }
 
   /* "1 대(3호)"처럼 앞 숫자만 의미가 있는 칸(기본 생산량) */
@@ -12486,105 +12540,401 @@ DB.push({
     if (!el) return;
     var orig = el.textContent;
     if (!orig || !/\d/.test(orig)) return;
-    var probe = (mode === 'mix') ? scMoneyGram(orig, 2) : (mode === 'lead' ? scLead(orig, 2) : scAuto(orig, 2));
+    var probe;
+    if (mode === 'mix' || mode === 'mixc') probe = scMoneyGram(orig, 2, mode === 'mixc');
+    else if (mode === 'g') probe = scGrams(orig, 2);
+    else if (mode === 'won') probe = scWons(orig, 2);
+    else if (mode === 'lead') probe = scLead(orig, 2);
+    else probe = scAuto(orig, 2);
     if (probe === null || probe === orig) return;
     list.push({ el: el, orig: orig, mode: mode || 'auto' });
   }
 
-  function scApply(root, k, fromInput) {
-    var bar = root && root.querySelector('.scBar');
-    if (!bar || !bar._targets) return;
-    if (!isFinite(k) || k <= 0) k = 1;
-    k = Math.min(SCALE_MAX, scRound(k));
-    bar._targets.forEach(function (t) {
-      var out = t.orig;
-      if (k !== 1) {
-        if (t.mode === 'mix') out = scMoneyGram(t.orig, k);
-        else if (t.mode === 'lead') out = scLead(t.orig, k);
-        else out = scAuto(t.orig, k) || t.orig;
+  /* 배합표 바로 위의 파트 이름(H4/H5) — 없으면 빈 문자열 */
+  function scPartTitle(t) {
+    var a = t.closest('.tblScroller') || t, p = a.previousElementSibling;
+    for (var i = 0; i < 4 && p; i++) {
+      if (p.tagName === 'H3' || p.tagName === 'H4' || p.tagName === 'H5') {
+        var s = scName(p.textContent);
+        var sp = p.querySelector('span');
+        if (sp) s = scName(String(p.textContent || '').replace(sp.textContent || '', ''));
+        return s.slice(0, 26);
       }
+      if (p.tagName === 'P' && p.classList && p.classList.contains('note')) { p = p.previousElementSibling; continue; }
+      break;
+    }
+    return '';
+  }
+
+  /* 배합표 바로 아래에 붙은 파트 주석(예: "1판 분량") */
+  function scPartNote(t) {
+    var a = t.closest('.tblScroller') || t, n = a.nextElementSibling;
+    if (n && n.tagName === 'P' && n.classList && n.classList.contains('note')) return scName(n.textContent);
+    return '';
+  }
+
+  /* 파트 하나의 원본 기준 — 파트 이름·주석에 "(3배)"·"1판 분량" 처럼 적힌 경우만 */
+  function scPartBasis(p) {
+    var b = scTitleBasis(p.name);
+    if (b) return b;
+    b = scMultOfText(p.note);
+    if (b) return b;
+    var n = scName(p.note);
+    var m = n.match(/(\d+)\s*판\s*(?:분량|기준)/);
+    if (m) return p.name + '만 ' + m[1] + '판 기준';
+    var c = scCountOfText(n);
+    if (c) return '원본 ' + c;
+    return '';
+  }
+
+  function scTargetText(t, k) {    if (t.mode === 'mix') return scMoneyGram(t.orig, k);
+    if (t.mode === 'mixc') return scMoneyGram(t.orig, k, true);
+    if (t.mode === 'g') return scGrams(t.orig, k);
+    if (t.mode === 'won') return scWons(t.orig, k);
+    if (t.mode === 'lead') return scLead(t.orig, k);
+    return scAuto(t.orig, k) || t.orig;
+  }
+
+  function scApplyTargets(list, k) {
+    (list || []).forEach(function (t) {
+      var out = (k === 1) ? t.orig : scTargetText(t, k);
       if (t.el.textContent !== out) t.el.textContent = out;
       if (t.el.classList) t.el.classList.toggle('scOn', k !== 1);
     });
+  }
+
+  /* 바 하나의 버튼·입력칸을 k에 맞춘다. noOn이면 버튼 강조를 모두 끈다. */
+  function scBarSet(bar, k, fromInput, noOn) {
+    if (!bar) return;
     bar.setAttribute('data-scale', String(k));
+    bar.classList.toggle('scActive', k !== 1);
     var btns = bar.querySelectorAll('.scBtn');
     for (var i = 0; i < btns.length; i++) {
-      var on = scRound(Number(btns[i].getAttribute('data-scale'))) === k;
+      var on = !noOn && scRound(Number(btns[i].getAttribute('data-scale'))) === k;
       btns[i].classList.toggle('on', on);
       btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
-    var now = bar.querySelector('.scNow');
-    if (now) now.textContent = (k === 1) ? '현재 1배 기준 (원본)' : '현재 ' + scFmt(k) + '배 기준';
     var inp = bar.querySelector('.scIn');
-    if (inp && !fromInput) inp.value = String(scFmt(k));
-    scaleNow[bar._id] = k;
+    if (inp && !fromInput) inp.value = scFmtK(k);
+  }
+
+  /* ---------- 원본 기준 배지 · 생산 기준(개수/판) ---------- */
+  /* "원본 4배 기준" · "3호 2판 기준" · "1판 분량" 같은 표기만 읽어 배지 문구로 쓴다.
+     배합 원본 수치는 절대 바꾸지 않고, 무엇을 1배로 잡았는지 알려 주기만 한다. */
+  function scMultOfText(txt) {
+    var t = scName(txt);
+    if (!t) return '';
+    var m = t.match(/원본\s*(\d+(?:\.\d+)?)\s*배/) || t.match(/손글씨\s*(\d+(?:\.\d+)?)\s*배/) ||
+      t.match(/(\d+(?:\.\d+)?)\s*배\s*(?:배합|기준)/);
+    return m ? '원본 ' + m[1] + '배 기준' : '';
+  }
+  function scCountOfText(txt) {
+    var t = scName(txt);
+    if (!t) return '';
+    var m = t.match(/(\d+)\s*판\s*(?:분량|기준)/);
+    if (m) return m[1] + '판 기준';
+    m = t.match(/(\d+)\s*개\s*(?:분량|기준)/);
+    if (m) return m[1] + '개 기준';
+    return '';
+  }
+  /* 파트 이름에 붙은 괄호 표기 — "파트 슈크레(3배)" · "시트(3판)" */
+  function scTitleBasis(name) {
+    var t = scName(name);
+    if (!t) return '';
+    var m = t.match(/\((\d+(?:\.\d+)?)\s*배\)/);
+    if (m) return '원본 ' + m[1] + '배 기준';
+    m = t.match(/\((\d+)\s*판\)/);
+    if (m) return '원본 ' + m[1] + '판 기준';
+    return '';
+  }
+  function scBasisOfText(txt) { return scMultOfText(txt) || scCountOfText(txt); }
+
+  /* 이 카드의 1배가 몇 개·몇 판인지 — RECIPE_PAYLOAD.qty(원본 생산량) 우선 */
+  function scRecipeMeta(e) {
+    var R = (typeof RECIPE_BY_ID !== 'undefined' && RECIPE_BY_ID) ? RECIPE_BY_ID[e.id] : null;
+    var pay = (typeof RECIPE_PAYLOAD !== 'undefined' && RECIPE_PAYLOAD) ? RECIPE_PAYLOAD[e.id] : null;
+    var unit = (R && R.unit) ? scName(R.unit) : '';
+    var note = (R && R.note) ? scName(R.note) : '';
+    var toks = String(e.summary || '').split(' · ');
+    if (!unit && toks.length > 2) unit = scName(toks[1]);
+    if (!note && toks.length > 3) note = scName(toks.slice(2).join(' · '));
+    var root = (unit.match(/^(판|개|대|틀)/) || [])[1] || '';
+    var qty = 0;
+    if (pay && Number(pay.qty) > 0) qty = Number(pay.qty);
+    else if (R && Number(R.batch) > 0) qty = Number(R.batch);
+    if (!root) qty = 0;
+    if (root && qty <= 0) {
+      var m = note.match(new RegExp('(\\d+)\\s*' + root));
+      if (m) qty = Number(m[1]);
+    }
+    /* 배합 단위 카드는 분할·팬닝 g 으로 기본 개수를 추정(딱 떨어질 때만) */
+    if (!qty && pay && pay.rows) {
+      var per = (note.match(/분할\s*(\d+(?:\.\d+)?)\s*g/) || note.match(/팬닝\s*(\d+(?:\.\d+)?)\s*g/) || [])[1];
+      if (per) {
+        var tot = 0;
+        pay.rows.forEach(function (r) { tot += Number(r.use) || 0; });
+        var n = tot / Number(per);
+        if (n >= 2 && Math.abs(n - Math.round(n)) / n < 0.015) { qty = Math.round(n); root = '개'; }
+      }
+    }
+    return { qty: qty, unit: root || '배합', note: note };
+  }
+
+  function scBasisBadge(meta) {
+    var m = scMultOfText(meta.note);
+    if (m) return m;
+    if (meta.qty > 0) return '원본 ' + scFmtK(meta.qty) + (meta.unit === '배합' ? '회분' : meta.unit) + ' 기준';
+    var c = scCountOfText(meta.note);
+    if (c) return '원본 ' + c;
+    return '';
+  }
+
+  /* 전체 바의 상태 문구 — 파트마다 다르면 그 내역을 보여 준다 */
+  function scGlobalSync(st, fromInput, fromQty) {
+    var bar = st && st.gbar;
+    if (!bar) return;
+    var ks = st.parts.map(function (p) { return p.k; });
+    var same = !ks.length || ks.every(function (k) { return k === ks[0]; });
+    var base = same ? (ks[0] || 1) : st.gk;
+    scBarSet(bar, base, true, !same);
+    var now = bar.querySelector('.scNow');
+    if (now) {
+      if (!same) {
+        now.textContent = '파트별 개별 적용 중 (' + st.parts.map(function (p) {
+          return (p.name || '파트') + ' ' + scFmtK(p.k) + '배';
+        }).join(' · ') + ')';
+      } else {
+        now.textContent = (base === 1) ? '현재 1배 기준 (원본)' : '현재 ' + scFmtK(base) + '배 기준';
+      }
+      now.classList.toggle('wrap', !same);
+    }
+    bar.classList.toggle('multi', !same);
+    var inp = bar.querySelector('.scIn');
+    if (inp && !fromInput) inp.value = scFmtK(same ? base : st.gk);
+    /* 목표 개수/판 칸 — 배수를 바꾸면 목표 수도 같이 따라간다 */
+    if (st.baseQty > 0) {
+      var cur = same ? base : st.gk;
+      var qk = bar.querySelector('.scQk');
+      if (qk) qk.textContent = '= ' + scFmtK(cur) + '배';
+      var qEl = bar.querySelector('.scQ');
+      if (qEl && !fromQty) {
+        var want = String(Math.round(st.baseQty * cur * 100) / 100);
+        if (qEl.value !== want) qEl.value = want;
+      }
+    }
+  }
+
+  /* 원가·배합표: 파트별 배수를 그대로 반영해 중량·재료비·소계·총원가를 다시 쓴다 */
+  function scExcelSync(st) {
+    if (!st || !st.x || !st.exParts) return;
+    var tc = 0, tg = 0;
+    st.exParts.forEach(function (ex) {
+      var k = (ex.idx >= 0 && st.parts[ex.idx]) ? st.parts[ex.idx].k : st.gk;
+      scApplyTargets(ex.targets, k);
+      if (ex.label) {
+        ex.label.innerHTML = esc(ex.pname) + (k !== 1 ? ' <i class="scPX">×' + scFmtK(k) + '배</i>' : '');
+      }
+      tc += (ex.c || 0) * k;
+      tg += (ex.g || 0) * k;
+    });
+    var batch = (Number(st.x.batch) || 1) * st.gk;
+    var pcost = batch > 0 ? tc / batch : tc;
+    var t = st.tot || {};
+    if (t.tc) t.tc.textContent = won0(Math.round(tc)) + '원';
+    if (t.tg) t.tg.textContent = won0(Math.round(tg)) + 'g';
+    if (t.batch) t.batch.textContent = scFmt(batch) + (st.x.unit ? ' ' + st.x.unit : '');
+    if (t.pcost) t.pcost.textContent = won0(Math.round(pcost)) + '원';
+    if (t.rec) t.rec.innerHTML = '30% 기준 권장가 <b>' + won0(Math.round(pcost / 0.3 / 100) * 100) + '원</b>';
+    if (t.hint) t.hint.textContent = won0(Math.round(tc)) + '원 · ' + won0(Math.round(tg)) + 'g';
+    if (t.row) {
+      if (t.row.cells[1]) t.row.cells[1].textContent = won0(Math.round(tg)) + ' g';
+      if (t.row.cells[3]) t.row.cells[3].textContent = won0(Math.round(tc)) + '원';
+    }
+    if (t.calc) {
+      t.calc.setAttribute('data-pcost', String(Math.round(pcost)));
+      var pe = t.calc.querySelector('.xcPrice');
+      if (st.xcBlock && pe && String(pe.value).trim()) xcApply(st.xcBlock, true);
+    }
+  }
+
+  /* 파트 하나만 바꾼다 */
+  function scSetPart(st, i, k, fromInput) {
+    var p = st && st.parts[i];
+    if (!p) return;
+    k = scClamp(k);
+    p.k = k;
+    scApplyTargets(p.targets, k);
+    scBarSet(p.bar, k, fromInput);
+    var ks = st.parts.map(function (q) { return q.k; });
+    var same = ks.every(function (v) { return v === ks[0]; });
+    if (same) st.gk = ks[0];
+    scExcelSync(st);
+    scGlobalSync(st, same ? false : true);
+  }
+
+  /* 모든 파트를 같은 배수로 */
+  function scSetAll(st, k, fromInput, fromQty) {
+    if (!st) return;
+    k = scClamp(k);
+    st.gk = k;
+    st.parts.forEach(function (p) {
+      p.k = k;
+      scApplyTargets(p.targets, k);
+      scBarSet(p.bar, k, false);
+    });
+    scExcelSync(st);
+    scGlobalSync(st, fromInput, fromQty);
+  }
+
+  function scButtonsHTML(label) {
+    return SCALE_STEPS.map(function (k) {
+      return '<button type="button" class="scBtn' + (k === 1 ? ' on' : '') + '" data-scale="' + k +
+        '" aria-pressed="' + (k === 1 ? 'true' : 'false') + '">' + k + '배</button>';
+    }).join('');
   }
 
   function initScale(root, e) {
+    scState = null;
     if (!root || !e) return;
-    scaleNow[e.id] = 1;
+    var st = { id: e.id, gk: 1, parts: [], gbar: null, root: root, x: null, exParts: null, tot: null };
+    st.parts.length = 0;
+    scaleNow[e.id] = st;
     if (!SCALE_CATS[e.cat]) return;
-    var targets = [], first = null;
+
+    /* 1) 파트(=배합표) 수집 — 엑셀 원가표 안쪽 표는 3)에서 따로 다룬다 */
     var tables = root.querySelectorAll('table');
     for (var i = 0; i < tables.length; i++) {
       var t = tables[i];
+      if (t.closest('.xcBody')) continue;
       var wi = scWeightCol(t);
       if (wi < 0) continue;
-      if (!t.closest('.xcBody') && !first) first = t;
+      var targets = [];
       for (var r = 1; r < t.rows.length; r++) {
-        var row = t.rows[r];
-        var cell = row.cells[wi];
-        if (cell) {
-          scAddTarget(targets, cell, 'auto');
-        } else if (row.cells[0]) {
-          /* 엑셀 원가표의 파트 줄(colspan) : 소계·중량만 배수로 */
-          scAddTarget(targets, row.cells[0].querySelector('span'), 'mix');
-        }
+        var cell = t.rows[r].cells[wi];
+        if (cell) scAddTarget(targets, cell, 'auto');
       }
-      /* 엑셀 원가표의 재료비 열도 같은 배수 */
-      var head = t.rows[0];
-      for (var h = 0; h < head.cells.length; h++) {
-        if (!/^재료비/.test(String(head.cells[h].textContent || '').replace(/\s+/g, ''))) continue;
-        for (var rr = 1; rr < t.rows.length; rr++) {
-          var cc = t.rows[rr].cells[h];
-          if (cc) scAddTarget(targets, cc, 'auto');
-        }
-      }
+      if (!targets.length) continue;
+      st.parts.push({ name: scPartTitle(t), note: scPartNote(t), n: i, table: t, targets: targets, k: 1, bar: null });
     }
-    /* 접혀 있을 때 보이는 엘셀 요약(22,845원 · 2,559g)도 같은 배수로 */
-    scAddTarget(targets, root.querySelector('.xcHint'), 'mix');
-    /* 엘셀 원가 요약 칩 : 총 원가·총 중량·기본 생산량 */
-    var chips = root.querySelectorAll('.xcChips span');
-    for (var c = 0; c < chips.length; c++) {
-      var em = chips[c].querySelector('em'), bEl = chips[c].querySelector('b');
-      var lab = em ? String(em.textContent || '') : '';
-      if (!bEl) continue;
-      if (lab.indexOf('총 원가') >= 0 || lab.indexOf('총 중량') >= 0) scAddTarget(targets, bEl, 'auto');
-      else if (lab.indexOf('기본 생산량') >= 0) scAddTarget(targets, bEl, 'lead');
-    }
-    if (!first || !targets.length) return;
+    if (!st.parts.length) return;
+    st.parts.forEach(function (p, j) { if (!p.name) p.name = '파트 ' + (j + 1); });
 
+    var multi = st.parts.length > 1;
+    var label = multi ? '✖️ 전체 배합 배수' : '✖️ 배합 배수';
+    var hint = multi
+      ? '전체는 모든 파트를 한 번에 맞춥니다 · 파트마다 따로 바꿀 수 있어요 · 비율과 비고는 그대로'
+      : '모든 파트의 재료 중량·합계만 바뀝니다 · 비율과 비고는 그대로';
+
+    /* 1-2) 원본 기준 — 1배가 몇 개·몇 판인지, 원본이 몇 배 배합인지 */
+    var meta = scRecipeMeta(e);
+    st.note = meta.note;
+    st.qtyUnit = meta.unit;
+    st.baseQty = (meta.qty >= 2 && meta.unit !== '배합') ? meta.qty : 0;
+    var badge = scBasisBadge(meta);
+    st.badge = badge;
+
+    /* 2) 전체 배수 바 */
     var bar = document.createElement('div');
-    bar.className = 'scBar';
+    bar.className = 'scBar scAllBar';
     bar.setAttribute('data-scale', '1');
-    bar._id = e.id;
-    bar._targets = targets;
-    bar.innerHTML = '<div class="scHead"><b>✖️ 배합 배수</b><span class="scNow">현재 1배 기준 (원본)</span></div>' +
-      '<div class="scBtns" role="group" aria-label="배합 배수">' +
-      SCALE_STEPS.map(function (k) {
-        return '<button type="button" class="scBtn' + (k === 1 ? ' on' : '') + '" data-scale="' + k +
-          '" aria-pressed="' + (k === 1 ? 'true' : 'false') + '">' + k + '배</button>';
-      }).join('') + '</div>' +
-      '<div class="scFoot">' +
+    var qtyHTML = '';
+    if (st.baseQty > 0) {
+      qtyHTML = '<label class="scQty">목표 <input type="number" class="scQ" inputmode="numeric" min="0" step="any" ' +
+        'value="' + scFmtK(st.baseQty) + '" aria-label="목표 ' + esc(meta.unit) + ' 수">' + esc(meta.unit) +
+        '<span class="scQk">= 1배</span></label>';
+    }
+    bar.innerHTML = '<div class="scHead"><b>' + label + '</b>' +
+      (badge ? '<span class="scBasis">' + esc(badge) + '</span>' : '') +
+      '<span class="scNow">현재 1배 기준 (원본)</span></div>' +
+      '<div class="scBtns" role="group" aria-label="' + (multi ? '전체 배합 배수' : '배합 배수') + '">' +
+      scButtonsHTML() + '</div>' +
+      '<div class="scFoot">' + qtyHTML +
       '<label>직접 <input type="number" class="scIn" inputmode="decimal" min="0.5" max="99" step="0.5" ' +
-      'value="1" aria-label="직접 배수">배</label>' +
-      '<span class="scHint">모든 파트의 재료 중량·합계만 바뀝니다 · 비율과 비고는 그대로</span></div>';
+      'value="1" aria-label="' + (multi ? '전체 배합 배수 직접 입력' : '직접 배수') + '">배</label>' +
+      '<span class="scHint">' + hint + '</span></div>';
 
-    var anchor = first.closest('.tblScroller') || first;
-    var prev = anchor.previousElementSibling;
-    if (prev && prev.tagName === 'H4') anchor = prev;
-    anchor.parentNode.insertBefore(bar, anchor);
-    scApply(root, 1);
+    var firstAnchor = st.parts[0].table.closest('.tblScroller') || st.parts[0].table;
+    var prev = firstAnchor.previousElementSibling;
+    if (prev && prev.tagName === 'H4') firstAnchor = prev;
+    firstAnchor.parentNode.insertBefore(bar, firstAnchor);
+    st.gbar = bar;
+
+    /* 파트가 2개 이상이면 배합표마다 개별 배수 바 */
+    if (multi) {
+      st.parts.forEach(function (p, j) {
+        var aria = p.name + ' 배수';
+        var pbasis = scPartBasis(p);
+        var pb = document.createElement('div');
+        pb.className = 'scBar scPartBar';
+        pb.setAttribute('data-scale', '1');
+        pb.setAttribute('data-part', String(j));
+        pb.innerHTML = '<div class="scHead"><b>✖️ ' + esc(p.name) + ' 배수</b>' +
+          (pbasis ? '<span class="scBasis sm">' + esc(pbasis) + '</span>' : '') +
+          '<label class="scMini">×<input type="number" class="scIn" inputmode="decimal" min="0.5" max="99" step="0.5" ' +
+          'value="1" aria-label="' + esc(aria) + '">배</label></div>' +
+          '<div class="scBtns" role="group" aria-label="' + esc(aria) + '">' + scButtonsHTML() + '</div>';
+        var anchor = p.table.closest('.tblScroller') || p.table;
+        anchor.parentNode.insertBefore(pb, anchor);
+        p.bar = pb;
+      });
+    }
+
+    /* 3) 원가·배합표 연동 — 엑셀 파트 ↔ 배합표 파트를 짝지어 각자의 배수로 */
+    var x = (typeof EXCOST !== 'undefined' && EXCOST) ? EXCOST[e.id] : null;
+    var xc = root.querySelector('.xcTbl');
+    if (x && x.parts && xc) {
+      var labels = xc.querySelectorAll('tr.xcPart td');
+      var used = {}, exParts = [];
+      x.parts.forEach(function (ep, j) {
+        var idx = -1, nm = scName(ep.p).replace(/\s/g, '');
+        for (var q = 0; q < st.parts.length; q++) {
+          if (used[q]) continue;
+          if (scName(st.parts[q].name).replace(/\s/g, '') === nm) { idx = q; break; }
+        }
+        if (idx < 0 && x.parts.length === st.parts.length && st.parts[j] && !used[j]) idx = j;
+        if (idx >= 0) used[idx] = 1;
+        var lab = labels[j] ? labels[j].querySelector('b') : null;
+        exParts.push({ idx: idx, c: ep.c || 0, g: ep.g || 0, targets: [], label: lab, pname: ep.p });
+      });
+      var curEx = -1, rows = xc.rows, totRow = null;
+      for (var rr = 1; rr < rows.length; rr++) {
+        var row = rows[rr], cls = ' ' + (row.className || '') + ' ';
+        if (cls.indexOf(' xcPart ') >= 0) {
+          curEx++;
+          if (exParts[curEx] && row.cells[0]) scAddTarget(exParts[curEx].targets, row.cells[0].querySelector('span'), 'mixc');
+          continue;
+        }
+        if (cls.indexOf(' tot ') >= 0) { totRow = row; continue; }
+        if (curEx < 0 || !exParts[curEx]) continue;
+        scAddTarget(exParts[curEx].targets, row.cells[1], 'g');
+        scAddTarget(exParts[curEx].targets, row.cells[3], 'won');
+      }
+      st.exParts = exParts;
+      st.x = x;
+
+      var tot = {}, chips = root.querySelectorAll('.xcChips span');
+      for (var c = 0; c < chips.length; c++) {
+        var em = chips[c].querySelector('em'), bEl = chips[c].querySelector('b');
+        if (!em || !bEl) continue;
+        var lab2 = scName(em.textContent);
+        if (lab2.indexOf('총 원가') >= 0) tot.tc = bEl;
+        else if (lab2.indexOf('총 중량') >= 0) tot.tg = bEl;
+        else if (lab2.indexOf('기본 생산량') >= 0) tot.batch = bEl;
+        else if (lab2.indexOf('개당 원가') >= 0) tot.pcost = bEl;
+      }
+      tot.hint = root.querySelector('.xcHint');
+      tot.calc = root.querySelector('.xcCalc');
+      if (tot.calc) tot.rec = tot.calc.querySelector('.xcRec');
+      tot.row = totRow;
+      st.xcBlock = root.querySelector('.xcBlock');
+      st.tot = tot;
+    }
+
+    scState = st;
+    st.parts.forEach(function (p) { if (p.bar) scBarSet(p.bar, 1, false); });
+    scBarSet(bar, 1, false);
+    scGlobalSync(st, true);
+    scExcelSync(st);
   }
 
   if (mBody) {
@@ -12592,36 +12942,96 @@ DB.push({
       var b = ev.target.closest ? ev.target.closest('.scBtn') : null;
       if (!b) return;
       ev.preventDefault();
-      scApply(mBody, Number(b.getAttribute('data-scale')), false);
+      var st = scState, bar = b.closest('.scBar');
+      if (!st || !bar) return;
+      var k = Number(b.getAttribute('data-scale'));
+      var pi = bar.getAttribute('data-part');
+      if (pi === null) scSetAll(st, k, false);
+      else scSetPart(st, Number(pi), k, false);
     });
     mBody.addEventListener('input', function (ev) {
       var el = ev.target;
-      if (!el || !el.classList || !el.classList.contains('scIn')) return;
+      if (!el || !el.classList) return;
+      var st = scState, bar = el.closest('.scBar');
+      if (!st || !bar) return;
+      /* 목표 개수/판 — 기준 생산량으로 나눠 배수를 만든다 */
+      if (el.classList.contains('scQ')) {
+        var q = parseFloat(String(el.value).replace(',', '.'));
+        if (st.baseQty > 0 && isFinite(q) && q > 0) {
+          var kk = q / st.baseQty;
+          scSetAll(st, kk, false, true);
+          var qk = bar.querySelector('.scQk');
+          if (qk) qk.textContent = '= ' + scFmtK(scClamp(kk)) + '배';
+        }
+        return;
+      }
+      if (!el.classList.contains('scIn')) return;
       var v = parseFloat(String(el.value).replace(',', '.'));
-      scApply(mBody, (isFinite(v) && v > 0) ? v : 1, true);
+      var k = (isFinite(v) && v > 0) ? v : 1;
+      var pi = bar.getAttribute('data-part');
+      if (pi === null) scSetAll(st, k, true, false);
+      else scSetPart(st, Number(pi), k, true);
     });
-    /* 입력칸에서 손을 떼면 1~99 사이 값으로 정리한다 */
+    /* 입력칸에서 손을 떼면 그 바의 지금 배수로 정리한다 */
     mBody.addEventListener('change', function (ev) {
       var el = ev.target;
-      if (!el || !el.classList || !el.classList.contains('scIn')) return;
+      if (!el || !el.classList) return;
+      if (el.classList.contains('scQ')) {
+        var stq = scState, q = parseFloat(el.value);
+        if (!stq) return;
+        if (!(isFinite(q) && q > 0)) el.value = String(Math.round(stq.baseQty * (stq.gk || 1) * 100) / 100);
+        return;
+      }
+      if (!el.classList.contains('scIn')) return;
       var bar = el.closest('.scBar');
       if (bar) el.value = String(scFmt(Number(bar.getAttribute('data-scale')) || 1));
     });
   }
 
   /* 계산기 연동: 지금 고른 배수를 곱한 배합을 돌려준다 */
-  function scOf(id) { var k = Number(scaleNow[id]); return (isFinite(k) && k > 0) ? k : 1; }
+  function scOf(id) {
+    var st = scaleNow[id];
+    if (!st || !st.parts || !st.parts.length) return 1;
+    var ks = st.parts.map(function (p) { return p.k; });
+    var same = ks.every(function (k) { return k === ks[0]; });
+    return same ? ks[0] : st.gk;
+  }
+  function scParts(id) {
+    var st = scaleNow[id];
+    if (!st || !st.parts || !st.parts.length) return [1];
+    return st.parts.map(function (p) { return p.k; });
+  }
   function scaledPayload(id) {
     var p = (typeof RECIPE_PAYLOAD !== 'undefined' && RECIPE_PAYLOAD) ? RECIPE_PAYLOAD[id] : null;
     if (!p) return null;
-    var k = scOf(id);
-    if (k === 1) return p;
+    var st = scaleNow[id];
+    if (!st || !st.parts || !st.parts.length) return p;
+    var ks = st.parts.map(function (q) { return q.k; });
+    var same = ks.every(function (k) { return k === ks[0]; });
+    if (same && ks[0] === 1 && st.gk === 1) return p;
+    var rows = null;
+    var R = (typeof RECIPE_BY_ID !== 'undefined' && RECIPE_BY_ID) ? RECIPE_BY_ID[id] : null;
+    if (R && R.parts && R.parts.length === st.parts.length) {
+      var map = {}, out = [];
+      R.parts.forEach(function (part, i) {
+        var k = st.parts[i] ? st.parts[i].k : 1;
+        (part.rows || []).forEach(function (row) {
+          var use = (Number(row[1]) || 0) * k;
+          if (map[row[0]] != null) out[map[row[0]]].use = scRound(out[map[row[0]]].use + use);
+          else { map[row[0]] = out.length; out.push({ name: row[0], use: scRound(use) }); }
+        });
+      });
+      rows = out;
+    }
+    if (!rows) {
+      rows = (p.rows || []).map(function (r) { return { name: r.name, use: scRound((r.use || 0) * st.gk) }; });
+    }
     return {
       name: p.name,
-      qty: scRound((p.qty || 1) * k),
-      rows: (p.rows || []).map(function (r) { return { name: r.name, use: scRound(r.use * k) }; }),
-      scaleFrom: k,
-      scaleTo: k
+      qty: scRound((p.qty || 1) * st.gk),
+      rows: rows,
+      scaleFrom: 1,
+      scaleTo: same ? ks[0] : 1
     };
   }
 
@@ -13932,6 +14342,7 @@ DB.push({
     open: openModal,
     close: closeAll,
     scaleOf: scOf,
+    scaleParts: scParts,
     scaledPayload: scaledPayload,
     groupFor: function (e) {
       return MYG_BY_ID[e.id] || MYG_BY_C[(e.tags || [])[0]] || 'etc';
@@ -14900,10 +15311,17 @@ DB.push({
        · 원가: 배수만큼 늘어난 중량·생산량으로 계산
        · 변형: 원본(1배)을 1 → k 로 넣어 변환 후 값을 보여 준다 */
     var k = (window.BakeryApp && window.BakeryApp.scaleOf) ? window.BakeryApp.scaleOf(rcId) : 1;
+    var ks = (window.BakeryApp && window.BakeryApp.scaleParts) ? window.BakeryApp.scaleParts(rcId) : [1];
+    var uniform = ks.every(function (x) { return x === ks[0]; });
     var p = base;
     if (mode === 'cost') {
       p = (window.BakeryApp && window.BakeryApp.scaledPayload)
         ? (window.BakeryApp.scaledPayload(rcId) || base) : base;
+    } else if (!uniform) {
+      /* 파트마다 배수가 다르면 이미 파트별로 곱한 중량을 그대로 넘긴다 */
+      var sp = (window.BakeryApp && window.BakeryApp.scaledPayload)
+        ? (window.BakeryApp.scaledPayload(rcId) || base) : base;
+      p = { name: base.name, qty: base.qty, rows: sp.rows, scaleFrom: 1, scaleTo: 1 };
     } else if (k !== 1) {
       p = { name: base.name, qty: base.qty, rows: base.rows, scaleFrom: 1, scaleTo: k };
     }
