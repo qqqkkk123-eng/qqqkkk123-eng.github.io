@@ -14,6 +14,14 @@
   --mark:#ffe08a; --mark-ink:#3a2a12;
   --shadow:0 1px 2px rgba(70,45,20,.05), 0 8px 24px rgba(70,45,20,.07);
   --radius:16px;
+  /* 🎨 배경색 테마 — 목차·알약의 기본 크림 값. 다른 팔레트는 아래에서 같은 변수만 갈아 끼운다 */
+  --toc-bg:#F5F3EC; --toc-line:#E4DAC6; --toc-body-line:#9A7B6A;
+  --num-bg:#6D3A24; --num-bg2:#b57a3d;
+  --head-bg:#EFE5E3; --head-line:#E3D2CE;
+  --cnum:#b45f45; --cnum-sh:#d8b6ac;
+  --word:#b4755f; --word-sh:#dcc6bc;
+  --pill-bg:#fffdf9; --pill-line:#dcbc95;
+  --band1:#f8eeda; --band2:#f2e1c9;
 }
 html[data-theme="dark"]{
   --bg:#14100c; --bg2:#1b1510; --surface:#211a14; --surface2:#2a211a;
@@ -21,6 +29,145 @@ html[data-theme="dark"]{
   --accent:#e0a86a; --accent-soft:#3a2a1c; --accent2:#f0bb7d;
   --mark:#6b4d13; --mark-ink:#fff0c9;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.35);
+}
+
+/* ---------- 🎨 배경색 테마 팔레트 ----------
+   html[data-palette] 로 고른다. 크림은 :root 기본값 그대로라 규칙이 없다.
+   밝은 팔레트는 아래 블록, 어두운 팔레트는 html[data-theme="dark"][data-palette] 로 덮는다(특성도 더 높다). */
+html[data-palette="white"]{
+  --bg:#f7f8f6; --bg2:#eef0ed; --surface:#ffffff; --surface2:#f4f6f3;
+  --ink:#20241f; --ink2:#3c423a; --muted:#7d857b; --line:#e2e5df;
+  --accent:#5c6b57; --accent-soft:#e9eee4; --accent2:#7b8c72;
+  --mark:#ffe9a8; --mark-ink:#3a300f;
+  --shadow:0 1px 2px rgba(30,40,25,.05), 0 8px 24px rgba(30,40,25,.07);
+  --toc-bg:#f2f4f0; --toc-line:#dfe3da; --toc-body-line:#9aa398;
+  --num-bg:#3f4a3a; --num-bg2:#6d7d63;
+  --head-bg:#eff2ec; --head-line:#dde2d6;
+  --cnum:#5f6f56; --cnum-sh:#cfd8c8;
+  --word:#6f7f66; --word-sh:#d6ddd0;
+  --pill-bg:#ffffff; --pill-line:#cfd8c6;
+  --band1:#f4f7f0; --band2:#e9efe3;
+}
+html[data-palette="butter"]{
+  --bg:#fdf8e7; --bg2:#f8efd2; --surface:#fffdf3; --surface2:#fbf3dc;
+  --ink:#332b1a; --ink2:#4d422b; --muted:#8b7c5b; --line:#ecdfbd;
+  --accent:#a87c1b; --accent-soft:#f8ebc2; --accent2:#c79a2e;
+  --mark:#ffe07a; --mark-ink:#3a2c0c;
+  --shadow:0 1px 2px rgba(90,70,20,.06), 0 8px 24px rgba(90,70,20,.08);
+  --toc-bg:#fbf3d8; --toc-line:#eddfb8; --toc-body-line:#c1a877;
+  --num-bg:#8a6414; --num-bg2:#c19a3a;
+  --head-bg:#faf0d0; --head-line:#eddfb5;
+  --cnum:#b08a20; --cnum-sh:#e6d5a4;
+  --word:#b8922f; --word-sh:#ecdcb2;
+  --pill-bg:#fffdf3; --pill-line:#e3cf9c;
+  --band1:#fdf5de; --band2:#f6eac4;
+}
+html[data-palette="pink"]{
+  --bg:#fdf4f5; --bg2:#f9e8ec; --surface:#fffafb; --surface2:#fceff2;
+  --ink:#33252b; --ink2:#4d3a42; --muted:#8e7581; --line:#f1dae0;
+  --accent:#b45f7a; --accent-soft:#fae3ea; --accent2:#cf8199;
+  --mark:#ffdce8; --mark-ink:#3d1c28;
+  --shadow:0 1px 2px rgba(110,50,70,.05), 0 8px 24px rgba(110,50,70,.08);
+  --toc-bg:#fbeef1; --toc-line:#f2d9df; --toc-body-line:#c9a3ad;
+  --num-bg:#9c4a63; --num-bg2:#c97890;
+  --head-bg:#fbe9ee; --head-line:#f2d6dd;
+  --cnum:#bd6a83; --cnum-sh:#eed0d8;
+  --word:#c47a92; --word-sh:#f0dbe1;
+  --pill-bg:#fffafb; --pill-line:#e9c3cc;
+  --band1:#fdf1f4; --band2:#f9e4ea;
+}
+html[data-palette="sage"]{
+  --bg:#f3f8f3; --bg2:#e6f0e7; --surface:#fbfdfb; --surface2:#eff5ef;
+  --ink:#222b24; --ink2:#3b463d; --muted:#73856f; --line:#d9e5d8;
+  --accent:#4f7550; --accent-soft:#e0eee0; --accent2:#6f9470;
+  --mark:#ffeaa0; --mark-ink:#2f3312;
+  --shadow:0 1px 2px rgba(40,70,40,.05), 0 8px 24px rgba(40,70,40,.07);
+  --toc-bg:#eff6ef; --toc-line:#dbe8da; --toc-body-line:#a3b8a1;
+  --num-bg:#3e6140; --num-bg2:#6d926d;
+  --head-bg:#ebf4ec; --head-line:#d8e6d7;
+  --cnum:#5e845e; --cnum-sh:#cfe0cd;
+  --word:#669267; --word-sh:#d7e6d5;
+  --pill-bg:#fbfdfb; --pill-line:#c9dcc7;
+  --band1:#f2f9f1; --band2:#e4f0e3;
+}
+html[data-palette="sky"]{
+  --bg:#f2f8fc; --bg2:#e4f0f8; --surface:#fbfdff; --surface2:#edf5fb;
+  --ink:#1f2a32; --ink2:#37454f; --muted:#718696; --line:#d6e6f1;
+  --accent:#3f7391; --accent-soft:#e0eef7; --accent2:#6198b6;
+  --mark:#ffe9a8; --mark-ink:#33300f;
+  --shadow:0 1px 2px rgba(30,70,100,.05), 0 8px 24px rgba(30,70,100,.08);
+  --toc-bg:#eef6fb; --toc-line:#d8e8f3; --toc-body-line:#9db6c6;
+  --num-bg:#2f5e78; --num-bg2:#5c8ea9;
+  --head-bg:#eaf4fa; --head-line:#d5e6f2;
+  --cnum:#4b81a0; --cnum-sh:#c7dfee;
+  --word:#5a91ae; --word-sh:#d3e7f3;
+  --pill-bg:#fbfdff; --pill-line:#c3dcec;
+  --band1:#f1f8fd; --band2:#e3f0f9;
+}
+html[data-theme="dark"][data-palette="white"]{
+  --bg:#0f1210; --bg2:#161a17; --surface:#1b1f1b; --surface2:#232823;
+  --ink:#eef1ec; --ink2:#d3d9d0; --muted:#96a094; --line:#2f352e;
+  --accent:#a9c69b; --accent-soft:#273324; --accent2:#c0d8b3;
+  --mark:#5a5c1f; --mark-ink:#f6f9dd;
+  --toc-bg:#161a16; --toc-line:#2b312a; --toc-body-line:#3c4438;
+  --num-bg:#4f6247; --num-bg2:#6d8463;
+  --head-bg:#181d18; --head-line:#2c332b;
+  --cnum:#6f8762; --cnum-sh:#33422d;
+  --word:#a9c69b; --word-sh:#243021;
+  --pill-bg:#1e231d; --pill-line:#3a4436;
+  --band1:#1c221a; --band2:#232b20;
+}
+html[data-theme="dark"][data-palette="butter"]{
+  --bg:#12100a; --bg2:#1a1710; --surface:#211d14; --surface2:#2a251a;
+  --ink:#f4eddc; --ink2:#dcd2bb; --muted:#a89c80; --line:#3a3221;
+  --accent:#e3bf6a; --accent-soft:#332a15; --accent2:#f0d189;
+  --mark:#6b5413; --mark-ink:#fff4cd;
+  --toc-bg:#191509; --toc-line:#332c18; --toc-body-line:#463c22;
+  --num-bg:#7a5c17; --num-bg2:#a07a26;
+  --head-bg:#1c180e; --head-line:#332c19;
+  --cnum:#a8822a; --cnum-sh:#463a1c;
+  --word:#e3bf6a; --word-sh:#2c2513;
+  --pill-bg:#241f13; --pill-line:#443a22;
+  --band1:#221d11; --band2:#2a2416;
+}
+html[data-theme="dark"][data-palette="pink"]{
+  --bg:#130f10; --bg2:#1b1517; --surface:#221a1d; --surface2:#2b2125;
+  --ink:#f6e9ec; --ink2:#dcc9cf; --muted:#b0969f; --line:#3b2c31;
+  --accent:#e29bb2; --accent-soft:#38222b; --accent2:#f0b4c6;
+  --mark:#6b2b40; --mark-ink:#ffe6ee;
+  --toc-bg:#1a1416; --toc-line:#34262b; --toc-body-line:#47343a;
+  --num-bg:#7d3f52; --num-bg2:#a8637a;
+  --head-bg:#1d1618; --head-line:#34262b;
+  --cnum:#a85f76; --cnum-sh:#42303a;
+  --word:#e29bb2; --word-sh:#2d1f26;
+  --pill-bg:#251c20; --pill-line:#443138;
+  --band1:#231a1e; --band2:#2b2025;
+}
+html[data-theme="dark"][data-palette="sage"]{
+  --bg:#0f1310; --bg2:#161b17; --surface:#1b211c; --surface2:#232a24;
+  --ink:#ecf2eb; --ink2:#d1dacf; --muted:#93a08f; --line:#2d362d;
+  --accent:#a3c79d; --accent-soft:#25301f; --accent2:#bcdcb4;
+  --mark:#54621f; --mark-ink:#f4f9da;
+  --toc-bg:#151a16; --toc-line:#29332a; --toc-body-line:#39453a;
+  --num-bg:#4d6b47; --num-bg2:#6b8c63;
+  --head-bg:#181e19; --head-line:#2a332b;
+  --cnum:#6f9a6a; --cnum-sh:#33452f;
+  --word:#a3c79d; --word-sh:#1f2c1c;
+  --pill-bg:#1e241f; --pill-line:#374635;
+  --band1:#1b211a; --band2:#222b21;
+}
+html[data-theme="dark"][data-palette="sky"]{
+  --bg:#0d1216; --bg2:#131a20; --surface:#182027; --surface2:#202a32;
+  --ink:#e9f1f7; --ink2:#cfdae3; --muted:#8fa1b0; --line:#2a3742;
+  --accent:#94c4e0; --accent-soft:#1f3038; --accent2:#b0d7ee;
+  --mark:#2f5261; --mark-ink:#e8f6ff;
+  --toc-bg:#121a20; --toc-line:#25313a; --toc-body-line:#37454f;
+  --num-bg:#2f5a72; --num-bg2:#4b7f9b;
+  --head-bg:#151d24; --head-line:#26323b;
+  --cnum:#4f8ba9; --cnum-sh:#2b4049;
+  --word:#94c4e0; --word-sh:#1b2b33;
+  --pill-bg:#1b242b; --pill-line:#31424e;
+  --band1:#182128; --band2:#1f2a31;
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
@@ -68,6 +215,34 @@ header{
   transition:transform .15s ease,background .15s;
 }
 .iconBtn:active{transform:scale(.94)}
+/* 🎨 배경색 테마 선택 — 달 모양 옆 버튼과 그 아래 팝오버 */
+.brandTools{display:flex;align-items:center;gap:6px;flex:none}
+.palWrap{position:relative;display:flex}
+.palPanel{
+  position:absolute;top:calc(100% + 8px);right:0;width:238px;z-index:70;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 14px 34px rgba(50,30,10,.18);padding:11px 11px 9px;
+}
+html[data-theme="dark"] .palPanel{box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.palTitle{margin:0 0 8px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.palGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.palOpt{
+  display:flex;align-items:center;gap:6px;min-width:0;padding:6px 7px;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface2);
+  color:var(--ink2);font-size:11px;font-weight:750;letter-spacing:-.01em;
+  transition:border-color .15s,background .15s;
+}
+.palOpt:hover{border-color:var(--accent2)}
+.palOpt.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.palSw{
+  position:relative;flex:none;width:22px;height:22px;border-radius:7px;overflow:hidden;
+  border:1px solid rgba(0,0,0,.14);display:block;
+}
+.palSw i{position:absolute;display:block;width:9px;height:9px;border-radius:3px}
+.palSw i:nth-child(1){left:2px;bottom:2px}
+.palSw i:nth-child(2){right:2px;top:2px}
+.palName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.palHint{margin:8px 1px 0;font-size:9.5px;line-height:1.45;color:var(--muted)}
 .searchRow{margin-top:6px}
 .searchbox{
   display:flex;align-items:center;gap:8px;background:var(--surface);
@@ -257,13 +432,13 @@ html[data-theme="dark"] .viewSeg button.on{background:var(--surface2);box-shadow
 .tocHint{margin:0 0 13px;font-size:11.5px;color:var(--muted);line-height:1.6}
 /* ---------- 목차(홈) · CONTENTS ---------- */
 .home{
-  background:#F5F3EC;border:1px solid #E4DAC6;border-radius:18px;
+  background:var(--toc-bg);border:1px solid var(--toc-line);border-radius:18px;
   padding:24px 14px 15px;margin-bottom:18px;
 }
 html[data-theme="dark"] .home{background:var(--surface);border-color:var(--line)}
 .homeTitle{
   margin:0 0 20px;text-align:center;font-size:27px;font-weight:900;
-  color:#6D3A24;letter-spacing:.08em;
+  color:var(--num-bg);letter-spacing:.08em;
 }
 html[data-theme="dark"] .homeTitle{color:var(--accent2)}
 .homeGrid{display:grid;grid-template-columns:1fr;gap:9px}
@@ -275,44 +450,44 @@ html[data-theme="dark"] .homeTitle{color:var(--accent2)}
 }
 .homeCard:active{transform:scale(.985)}
 .homeNum{
-  flex:none;width:52px;display:grid;place-items:center;background:#6D3A24;color:#fff;
+  flex:none;width:52px;display:grid;place-items:center;background:var(--num-bg);color:#fff;
   font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;
 }
-html[data-theme="dark"] .homeNum{background:#8a4d2e}
+html[data-theme="dark"] .homeNum{background:var(--num-bg)}
 .homeBody{
-  flex:1;min-width:0;background:#fffdf9;border:1px solid #9A7B6A;border-left:0;
+  flex:1;min-width:0;background:var(--pill-bg);border:1px solid var(--toc-body-line);border-left:0;
   padding:10px 12px;border-radius:0 10px 10px 0;
 }
 html[data-theme="dark"] .homeBody{background:var(--surface2);border-color:var(--line)}
-.homeBody b{display:block;font-size:14px;font-weight:850;color:#3d2518;letter-spacing:-.02em}
+.homeBody b{display:block;font-size:14px;font-weight:850;color:var(--ink);letter-spacing:-.02em}
 html[data-theme="dark"] .homeBody b{color:var(--ink)}
-.homeBody span{display:block;margin-top:2px;font-size:11px;color:#8b6b58;line-height:1.5}
+.homeBody span{display:block;margin-top:2px;font-size:11px;color:var(--muted);line-height:1.5}
 html[data-theme="dark"] .homeBody span{color:var(--muted)}
 .homeBody em{
-  float:right;font-style:normal;font-size:10.5px;font-weight:800;color:#6D3A24;
-  background:#f2e7d8;border-radius:6px;padding:1px 7px;margin-left:6px;
+  float:right;font-style:normal;font-size:10.5px;font-weight:800;color:var(--accent);
+  background:var(--accent-soft);border-radius:6px;padding:1px 7px;margin-left:6px;
 }
 html[data-theme="dark"] .homeBody em{background:var(--accent-soft);color:var(--accent)}
-.homeHint{margin:14px 2px 0;text-align:center;font-size:11px;color:#9a7d70;line-height:1.6}
+.homeHint{margin:14px 2px 0;text-align:center;font-size:11px;color:var(--muted);line-height:1.6}
 .contentsHead{
-  background:#EFE5E3;border:1px solid #E3D2CE;border-radius:16px;
+  background:var(--head-bg);border:1px solid var(--head-line);border-radius:16px;
   padding:14px 16px 12px;margin-bottom:14px;position:relative;overflow:hidden;
 }
 html[data-theme="dark"] .contentsHead{background:var(--surface2);border-color:var(--line)}
 .contentsTop{display:flex;align-items:center;gap:10px}
 .backBtn{
-  flex:none;border:1px solid #b98d7a;background:#fff8f4;color:#7a4630;
+  flex:none;border:1px solid var(--toc-line);background:var(--surface);color:var(--accent);
   border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:750;
 }
 html[data-theme="dark"] .backBtn{background:var(--surface);border-color:var(--line);color:var(--accent)}
 .contentsWord{
-  font-size:25px;font-weight:900;color:#b4755f;letter-spacing:.06em;
-  text-shadow:2px 2px 0 #dcc6bc;
+  font-size:25px;font-weight:900;color:var(--word);letter-spacing:.06em;
+  text-shadow:2px 2px 0 var(--word-sh);
 }
 html[data-theme="dark"] .contentsWord{color:var(--accent);text-shadow:2px 2px 0 rgba(0,0,0,.35)}
-.contentsTitle{margin:7px 0 0;font-size:23px;font-weight:900;color:#6D3A24;letter-spacing:-.02em}
+.contentsTitle{margin:7px 0 0;font-size:23px;font-weight:900;color:var(--num-bg);letter-spacing:-.02em}
 html[data-theme="dark"] .contentsTitle{color:var(--ink)}
-.contentsSub{margin:2px 0 0;font-size:11.5px;color:#8a6a5c;line-height:1.5}
+.contentsSub{margin:2px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
 html[data-theme="dark"] .contentsSub{color:var(--muted)}
 .contentsList{display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0;list-style:none}
 @media (min-width:700px){.contentsList{grid-template-columns:1fr 1fr;gap:14px 26px}}
@@ -322,20 +497,20 @@ html[data-theme="dark"] .contentsSub{color:var(--muted)}
 .cNumWrap{position:relative;flex:none;width:52px;height:44px}
 .cNumWrap::before{
   content:"";position:absolute;left:7px;top:9px;width:42px;height:32px;
-  background:#d8b6ac;transform:skewX(-12deg);
+  background:var(--cnum-sh);transform:skewX(-12deg);
 }
-html[data-theme="dark"] .cNumWrap::before{background:#5a4038}
+html[data-theme="dark"] .cNumWrap::before{background:var(--cnum-sh)}
 .cNum{
-  position:absolute;left:0;top:0;width:42px;height:32px;background:#b45f45;color:#fff;
+  position:absolute;left:0;top:0;width:42px;height:32px;background:var(--cnum);color:#fff;
   display:grid;place-items:center;font-size:15px;font-weight:900;transform:skewX(-12deg);
 }
 .cNum i{transform:skewX(12deg);font-style:normal;font-variant-numeric:tabular-nums}
 .contRow .tt{flex:1;min-width:0;display:block}
-.contRow .tt b{display:block;font-size:14px;font-weight:850;color:#5d3a2c;line-height:1.35;letter-spacing:-.02em}
+.contRow .tt b{display:block;font-size:14px;font-weight:850;color:var(--num-bg);line-height:1.35;letter-spacing:-.02em}
 html[data-theme="dark"] .contRow .tt b{color:var(--ink)}
 .contRow .tt i{
   display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
-  font-style:normal;font-size:11px;color:#9a7d70;margin-top:2px;line-height:1.45;
+  font-style:normal;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;
 }
 html[data-theme="dark"] .contRow .tt i{color:var(--muted)}
 .contRow .badge{flex:none;align-self:flex-start;margin-top:3px}
@@ -1368,6 +1543,11 @@ html[data-theme="dark"] .xcPart td,html[data-theme="dark"] .exGrp td{background:
   .sub{display:none}
   .logo{font-size:18px}
   .iconBtn{width:34px;height:34px;font-size:15px;border-radius:10px}
+  .brandTools{gap:5px}
+  .palPanel{width:232px;padding:10px 10px 8px}
+  .palOpt{font-size:10.5px;padding:5px 6px;gap:5px}
+  .palSw{width:20px;height:20px;border-radius:6px}
+  .palSw i{width:8px;height:8px}
   .tabs{margin-top:6px;padding-bottom:3px}
   .tab{padding:6px 11px;font-size:12.5px}
   .tab .cnt{font-size:10px}
@@ -1493,65 +1673,65 @@ html[data-theme="dark"] .ccThumbs img{background:linear-gradient(180deg,#241d16,
 }
 .pillHead{padding:14px 14px 13px}
 .pillTop{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:26px}
-.pillWord{font-size:10px;font-weight:900;letter-spacing:.18em;color:#bd9a76;flex:none}
+.pillWord{font-size:10px;font-weight:900;letter-spacing:.18em;color:var(--muted);flex:none}
 html[data-theme="dark"] .pillWord{color:var(--muted)}
-.pillLabel{margin:9px 0 0;font-size:11.5px;font-weight:750;color:#a2866d;letter-spacing:.01em;line-height:1.45}
+.pillLabel{margin:9px 0 0;font-size:11.5px;font-weight:750;color:var(--muted);letter-spacing:.01em;line-height:1.45}
 html[data-theme="dark"] .pillLabel{color:var(--muted)}
-.pillTitle{margin:2px 0 0;font-size:25px;font-weight:900;color:#3f2717;letter-spacing:-.035em;line-height:1.2}
-.pillTitle em{font-style:normal;color:#b9762f}
+.pillTitle{margin:2px 0 0;font-size:25px;font-weight:900;color:var(--ink);letter-spacing:-.035em;line-height:1.2}
+.pillTitle em{font-style:normal;color:var(--accent2)}
 html[data-theme="dark"] .pillTitle{color:var(--ink)}
 html[data-theme="dark"] .pillTitle em{color:var(--accent2)}
-.pillSub{margin:3px 0 0;font-size:11.5px;color:#8a6a5c;line-height:1.5}
+.pillSub{margin:3px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
 html[data-theme="dark"] .pillSub{color:var(--muted)}
 .pillExtra{margin-top:11px}
 .pillExtra .contLink{margin:0}
 .pillBand{
-  background:linear-gradient(180deg,#f8eeda 0%,#f2e1c9 100%);
-  border-top:1px solid #ecd9bf;padding:12px 12px 14px;
+  background:linear-gradient(180deg,var(--band1) 0%,var(--band2) 100%);
+  border-top:1px solid var(--toc-line);padding:12px 12px 14px;
 }
-html[data-theme="dark"] .pillBand{background:linear-gradient(180deg,#2c231a 0%,#241c15 100%);border-top-color:var(--line)}
+html[data-theme="dark"] .pillBand{background:linear-gradient(180deg,var(--band1) 0%,var(--band2) 100%);border-top-color:var(--line)}
 .pillList{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 @media (min-width:760px){.pillList{grid-template-columns:1fr 1fr;gap:10px 16px}}
 .pillItem{
   display:flex;align-items:center;gap:2px;min-width:0;
-  background:#fffdf9;border:1.6px solid #dcbc95;border-radius:999px;
+  background:var(--pill-bg);border:1.6px solid var(--pill-line);border-radius:999px;
   padding:5px 7px 5px 5px;box-shadow:0 1px 2px rgba(109,58,36,.07);
   transition:border-color .15s ease,transform .12s ease;
 }
-.pillItem:hover{border-color:#b9762f}
+.pillItem:hover{border-color:var(--accent2)}
 .pillItem:active{transform:scale(.992)}
-html[data-theme="dark"] .pillItem{background:var(--surface2);border-color:#4d3a29;box-shadow:none}
+html[data-theme="dark"] .pillItem{background:var(--surface2);border-color:var(--pill-line);box-shadow:none}
 .pillRow{
   flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;
   border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:2px 0;
 }
 .pillNum{
   flex:none;position:relative;width:32px;height:32px;border-radius:50%;
-  background:linear-gradient(155deg,#b57a3d 0%,#8a5a2b 100%);color:#fff;
+  background:linear-gradient(155deg,var(--num-bg2) 0%,var(--num-bg) 100%);color:#fff;
   font-size:13.5px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
   display:grid;place-items:center;
 }
 .pillNum::after{
   content:"";position:absolute;left:3px;bottom:-3px;width:0;height:0;
-  border-left:9px solid #8a5a2b;border-bottom:9px solid transparent;
+  border-left:9px solid var(--num-bg);border-bottom:9px solid transparent;
   border-radius:0 0 0 2px;
 }
-html[data-theme="dark"] .pillNum{background:linear-gradient(155deg,#c98f4f 0%,#a9702f 100%);color:#1c1510}
-html[data-theme="dark"] .pillNum::after{border-left-color:#a9702f}
+html[data-theme="dark"] .pillNum{background:linear-gradient(155deg,var(--num-bg2) 0%,var(--num-bg) 100%);color:#fff}
+html[data-theme="dark"] .pillNum::after{border-left-color:var(--num-bg)}
 .pillRow .pt{flex:1 1 auto;min-width:0;display:block}
 .pillRow .pt b{
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  font-size:14px;font-weight:850;color:#513022;line-height:1.35;letter-spacing:-.025em;
+  font-size:14px;font-weight:850;color:var(--ink);line-height:1.35;letter-spacing:-.025em;
 }
 html[data-theme="dark"] .pillRow .pt b{color:var(--ink)}
 .pillRow .pt i{
   display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
-  margin-top:1px;font-style:normal;font-size:10.8px;color:#9a7d70;line-height:1.4;
+  margin-top:1px;font-style:normal;font-size:10.8px;color:var(--muted);line-height:1.4;
 }
 html[data-theme="dark"] .pillRow .pt i{color:var(--muted)}
 .pillRow .badge{flex:none;font-size:9.5px;padding:1px 6px;border-radius:6px}
 .pillCnt{
-  flex:none;font-size:10.5px;font-weight:800;color:#8a5a2b;background:#f6e9d6;
+  flex:none;font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);
   border-radius:999px;padding:2px 8px;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
 html[data-theme="dark"] .pillCnt{background:#3a2c1e;color:var(--accent2)}
@@ -1631,7 +1811,17 @@ table.icTbl th,table.icTbl td{padding:6px 8px}
           <p class="sub">이론·기능사 실기·핵심 정리·용어를 한 파일에서</p>
         </div>
       </div>
-      <button id="themeBtn" class="iconBtn" aria-label="다크 모드 전환" title="테마 전환">🌙</button>
+      <div class="brandTools">
+        <div class="palWrap" id="palWrap">
+          <button id="palBtn" class="iconBtn" aria-label="배경색 테마" aria-haspopup="true" aria-expanded="false" aria-controls="palPanel" title="배경색·목차 색 테마">🎨</button>
+          <div class="palPanel" id="palPanel" role="dialog" aria-label="배경색 테마 선택" hidden>
+            <p class="palTitle">배경색 테마</p>
+            <div class="palGrid" id="palGrid" role="group" aria-label="배경색 테마 6종"></div>
+            <p class="palHint">달 모양 버튼은 낮·밤 전환입니다. 고른 색은 기기에 저장됩니다.</p>
+          </div>
+        </div>
+        <button id="themeBtn" class="iconBtn" aria-label="다크 모드 전환" title="테마 전환">🌙</button>
+      </div>
     </div>
 
     <div class="searchRow">
@@ -9620,6 +9810,7 @@ DB.push({
 
   var LS_BM = 'bakery.bm.v1';
   var LS_THEME = 'bakery.theme.v1';
+  var LS_PAL = 'bakery.palette.v1';
   var LS_VIEW = 'bakery.view.v1';
 
   /* ---------- 저장소 ---------- */
@@ -10265,20 +10456,118 @@ DB.push({
   }
 
   /* ---------- 테마 ---------- */
+  /* 🎨 배경색 테마 6종 — sw는 팝오버 미리보기 동그라미(배경·강조·보조). 값은 head.html CSS 변수와 짝을 이찬다. */
+  var PALS = [
+    { k: 'cream', n: '크림', bg: '#faf6f0', dk: '#14100c', sw: ['#faf6f0', '#8a5a2b', '#f0e2cf'] },
+    { k: 'white', n: '화이트·모던', bg: '#f7f8f6', dk: '#0f1210', sw: ['#f7f8f6', '#5c6b57', '#e9eee4'] },
+    { k: 'butter', n: '버터 레몬', bg: '#fdf8e7', dk: '#12100a', sw: ['#fdf8e7', '#a87c1b', '#f8ebc2'] },
+    { k: 'pink', n: '파스텔 핑크', bg: '#fdf4f5', dk: '#130f10', sw: ['#fdf4f5', '#b45f7a', '#fae3ea'] },
+    { k: 'sage', n: '세이지 민트', bg: '#f3f8f3', dk: '#0f1310', sw: ['#f3f8f3', '#4f7550', '#e0eee0'] },
+    { k: 'sky', n: '스카이 블루', bg: '#f2f8fc', dk: '#0d1216', sw: ['#f2f8fc', '#3f7391', '#e0eef7'] }
+  ];
+  var curPal = 'cream';
+  function palOf(k) {
+    for (var i = 0; i < PALS.length; i++) if (PALS[i].k === k) return PALS[i];
+    return PALS[0];
+  }
+  function applyMetaColor() {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var p = palOf(curPal);
+    meta.setAttribute('content', dark ? p.dk : p.bg);
+  }
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
     $('#themeBtn').textContent = t === 'dark' ? '☀️' : '🌙';
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#14100c' : '#faf6f0');
+    applyMetaColor();
   }
+  function applyPalette(k) {
+    curPal = palOf(k).k;
+    document.documentElement.setAttribute('data-palette', curPal);
+    var g = $('#palGrid');
+    if (g) {
+      var bs = g.querySelectorAll('.palOpt');
+      for (var i = 0; i < bs.length; i++) {
+        var on = bs[i].getAttribute('data-pal') === curPal;
+        bs[i].classList.toggle('on', on);
+        bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    applyMetaColor();
+  }
+  function renderPalGrid() {
+    var g = $('#palGrid');
+    if (!g) return;
+    var h = '';
+    PALS.forEach(function (p) {
+      h += '<button type="button" class="palOpt' + (p.k === curPal ? ' on' : '') + '" data-pal="' + p.k +
+        '" aria-pressed="' + (p.k === curPal ? 'true' : 'false') + '">' +
+        '<span class="palSw" style="background:' + p.sw[0] + '"><i style="background:' + p.sw[1] + '"></i>' +
+        '<i style="background:' + p.sw[2] + '"></i></span>' +
+        '<span class="palName">' + p.n + '</span></button>';
+    });
+    g.innerHTML = h;
+  }
+  function palOpen(on) {
+    var p = $('#palPanel'), b = $('#palBtn');
+    if (!p || !b) return;
+    p.hidden = !on;
+    b.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  function palShown() {
+    var p = $('#palPanel');
+    return !!(p && !p.hidden);
+  }
+  function palToast(msg) {
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(palToast._t);
+    palToast._t = setTimeout(function () { t.classList.remove('on'); }, 1800);
+  }
+
   var savedTheme = load(LS_THEME, null);
   if (!savedTheme) {
     savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
   }
+  /* 저장된 배경색이 없는 사람은 지금까지처럼 크림 톤으로 시작한다 */
+  curPal = palOf(load(LS_PAL, 'cream')).k;
   applyTheme(savedTheme);
   $('#themeBtn').addEventListener('click', function () {
     var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     applyTheme(next); save(LS_THEME, next);
+  });
+
+  /* 🎨 배경색 버튼: 누르면 팔레트 팝오버, 고르면 즉시 적용·저장 */
+  renderPalGrid();
+  applyPalette(curPal);
+  $('#palBtn').addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    var on = !palShown();
+    palOpen(on);
+    if (on) {
+      var first = $('#palGrid .palOpt.on') || $('#palGrid .palOpt');
+      if (first && first.focus) first.focus();
+    }
+  });
+  $('#palGrid').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.palOpt') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-pal');
+    applyPalette(k);
+    save(LS_PAL, curPal);
+    palOpen(false);
+    palToast('배경색: ' + palOf(curPal).n);
+  });
+  document.addEventListener('click', function (ev) {
+    if (!palShown()) return;
+    if (ev.target.closest && ev.target.closest('#palWrap')) return;
+    palOpen(false);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && palShown()) { palOpen(false); $('#palBtn').focus(); }
   });
 
   /* ---------- 탭 ---------- */
@@ -11497,13 +11786,19 @@ DB.push({
         if (n >= 2 && Math.abs(n - Math.round(n)) / n < 0.015) { qty = Math.round(n); root = '개'; }
       }
     }
-    return { qty: qty, unit: root || '배합', note: note };
+    return { qty: qty, unit: root || '배합', note: note, approx: approxOfNote(note, qty) };
+  }
+
+  /* 카드 비고에 '약 32개'처럼 어림값으로 적힌 개수면 배지에도 '약'을 붙인다 */
+  function approxOfNote(note, qty) {
+    var m = String(note || '').match(/약\s*(\d+)\s*개/);
+    return !!(m && qty > 0 && Number(m[1]) === Number(qty));
   }
 
   function scBasisBadge(meta) {
     var m = scMultOfText(meta.note);
     if (m) return m;
-    if (meta.qty > 0) return '원본 ' + scFmtK(meta.qty) + (meta.unit === '배합' ? '회분' : meta.unit) + ' 기준';
+    if (meta.qty > 0) return '원본 ' + (meta.approx ? '약 ' : '') + scFmtK(meta.qty) + (meta.unit === '배합' ? '회분' : meta.unit) + ' 기준';
     var c = scCountOfText(meta.note);
     if (c) return '원본 ' + c;
     return '';
