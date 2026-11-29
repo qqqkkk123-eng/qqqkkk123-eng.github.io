@@ -7414,9 +7414,12 @@ function recipeBody(r) {
   }
 
   var st = r.steps || {};
+  /* 카드별 단계 이름을 바꿀 수 있다(예: 콩포트처럼 오븐을 쓰지 않는 카드) */
+  var stepNames = r.stepLabels || ['① 준비·전처리', '② 본반죽·배합', '③ 성형·팬닝',
+    '④ 굽기·숙성 (온도·시간)', '⑤ 마무리·보관'];
   var stepsList = [
-    ['① 준비·전처리', st.prep], ['② 본반죽·배합', st.mix], ['③ 성형·팬닝', st.shape],
-    ['④ 굽기·숙성 (온도·시간)', st.bake], ['⑤ 마무리·보관', st.finish]
+    [stepNames[0], st.prep], [stepNames[1], st.mix], [stepNames[2], st.shape],
+    [stepNames[3], st.bake], [stepNames[4], st.finish]
   ];
   if (st.prep || st.mix || st.shape || st.bake || st.finish) {
     h += '<h4>만드는 방법</h4><div class="steps5">';
@@ -10806,8 +10809,22 @@ DB.push({
       group: state.group ? state.group.k : null,
       modal: state.openId || null,
       page: state.page,
+      ms: modalScroll(),
+      lb: (lbEl && !lbEl.hidden) ? 1 : 0,
+      lbimg: (lbEl && !lbEl.hidden) ? (lbEl.querySelector('.lbImg').getAttribute('src') || '') : '',
+      lbtxt: (lbEl && !lbEl.hidden) ? (lbEl.querySelector('.lbImg').alt || '') : '',
       y: Math.round(window.pageYOffset || 0)
     };
+  }
+  /* 모달 안쪽 스크롤(레시피를 보던 위치) — 뒤로가기로 라이트박스만 닫힐 때 되돌린다 */
+  function modalScroll() {
+    var box = (modal && !modal.hidden) ? modal.querySelector('.modal') : null;
+    return box ? Math.round(box.scrollTop || 0) : 0;
+  }
+  function restoreModalScroll(s) {
+    if (!modal || modal.hidden || typeof s.ms !== 'number') return;
+    var box = modal.querySelector('.modal');
+    if (box) box.scrollTop = s.ms;
   }
   function navSync() {
     if (!historyOK) return;
@@ -10848,7 +10865,9 @@ DB.push({
     if (tw) tw.innerHTML = '';   /* 용어 탐색기는 상태로 다시 그린다(칩 선택 복원) */
     renderTabs(); renderChips();
     if (s.modal) openModal(s.modal, false); else closeModal(false);
+    if (s.lb && s.lbimg) openLightbox(s.lbimg, s.lbtxt, false); else closeLightbox(false);
     render();
+    restoreModalScroll(s);
     if (typeof s.y === 'number') window.scrollTo(0, s.y);
     restoring = false;
   }
@@ -12464,19 +12483,35 @@ DB.push({
     lbEl.addEventListener('click', function () { closeLightbox(); });
     return lbEl;
   }
-  function openLightbox(src, alt) {
+  /* 라이트박스를 열 때도 방문 기록을 한 칸 쌓는다.
+     → 뒤로가기(popstate) 한 번이면 라이트박스만 닫히고 레시피 모달·스크롤은 그대로 남는다. */
+  function openLightbox(src, alt, nav) {
     var el = lightboxEl();
+    var doNav = (nav !== false) && !restoring;
+    if (doNav) navSync();          /* 지금 보고 있는 모달 상태(스크롤 위치 포함)를 현재 기록에 새긴다 */
     var im = el.querySelector('.lbImg');
     im.src = src; im.alt = alt || '';
     el.hidden = false;
     el.scrollTop = 0;
     document.body.style.overflow = 'hidden';
+    if (doNav) navPush();          /* 라이트박스가 열린 상태를 한 칸 더 쌓는다 */
   }
-  function closeLightbox() {
-    if (lbEl && !lbEl.hidden) {
-      lbEl.hidden = true;
-      lbEl.querySelector('.lbImg').removeAttribute('src');
+  /* ✕ · 배경 탭 · ESC로 닫을 때: 쌓아 둔 기록 한 칸을 되돌려 스택이 꼬이지 않게 한다.
+     nav=false는 기록을 건드리지 않는 복원(restore) 경로에서만 쓴다. */
+  function closeLightbox(nav) {
+    if (!lbEl || lbEl.hidden) return false;
+    lbEl.hidden = true;
+    var im = lbEl.querySelector('.lbImg');
+    if (im) im.removeAttribute('src');
+    document.body.style.overflow = (modal && !modal.hidden) ? 'hidden' : '';
+    if (nav === false || restoring) return true;
+    var top = pushed.length ? pushed[pushed.length - 1] : null;
+    if (top && top.lb) {
+      if (historyOK) { history.back(); return true; }   /* popstate가 나머지를 맞춘다 */
+      pushed.pop();
     }
+    navSync();
+    return true;
   }
 
   function openModal(id, nav) {
@@ -13283,6 +13318,7 @@ DB.push({
   function closeModal(nav) {
     var doNav = nav !== false && !restoring;
     TTS.stop();
+    if (lbEl && !lbEl.hidden) closeLightbox(false);
     if (doNav) navSync();
     modal.hidden = true;
     document.body.style.overflow = '';
@@ -13628,6 +13664,20 @@ DB.push({
     var s = ev.state || initialSnap;
     if (!s) return;
     while (pushed.length && pushed[pushed.length - 1].k !== s.k) pushed.pop();
+    /* 같은 모달을 보는 채로 라이트박스만 닫히는/열리는 이동:
+       모달을 다시 그리지 않고 라이트박스와 스크롤만 맞춘다 (보던 레시피·위치 그대로) */
+    if (s.modal && s.modal === state.openId) {
+      if (s.lb && s.lbimg) {
+        if (!lbEl || lbEl.hidden) openLightbox(s.lbimg, s.lbtxt, false);
+        restoreModalScroll(s);
+        return;
+      }
+      if (!s.lb) {
+        closeLightbox(false);
+        restoreModalScroll(s);
+        return;
+      }
+    }
     restore(s);
   });
 
