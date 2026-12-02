@@ -7665,7 +7665,7 @@ function recipeBody(r) {
     part.rows.forEach(function (row) {
       var pct = baseSum > 0 ? row[1] / baseSum * 100 : 0;
       partTotal += Number(row[1]) || 0;
-      h += '<tr><td>' + recipeEsc(row[0]) + '</td><td>' + row[1] + ' g</td><td>' +
+      h += '<tr><td>' + recipeEsc(row[0]) + '</td><td>' + (typeof row[1] === 'string' ? recipeEsc(row[1]) : row[1] + ' g') + '</td><td>' +
         (pct ? pct.toFixed(1) + '%' : '—') + '</td><td>' + recipeEsc(row[2] || '') + '</td></tr>';
     });
     h += '<tr class="tot"><td>파트 합계</td><td>' + partTotal + ' g</td><td>—</td><td></td></tr></table>';
