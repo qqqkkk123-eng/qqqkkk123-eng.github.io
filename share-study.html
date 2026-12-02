@@ -600,7 +600,14 @@ table.matTbl{border-collapse:separate;border-spacing:0;width:100%;min-width:700p
 .matTbl .up{display:block;font-style:normal;font-size:10px;font-weight:650;color:var(--accent2);letter-spacing:0;margin-top:1px}
 .matTbl tr.mrow:hover th[scope="row"].name{background:var(--surface2)}
 .matTbl td.mBrand{color:var(--ink2);min-width:130px}
-.matTbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650}
+.matTbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650;line-height:1.35}
+.matTbl td.num .pLow{display:block;font-style:normal;font-weight:600;font-size:9.5px;color:var(--muted)}
+.matTbl td.num .pAvg{display:block;font-weight:750;font-size:12px}
+.matTbl td.num .pEst{font-style:normal;font-size:8.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 2px;vertical-align:1px}
+.pcTag{font-style:normal;font-size:9.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.pcBasis{font-size:9.5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;white-space:nowrap}
+.miSub .pAvg{color:var(--ink);font-weight:750}
+.miSub .pLow{color:var(--muted);font-weight:600}
 .matTbl td.vend{color:var(--muted);min-width:120px}
 .matTbl td.use{color:var(--ink2);min-width:190px}
 .matTbl tbody tr:last-child td,.matTbl tbody tr:last-child th{border-bottom:0}
@@ -726,6 +733,11 @@ html[data-theme="dark"] .out .warn{color:#f0a08a}
 .seg{display:flex;gap:4px;margin-bottom:10px;background:var(--bg2);border-radius:9px;padding:3px}
 .seg button{flex:1;border:0;background:transparent;border-radius:7px;padding:6px 4px;font-size:11.5px;font-weight:650;color:var(--muted)}
 .seg button.on{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.priceMode{margin:0 0 10px}
+.priceMode button{font-size:11px;line-height:1.45}
+.priceMode button b{font-weight:750}
+.priceMode button.on b{color:var(--accent)}
+.pmHint{margin:-4px 0 10px;font-size:10.5px;color:var(--muted);line-height:1.6}
 
 /* ---------- calculators v1.3 ---------- */
 .calcTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
@@ -1870,7 +1882,12 @@ table.icTbl th,table.icTbl td{padding:6px 8px}
 
     <article class="calc calcView" id="calc-cost" role="tabpanel" aria-labelledby="ctab-cost" data-calcview="cost">
       <h3>💰 원가 계산기 <span class="calcSub">배합 1회분 → 개당 원가·원가율</span></h3>
-      <p class="hint">재료명을 입력하면 <b>전재료 DB</b>에서 g당 단가를 불러옵니다. 목록에 없는 재료는 규격(g)과 기준가(원)를 넣으면 단가가 계산되고, 단가를 직접 입력해도 됩니다.</p>
+      <p class="hint">재료명을 입력하면 <b>전재료 DB</b>에서 g당 단가를 불러옵니다. 목록에 없는 재료는 규격(g)과 적용가(원)를 넣으면 단가가 계산되고, 단가를 직접 입력해도 됩니다.</p>
+      <div class="seg priceMode" id="priceMode" role="group" aria-label="재료 가격 기준">
+        <button type="button" data-pmode="avg" class="on">평균가 기준 <b>(권장)</b></button>
+        <button type="button" data-pmode="low">최저가 기준</button>
+      </div>
+      <p class="pmHint">기본은 <b>평균가</b>(판매처 정상가 평균)입니다 — 최저가로 잡으면 실제 발주 때 마진이 깎입니다. 최저가 기준을 누르면 같은 배합을 바로 비교해 볼 수 있습니다.</p>
       <div class="costRows" id="costRows"></div>
       <button type="button" class="addBtn" id="costAdd">＋ 재료 행 추가</button>
       <button type="button" class="ghostBtn" id="costReset">예시 배합으로 되돌리기</button>
@@ -9986,6 +10003,26 @@ DB.push({
     if (u === null || u === undefined) return '—';
     return u >= 100 ? u.toFixed(0) : (u >= 10 ? u.toFixed(1) : u.toFixed(2));
   }
+  /* 평균가(pa) — 제품개발 원가 기준. 없으면 최저가(p)로 대신한다 */
+  function matAvg(m) {
+    if (!m) return 0;
+    if (m.pa > 0) return m.pa;
+    return (m.p > 0 ? m.p : 0);
+  }
+  /* 평균가 근거: chk 2026-12 시세 확인 · avg 실측 평균 · est 최저가에서 추정 */
+  function matBasis(m) {
+    if (!m || !(matAvg(m) > 0)) return '';
+    if (m.pab === 'est') return '추정';
+    if (m.pab === 'chk') return '2026-12 확인';
+    if (m.pab === 'avg') return '실측 평균';
+    return '';
+  }
+  /* 무게 규격이 없는 품목(도구 등)은 g당 단가 대신 ‘1점 기준’으로 쓴다 */
+  function unitLabel(m, u) {
+    if (u) return fmtUnit(u) + '원/g';
+    if (m && m.p > 0) return '1점 기준';
+    return '가격 미확인';
+  }
 
   /* ---------- 전재료 · 브랜드 비교 데이터 → DB ---------- */
   var MATCATS = [];
@@ -9994,12 +10031,15 @@ DB.push({
   });
 
   function matBody(m) {
-    var u = unit(m.p, m.s);
+    var uLow = unit(m.p, m.s), uAvg = unit(matAvg(m), m.s);
     var h = '<h4>재료 정보</h4><table>';
     h += '<tr><th>브랜드·원산지</th><td>' + esc(m.b) + '</td></tr>';
     h += '<tr><th>규격</th><td>' + esc(m.sl) + (m.s && !/[0-9]/.test(m.sl) ? ' · ' + won(m.s) + 'g/ml' : '') + '</td></tr>';
-    h += '<tr><th>기준가</th><td>' + (m.p ? won(m.p) + '원' : '시세 미확인') + '</td></tr>';
-    h += '<tr><th>g당 단가</th><td>' + (u ? fmtUnit(u) + '원/g' : '—') + '</td></tr>';
+    h += '<tr><th>최저가</th><td>' + (m.p ? won(m.p) + '원' : '시세 미확인') + '</td></tr>';
+    h += '<tr><th>평균가 <em class="pcTag">원가 기준</em></th><td>' +
+      (matAvg(m) ? '<b>' + won(matAvg(m)) + '원</b>' + (uAvg ? ' · ' + fmtUnit(uAvg) + '원/g' : '') +
+        (matBasis(m) ? ' <span class="pcBasis">' + matBasis(m) + '</span>' : '') : '시세 미확인') + '</td></tr>';
+    h += '<tr><th>최저가 기준 단가</th><td>' + (uLow ? fmtUnit(uLow) + '원/g' : '—') + '</td></tr>';
     h += '<tr><th>주요 발주처</th><td>' + esc(m.v) + '</td></tr>';
     h += '<tr><th>용도·특징</th><td>' + esc(m.u) + '</td></tr>';
     if (m.manu) h += '<tr><th>제조사·소재지</th><td>' + esc(m.manu) + '</td></tr>';
@@ -10018,7 +10058,7 @@ DB.push({
         var tel = /^tel:/.test(x[0]) ? ' data-tel="1"' : ' target="_blank" rel="noopener noreferrer"';
         h += '<a class="videoBtn shopBtn" href="' + x[0] + '"' + tel + '>' + esc(x[1]) + '</a>';
       });
-      h += '</div><p class="note">링크는 2026-11-29 확인한 주소입니다. 공식몰에 가격이 표시되지 않아 판매가는 B2B 문의로 확인해야 합니다.</p></div>';
+      h += '</div><p class="note">링크는 2026-12 확인한 주소입니다. 가격·재고는 판매처에서 다시 확인하세요.</p></div>';
     }
     if (m.bv) {
       h += '<div class="brandLink"><button type="button" class="brandBtn" data-openbrand="' + m.bv + '">🏷️ 같은 재료 브랜드 비교표 보기</button></div>';
@@ -10086,7 +10126,7 @@ DB.push({
   MAT.forEach(function (m) {
     matIndex++;
     var tags = [m.c];
-    var u = unit(m.p, m.s);
+    var u = unit(matAvg(m), m.s);
     if (u) tags.push(fmtUnit(u) + '원/g');
     DB.push({
       id: 'm' + (matIndex < 100 ? '0' + matIndex : matIndex),
@@ -10995,7 +11035,7 @@ DB.push({
       return '<li class="pillItem">' +
         '<button type="button" class="pillRow" data-matcat="' + esc(c) + '" aria-label="' + esc(c) + ' 분류 열기">' +
         '<span class="pillNum">' + (gi + 1) + '</span>' +
-        '<span class="pt"><b>' + esc(c) + '</b><i>사진·기준가·g당 단가</i></span>' +
+        '<span class="pt"><b>' + esc(c) + '</b><i>사진·최저가·평균가</i></span>' +
         pillThumbsHTML(prev) +
         '<span class="pillCnt">' + cnt + '품목</span></button></li>';
     }).join('');
@@ -11003,7 +11043,7 @@ DB.push({
       pillHeadHTML({
         title: '전재료', accent: '목차',
         label: MATCATS.length + '분류 · ' + MATTOTAL + '품목',
-        sub: '분류를 누르면 사진 카드와 기준가·g당 단가가 열립니다.'
+        sub: '분류를 누르면 사진 카드와 최저가·평균가·g당 단가가 열립니다.'
       }) + pillBandHTML(rows) + '</div>';
     $('#matWrap').hidden = false;
   }
@@ -11018,7 +11058,7 @@ DB.push({
         esc(c) + '<b>' + (MAT_COUNT[c] || 0) + '</b></button>';
     });
     h += '</div>';
-    h += '<p class="matNote">기준가는 2026-11 발주처 표시가·시세입니다(‘—’는 자체 제작 또는 시세 미확인). 항목을 누르면 대체 재료·주의사항·브랜드 비교가 열립니다. 🏷️ 표시는 같은 재료의 브랜드 비교표가 있는 품목입니다.</p></div>';
+    h += '<p class="matNote"><b>평균가</b>는 판매처 정상가 평균으로, 제품개발·원가계산의 기본 기준입니다(원/g도 평균가 기준). <b>최저가</b>는 세일·특가를 포함한 가장 싼 가격이고, ‘추정’ 표시는 판매처 가격이 1곳뿐이라 최저가에서 추정한 값입니다(‘—’는 자체 제작 또는 시세 미확인). 항목을 누르면 대체 재료·주의사항·브랜드 비교가 열립니다. 🏷️ 표시는 같은 재료의 브랜드 비교표가 있는 품목입니다.</p></div>';
 
     if (!list.length) { $('#matWrap').innerHTML = h; return; }
 
@@ -11032,8 +11072,8 @@ DB.push({
 
     h += '<div class="matScroll"><table class="matTbl"><thead><tr>' +
       '<th scope="col" class="thThumb">사진</th>' +
-      '<th scope="col">재료 · 원/g</th><th scope="col">브랜드·원산지</th><th scope="col">규격</th>' +
-      '<th scope="col">기준가</th><th scope="col">발주처</th><th scope="col">용도</th>' +
+      '<th scope="col">재료 · 평균 원/g</th><th scope="col">브랜드·원산지</th><th scope="col">규격</th>' +
+      '<th scope="col">최저 / 평균가</th><th scope="col">발주처</th><th scope="col">용도</th>' +
       '</tr></thead><tbody>';
     /* 목록은 한 페이지 PS(10)품목씩 — 페이지 번호로 이동 */
     var rowsH = '', listH = '';
@@ -11043,24 +11083,27 @@ DB.push({
       rowsH += '<tr class="grp"><th colspan="7" scope="colgroup">' + esc(g.c) + '<i>' + groupTotal + '</i></th></tr>';
       listH += '<div class="mlGrp">' + esc(g.c) + '<i>' + groupTotal + '</i></div>';
       arr.forEach(function (e) {
-        var m = e.m, u = unit(m.p, m.s);
+        var m = e.m, u = unit(matAvg(m), m.s);
         var _mp = photoOf(e);
         rowsH += '<tr class="mrow" tabindex="0" role="button" data-id="' + e.id + '" aria-label="' + esc(m.n) + ' 상세 보기">' +
           '<td class="mThumb">' + (_mp ? '<img src="' + _mp + '" alt="" loading="lazy" decoding="async">' : '') + '</td>' +
           '<th scope="row" class="name">' + highlight(m.n, tks) + (m.bv ? '<span class="cmpDot" title="브랜드 비교 있음">🏷️</span>' : '') +
-          '<i class="up">' + (u ? fmtUnit(u) + '원/g' : '가격 미확인') + '</i></th>' +
+          '<i class="up">' + unitLabel(m, u) + '</i></th>' +
           '<td class="mBrand">' + highlight(m.b, tks) + '</td>' +
           '<td>' + esc(m.sl) + '</td>' +
-          '<td class="num">' + (m.p ? won(m.p) : '—') + '</td>' +
+          '<td class="num">' + (m.p ? '<i class="pLow">최저 ' + won(m.p) + '</i><b class="pAvg">평균 ' + won(matAvg(m)) +
+            (m.pab === 'est' ? ' <em class="pEst">추정</em>' : '') + '</b>' : '—') + '</td>' +
           '<td class="vend">' + esc(m.v) + '</td>' +
           '<td class="use">' + esc(m.u) + '</td>' +
           '</tr>';
         listH += '<button type="button" class="matItem" data-id="' + e.id + '">' +
           (_mp ? '<span class="miThumb"><img src="' + _mp + '" alt="" loading="lazy" decoding="async"></span>' : '') +
           '<span class="miBody"><span class="miTop"><b>' + highlight(m.n, tks) + '</b>' +
-          '<i>' + (u ? fmtUnit(u) + '원/g' : '가격 미확인') + '</i>' +
+          '<i>' + unitLabel(m, u) + '</i>' +
           (m.bv ? '<em title="브랜드 비교 있음">🏷️</em>' : '') + '</span>' +
-          '<span class="miSub">' + highlight(m.b, tks) + ' · ' + esc(m.sl) + ' · ' + (m.p ? won(m.p) + '원' : '—') + '</span>' +
+          '<span class="miSub">' + highlight(m.b, tks) + ' · ' + esc(m.sl) +
+          (m.p ? ' · <b class="pAvg">평균 ' + won(matAvg(m)) + '원' + (m.pab === 'est' ? '(추정)' : '') +
+            '</b><span class="pLow"> · 최저 ' + won(m.p) + '원</span>' : ' · —') + '</span>' +
           '<span class="miUse">' + esc(m.u) + '</span></span></button>';
       });
     });
@@ -11135,7 +11178,7 @@ DB.push({
     { k:'ghotel', n:'호텔 제과제빵 재료', s:'실무 원부재료 172 · 색소·허브·장식 · 브랜드 비교', cats:['hotel'], ic:'🏨' },
     { k:'gpan', n:'틀·팬 (제누와즈·쉬폰·무스링·타르트)', s:'틀 25종 · 수입 vs 국산 비교 · 구매처', cats:['pan'], ic:'🍳' },
     { k:'goven', n:'오븐·오븐 도구', s:'우녹스·에카·우성·EGS·LK 비교 · 오븐 도구 4', cats:['oven'], ic:'🔥' },
-    { k:'g3', n:'재료학 & 전재료 DB', s:'재료 이론 14 · 품목 308 · g당 단가', cats:['ingredient','material'], ic:'📦' },
+    { k:'g3', n:'재료학 & 전재료 DB', s:'재료 이론 14 · 품목 322 · g당 단가', cats:['ingredient','material'], ic:'📦' },
     { k:'g4', n:'브랜드 비교 & 장비', s:'재료·오븐·믹서·카페·냉장고 29표 · 장비 5', cats:['brand','equip'], ic:'🏷️' },
     { k:'g5', n:'트러블슈팅 & 실패·R&D', s:'원인·보완·대체·레시피 설계 17항목', cats:['trouble'], ic:'🧪' },
     { k:'g6', n:'레시피 사전', s:'클래식·기본 레시피 · 만드는 방법·편집·사진', cats:['recipe'], ic:'📖' },
@@ -11143,7 +11186,7 @@ DB.push({
     { k:'g8', n:'실무 계산기', s:'원가·변형·배합·비건·음료·R&D' + (window.BAKERY_CALC_EXTRA || '') + ' 등 ' + (window.BAKERY_CALC_COUNT || 8) + '종', cats:['formula'], ic:'🧮' },
     { k:'g9', n:'참고 영상 · 세미나', s:'명장·크리에이터·기업 테크닉 영상', cats:['video'], ic:'🎥' },
     { k:'g10', n:'세계 제과·제빵', s:'프랑스·이탈리아·독일·영미·일본·한국', cats:['world'], ic:'🌍' },
-    { k:'gshop', n:'판매처·원부재료', s:'B2B 발주·제조사 4 · 전문몰 6 · 마트/온라인 · 전재료 308 시세', cats:['shop'], ic:'🛒' },
+    { k:'gshop', n:'판매처·원부재료', s:'B2B 발주·제조사 4 · 전문몰 6 · 마트/온라인 · 전재료 322 시세', cats:['shop'], ic:'🛒' },
     { k:'gstudy', n:'베이킹 공부', s:'장별 핵심 정리 · 도해', cats:['study'], ic:'🎓' },
     { k:'gexamp', n:'제과기능사 실기', s:'제과 20과제 · 배합·분할·굽기·감점 포인트', cats:['exam_p'], ic:'🍰' },
     { k:'gexamb', n:'제빵기능사 실기', s:'제빵 20과제 · 배합·발효·굽기·감점 포인트', cats:['exam_b'], ic:'🍞' },
@@ -11154,7 +11197,7 @@ DB.push({
 
   if (SHARE) {
     HOME_GROUPS = HOME_GROUPS.filter(function (g) { return g.k !== 'gmy' && g.k !== 'gshop'; });
-    /* 공유용: 개인 엑셀·메모에서 온 전재료 308·브랜드 25표는 넣지 않는다 */
+    /* 공유용: 개인 엑셀·메모에서 온 전재료·브랜드 표는 넣지 않는다 */
     HOME_GROUPS = HOME_GROUPS.map(function (g) {
       if (g.k === 'g3') return { k: 'g3', n: '재료학', s: '재료 이론 14 · 글루텐·유지·당·팽창제·젤라틴', cats: ['ingredient'], ic: '📦' };
       if (g.k === 'g4') return { k: 'g4', n: '장비·도구', s: '오븐·믹서·발효기 장비 5 · 도구·구매처', cats: ['equip', 'tool'], ic: '⚙️' };
@@ -13526,7 +13569,36 @@ DB.push({
   /* ---------- 전재료 인덱스 ---------- */
   var MATMAP = {};
   MAT.forEach(function (m) { MATMAP[m.n] = m; });
-  function matUnit(m) { return (m && m.s > 0 && m.p > 0) ? m.p / m.s : null; }
+  /* 공유용 빌드에는 전재료 DB가 없어 가격 기준 스위치를 쓰지 않는다 */
+  var HAS_MAT = !!(typeof MAT !== 'undefined' && MAT.length);
+  /* 가격 기준: avg = 평균가(기본·권장) · low = 최저가 */
+  var PRICE_MODE = 'avg';
+  try {
+    var _pm = localStorage.getItem('bakery.priceMode.v1');
+    if (_pm === 'low' || _pm === 'avg') PRICE_MODE = _pm;
+  } catch (e) {}
+  function matPrice(m, mode) {
+    if (!m) return 0;
+    mode = mode || PRICE_MODE;
+    if (mode === 'low') return m.p > 0 ? m.p : 0;
+    if (m.pa > 0) return m.pa;
+    return (m.p > 0 ? m.p : 0);
+  }
+  function matUnit(m, mode) {
+    var pr = matPrice(m, mode);
+    return (m && m.s > 0 && pr > 0) ? pr / m.s : null;
+  }
+  function matBasisText(m) {
+    if (PRICE_MODE === 'low') return '최저가';
+    return (m && m.pab === 'est') ? '평균가(추정)' : '평균가';
+  }
+  function matMetaText(m) {
+    if (!m) return '';
+    var pr = matPrice(m), u = matUnit(m);
+    if (!pr) return m.b + ' · ' + m.sl + ' · 시세 미확인 — 직접 입력';
+    return m.b + ' · ' + m.sl + ' · ' + matBasisText(m) + ' ' + won(pr) + '원' +
+      (u ? ' · ' + unitText(u) : (m.s > 0 ? '' : ' · 1점 기준'));
+  }
   function unitText(u) { return u === null ? '시세 미확인' : f(u, u >= 100 ? 0 : (u >= 10 ? 1 : 2)) + '원/g'; }
   function findMat(q) {
     q = String(q || '').trim().toLowerCase();
@@ -13581,7 +13653,7 @@ DB.push({
       '<div class="field"><label>사용량 (g)</label><input class="cUse" type="number" inputmode="decimal" min="0" step="1" value="' + (d.use != null ? d.use : '') + '"></div>' +
       '<div class="field"><label>g당 단가 (원)</label><input class="cUnit" type="number" inputmode="decimal" min="0" step="0.01"></div>' +
       '<div class="field"><label>규격 (g)</label><input class="cPack" type="number" inputmode="decimal" min="0" step="1"></div>' +
-      '<div class="field"><label>기준가 (원)</label><input class="cPrice" type="number" inputmode="numeric" min="0" step="100"></div>' +
+      '<div class="field"><label>적용가 (원)</label><input class="cPrice" type="number" inputmode="numeric" min="0" step="100"></div>' +
       '</div><div class="cAmt"><span>재료비</span><b>0원</b></div></div>';
   }
 
@@ -13598,12 +13670,11 @@ DB.push({
     var unit = row.querySelector('.cUnit');
     if (!keepNumbers) {
       pack.value = m.s || '';
-      price.value = m.p || '';
+      price.value = matPrice(m) || '';
       if (u) unit.value = Math.round(u * 100) / 100;
     }
     row.setAttribute('data-mat', name);
-    meta.textContent = m.b + ' · ' + m.sl +
-      (u ? ' · ' + unitText(u) : ' · 기준가 시세 미확인 — 직접 입력');
+    meta.textContent = matMetaText(m);
     return true;
   }
 
@@ -13671,6 +13742,10 @@ DB.push({
       [25, 30, 35].map(function (r) {
         return '<span>' + r + '% ' + won(ceilTo(per / (r / 100), 100)) + '원</span>';
       }).join('') + '</div>';
+    out += '<div class="noteLine">가격 기준: <b>' + (PRICE_MODE === 'low' ? '최저가' : '평균가') +
+      '</b>' + (PRICE_MODE === 'low' ? ' — 세일·특가를 포함한 가장 싼 값이라 실제 발주에서 마진이 깎일 수 있습니다.' :
+        ' — 판매처 정상가 평균으로 잡아 실제 발주에서 손해가 없습니다.') +
+      (HAS_MAT ? ' 위 기준 스위치로 최저가와 바로 비교할 수 있고, 줄을 직접 고치면 그 값이 우선합니다.' : '') + '</div>';
     out += '<div class="noteLine">권장 판매가는 개당 원가를 100원 단위로 올림한 값입니다. 판매가를 바꾸면 원가율·마진이 바로 다시 계산됩니다.' +
       (missing ? ' 단가가 비어 있는 재료 ' + missing + '개는 재료비에 포함되지 않았습니다.' : '') + '</div>';
     if (priceIn > 0 && targetRate > 0) {
@@ -14235,7 +14310,7 @@ DB.push({
     var u = matUnit(m);
     if (u) row.querySelector('.kUnit').value = Math.round(u * 100) / 100;
     row.setAttribute('data-mat', name);
-    meta.textContent = m.b + ' · ' + m.sl + (u ? ' · ' + unitText(u) : ' · 기준가 시세 미확인 — 단가 직접 입력');
+    meta.textContent = u ? matMetaText(m) : (m.b + ' · ' + m.sl + ' · 시세 미확인 — 단가 직접 입력');
     return true;
   }
 
@@ -14614,7 +14689,7 @@ DB.push({
       '<em>' + esc(rdPr.n) + (count > 0 && piece > 0 ? ' · ' + count + '개 × ' + gn(piece) + 'g' : '') + '</em></div>';
     out += '<div class="noteLine">기준 <b>' + esc(rdPr.base.join(' + ')) + '</b> ' + gn(baseG) + 'g · ' +
       '베이커스% 합 ' + f(rows.reduce(function (s, x) { return s + x.pct; }, 0), 1) + '% · ' +
-      '예상 원재료비 <b>' + won(cost) + '원</b>' +
+      '예상 원재료비(' + (PRICE_MODE === 'low' ? '최저가' : '평균가') + ') <b>' + won(cost) + '원</b>' +
       (total > 0 ? ' (100g당 ' + won(cost / total * 100) + '원)' : '') +
       (unpriced ? ' · 단가 미확인 ' + unpriced + '개' : '') + '</div>';
 
@@ -15211,6 +15286,44 @@ DB.push({
     });
   }
 
+  /* ---------- 가격 기준 스위치(평균가 ↔ 최저가) ---------- */
+  function syncPriceModeUI() {
+    $$('#priceMode [data-pmode]').forEach(function (b) {
+      var on = b.getAttribute('data-pmode') === PRICE_MODE;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+  function refreshPriceBasis() {
+    $$('#costRows .cRow').forEach(function (row) {
+      var name = row.getAttribute('data-mat');
+      if (name && MATMAP[name]) applyMatToRow(row, name, false);
+    });
+    $$('#cafeRows .kRow').forEach(function (row) {
+      var name = row.getAttribute('data-mat');
+      if (name && MATMAP[name]) applyCafeMat(row, name);
+    });
+    costCompute();
+    cafeCompute();
+    rdCompute();
+  }
+  if ($('#priceMode')) {
+    if (!HAS_MAT) {
+      $('#priceMode').hidden = true;
+      var _pmh = document.querySelector('.pmHint');
+      if (_pmh) _pmh.hidden = true;
+    } else $('#priceMode').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-pmode]');
+      if (!b) return;
+      var mode = b.getAttribute('data-pmode');
+      if (mode === PRICE_MODE) return;
+      PRICE_MODE = mode;
+      try { localStorage.setItem('bakery.priceMode.v1', mode); } catch (e) {}
+      syncPriceModeUI();
+      refreshPriceBasis();
+    });
+  }
+
   /* ---------- 시작 ---------- */
   buildCost(COST_DEFAULT);
   buildRecipe(RECIPE_DEFAULT);
@@ -15218,6 +15331,7 @@ DB.push({
   buildVegan(VEGAN_DEFAULT);
   buildCafe();
   buildRnd();
+  syncPriceModeUI();
   showCalc('cost');
 })();
 /* 음성 검색 — Web Speech API (ko-KR). 미지원·권한 거부는 토스트로 안내 */
