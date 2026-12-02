@@ -1101,6 +1101,13 @@ html[data-theme="dark"] .diag .bad{color:#f0a08a}
 
 .recipeGallery.stepGal{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .recipeGallery.stepGal img{height:130px}
+/* 🥐 실습 자료 사진 — 병·봉투·기계처럼 세로로 긴 사진이 많아 잘리지 않고 전체가 보이게 */
+.recipeGallery.objGal{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.recipeGallery.objGal img{height:230px;object-fit:contain;padding:6px;background:linear-gradient(180deg,#fffdf9,#f5ece0)}
+.recipeGallery.objGal figure{border-color:#d9c6a7}
+.recipeGallery.objGal figcaption{display:block;font-size:11px;line-height:1.4;padding:4px 6px 6px}
+.recipeGallery.objGal figcaption b{display:inline-block;flex:none;width:15px;height:15px;line-height:15px;text-align:center;vertical-align:-2px;margin-right:4px}
+@media (max-width:520px){.recipeGallery.objGal{grid-template-columns:1fr}.recipeGallery.objGal img{height:260px}}
 .recipeGallery figcaption{display:flex;gap:5px;align-items:flex-start;padding:5px 6px;font-size:10.5px;line-height:1.35;color:#6b5748}
 html[data-theme="dark"] .recipeGallery figcaption{color:#cdbba7}
 .recipeGallery figcaption b{flex:0 0 15px;height:15px;border-radius:50%;background:#8a5a2b;color:#fff;font-size:9.5px;display:flex;align-items:center;justify-content:center}
@@ -1636,7 +1643,9 @@ html[data-theme="dark"] .card.hasImg .star{background:rgba(20,16,12,.7)}
 .mImgWrap{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#fffdf9,#f6efe4);padding:10px;text-align:center}
 html[data-theme="dark"] .mImgWrap{background:linear-gradient(180deg,#241d16,#1b1510)}
 .mImgWrap{padding:8px}
-.mImg{display:block;margin:0 auto;max-width:100%;max-height:min(52vh,440px);width:auto;height:auto;object-fit:contain;cursor:zoom-in}
+.mImg{display:block;margin:0 auto;max-width:100%;max-height:min(58vh,520px);width:auto;height:auto;object-fit:contain;cursor:zoom-in}
+.mImgWrap.tall{background:#fffdf9}
+.lbImg{object-fit:contain}
 .mImgCap{margin:6px 0 0;font-size:10.5px;color:var(--muted);text-align:center}
 /* 라이트박스(사진 크게 보기) */
 .lightbox{position:fixed;inset:0;z-index:400;background:rgba(12,9,6,.94);display:flex;align-items:center;justify-content:center;padding:14px}
