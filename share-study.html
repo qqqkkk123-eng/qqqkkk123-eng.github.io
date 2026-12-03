@@ -14024,7 +14024,9 @@ DB.push({
       var matched = MATMAP[q.trim()];
       if (matched) {
         applyMatToRow(row, matched.n);
-        showCostSug(row, '');
+        /* 같은 품목 다른 브랜드가 있으면 브랜드 칩을 계속 보여 준다 */
+        var more = (window.CostLinks && window.CostLinks.search(q, 10).length > 1);
+        showCostSug(row, more ? q : '');
       } else {
         if (row.getAttribute('data-mat')) {
           row.querySelector('.cPack').value = '';
@@ -14715,7 +14717,8 @@ DB.push({
       var m = MATMAP[q.trim()];
       if (m) {
         applyCafeMat(row, m.n);
-        showCafeSug(row, '');
+        var moreC = (window.CostLinks && window.CostLinks.search(q, 10).length > 1);
+        showCafeSug(row, moreC ? q : '');
       } else {
         if (row.getAttribute('data-mat')) {
           row.querySelector('.kUnit').value = '';
