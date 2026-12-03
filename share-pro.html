@@ -17331,6 +17331,13 @@ else SUB_CALC.init();
   function mShops(m) {
     return (m && m.shops && m.shops.length) ? m.shops.map(function (x) { return x[1] + ' ' + x[0]; }).join(' | ') : '';
   }
+  /* 원부재료 판매처 — cost-links.js가 있으면 발주처·전문몰 검색 링크를 같이 담는다 */
+  function CLk() { return window.CostLinks || null; }
+  function mVendor(m) { return (m && m.v) ? String(m.v) : ''; }
+  function mStores(m, name) {
+    var c = CLk();
+    return (c && c.storeLinksText) ? c.storeLinksText(m, name, 4) : '';
+  }
   DEFS.cost = function (art) {
     var rows = $$('#costRows .cRow', art);
     var MMAP = {};
@@ -17350,7 +17357,8 @@ else SUB_CALC.init();
       if (!(uA > 0)) uA = unit;
       var amt = use * unit;
       sum += amt; sumLow += use * uL; sumAvg += use * uA;
-      return { name: name, brand: mBrand(m), use: use, unit: unit, uL: uL, uA: uA, amt: amt, shops: mShops(m) };
+      return { name: name, brand: mBrand(m), use: use, unit: unit, uL: uL, uA: uA, amt: amt, shops: mShops(m),
+        vendor: mVendor(m), stores: m ? mStores(m, name) : mStores(null, name), m: m };
     });
     var qty = val($('#costQty', art)) || 1;
     var loss = val($('#costLoss', art));
@@ -17368,7 +17376,8 @@ else SUB_CALC.init();
       '브랜드·최저가(원/g)·평균가(원/g)·등록 구매처는 전재료 DB 기준이고, 줄을 직접 고치면 그 값이 우선합니다.']);
     t.add([]);
     var hr = t.add([S('재료명', 3), S('브랜드', 3), S('사용량 (g)', 3), S('최저가 (원/g)', 3), S('평균가 (원/g)', 3),
-      S('적용 단가 (원/g)', 3), S('재료비 (원)', 3), S('최저가 금액', 3), S('평균가 금액', 3), S('등록 구매처 (URL)', 3)]);
+      S('적용 단가 (원/g)', 3), S('재료비 (원)', 3), S('최저가 금액', 3), S('평균가 금액', 3), S('등록 구매처 (URL)', 3),
+      S('발주처', 3), S('원부재료몰 검색 (4곳)', 3)]);
     var first = t.next();
     data.forEach(function (d) {
       var rr = t.next();
@@ -17376,7 +17385,7 @@ else SUB_CALC.init();
         F('IF(C' + rr + '*F' + rr + '>0,C' + rr + '*F' + rr + ',0)', d.amt, 4),
         F('IF(C' + rr + '*D' + rr + '>0,C' + rr + '*D' + rr + ',0)', d.use * d.uL, 4),
         F('IF(C' + rr + '*E' + rr + '>0,C' + rr + '*E' + rr + ',0)', d.use * d.uA, 4),
-        S(d.shops)]);
+        S(d.shops), S(d.vendor || ''), S(d.stores || '')]);
     });
     var last = t.n();
     if (last < first) { t.add([S('(재료 없음)'), S(''), N(0, 5), N(0, 5), N(0, 5), N(0, 5), N(0, 4)]); last = first; }
@@ -17406,8 +17415,10 @@ else SUB_CALC.init();
     t.add([S('개당 원가 · 최저가 기준', 1), N(totalLow / qty, 4)]);
     t.add([]);
     t.add([S('※ 적용 단가 열(F)을 고치면 금액·합계·개당 원가가 수식으로 다시 계산됩니다. 최저가·평균가 금액은 참고 비교용입니다.', 7)]);
+    var storeItems = data.map(function (d) { return { name: d.name, m: d.m }; });
     return {
-      main: { name: '원가계산', cols: [24, 18, 12, 12, 12, 13, 13, 14, 14, 44], rows: t.rows, freeze: 4, filter: 'A' + hr + ':J' + last },
+      stores: storeItems,
+      main: { name: '원가계산', cols: [24, 18, 12, 12, 12, 13, 13, 14, 14, 44, 22, 54], rows: t.rows, freeze: 4, filter: 'A' + hr + ':L' + last },
       notes: [
         ['G열', '=C행*F행', '사용량 × 적용 단가 = 재료비'],
         ['H열', '=C행*D행', '사용량 × 최저가 원/g'],
@@ -17870,10 +17881,13 @@ else SUB_CALC.init();
     if (!art) { toast('계산기를 찾지 못했습니다.'); return; }
     var def = (DEFS[key] || DEFS.generic)(art);
     var sheets = [summarySheet(titleOf(art, key), def, art), def.main, inputSheet(art), formulaSheet(def.notes)];
+    if (window.CostLinks && window.CostLinks.storeSheet && def.stores && def.stores.length) {
+      try { sheets.push(window.CostLinks.storeSheet(window.XL, def.stores, titleOf(art, key))); } catch (e) {}
+    }
     save('계산기_' + def.main.name, sheets, '[' + def.main.name + '] 엑셀 파일을 내려받았습니다 — 수식으로 바로 다시 계산됩니다.');
   }
   function exportAll() {
-    var parts = listParts(), sheets = [], t = new TB();
+    var parts = listParts(), sheets = [], t = new TB(), allStores = [];
     t.add([S('제과제빵 이론 백과 · 계산기 전체', 2)]);
     t.add([S('내보낸 시각', 1), S(new Date().toLocaleString('ko-KR'))]);
     t.add([S('파트 수', 1), S(String(parts.length))]);
@@ -17885,8 +17899,12 @@ else SUB_CALC.init();
       var out = outBlock(p.art);
       t.add([S(p.title), S(def.main.name), S((out.big || '') + (out.unit ? ' ' + out.unit : ''))]);
       sheets.push(def.main);
+      if (def.stores && def.stores.length) allStores = allStores.concat(def.stores);
     });
     sheets.unshift({ name: '요약', cols: [16, 44, 44], rows: t.rows });
+    if (window.CostLinks && window.CostLinks.storeSheet && allStores.length) {
+      try { sheets.push(window.CostLinks.storeSheet(window.XL, allStores, '전체')); } catch (e) {}
+    }
     save('계산기_전체', sheets, '계산기 ' + parts.length + '개 파트를 시트별로 담았습니다.');
   }
   function listParts() {
