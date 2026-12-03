@@ -12074,6 +12074,8 @@ DB.push({
         if (q) {
           var qk = q.indexOf('생크림') >= 0 ? '생크림' : (q.indexOf('휘핑') >= 0 ? '휘핑크림' : '');
           if (qk && e.m.kind && e.m.kind !== qk) return false;
+          var nq = q.replace(/\s+/g, '');
+          if (qk && (nq === qk || new RegExp('^' + qk + '[0-9]').test(nq)) && e.m.n.indexOf(qk) < 0) return false;
         }
         return matches(e, tks);
       }
