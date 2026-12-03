@@ -17265,10 +17265,42 @@ else SUB_CALC.init();
   var DEFS = {};
 
   /* --- 1) 원가 계산기 --- */
+  /* 재료 한 줄의 브랜드/최저가·평균가 (전재료가 없는 공유본에서는 빈 값) */
+  function mBrand(m) {
+    if (!m) return '';
+    var b = String(m.b || '').replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ');
+    return b.split(/[·,\/]/)[0].replace(/\s+/g, ' ').trim();
+  }
+  function mUnitLow(m) { return (m && m.p > 0 && m.s > 0) ? m.p / m.s : 0; }
+  function mUnitAvg(m) {
+    if (!m) return 0;
+    var pr = (m.pa > 0) ? m.pa : (m.p > 0 ? m.p : 0);
+    return (pr > 0 && m.s > 0) ? pr / m.s : 0;
+  }
+  function mShops(m) {
+    return (m && m.shops && m.shops.length) ? m.shops.map(function (x) { return x[1] + ' ' + x[0]; }).join(' | ') : '';
+  }
   DEFS.cost = function (art) {
     var rows = $$('#costRows .cRow', art);
-    var sum = 0;
-    rows.forEach(function (r) { sum += val(r.querySelector('.cUse')) * val(r.querySelector('.cUnit')); });
+    var MMAP = {};
+    if (typeof MAT !== 'undefined' && MAT && MAT.forEach) MAT.forEach(function (m) { if (m && m.n) MMAP[m.n] = m; });
+    var mode = 'avg';
+    try { mode = localStorage.getItem('bakery.priceMode.v1') === 'low' ? 'low' : 'avg'; } catch (e) {}
+    var sum = 0, sumLow = 0, sumAvg = 0;
+    var data = rows.map(function (r) {
+      var name = txt(r.querySelector('.cName'));
+      var m = MMAP[name] || null;
+      var manual = r.getAttribute('data-manual') === '1';
+      var use = val(r.querySelector('.cUse'));
+      var unit = val(r.querySelector('.cUnit'));
+      var uL = (m && !manual) ? mUnitLow(m) : unit;
+      var uA = (m && !manual) ? mUnitAvg(m) : unit;
+      if (!(uL > 0)) uL = unit;
+      if (!(uA > 0)) uA = unit;
+      var amt = use * unit;
+      sum += amt; sumLow += use * uL; sumAvg += use * uA;
+      return { name: name, brand: mBrand(m), use: use, unit: unit, uL: uL, uA: uA, amt: amt, shops: mShops(m) };
+    });
     var qty = val($('#costQty', art)) || 1;
     var loss = val($('#costLoss', art));
     var pack = val($('#costPack', art));
@@ -17278,20 +17310,29 @@ else SUB_CALC.init();
     var packTotal = (packMode === 'each') ? pack * qty : pack;
     var total = sum * (1 + loss / 100) + packTotal;
     var per = total / qty;
+    var totalLow = sumLow * (1 + loss / 100) + packTotal;
+    var totalAvg = sumAvg * (1 + loss / 100) + packTotal;
 
-    var t = head('원가 계산기 — 배합 1회분 → 개당 원가', ['값을 고치면 재료비·합계·개당 원가가 수식으로 다시 계산됩니다.']);
+    var t = head('원가 계산기 — 배합 1회분 → 개당 원가', ['값을 고치면 재료비·합계·개당 원가가 수식으로 다시 계산됩니다.',
+      '브랜드·최저가(원/g)·평균가(원/g)·등록 구매처는 전재료 DB 기준이고, 줄을 직접 고치면 그 값이 우선합니다.']);
     t.add([]);
-    var hr = t.add([S('재료명', 3), S('사용량 (g)', 3), S('g당 단가 (원)', 3), S('재료비 (원)', 3)]);
+    var hr = t.add([S('재료명', 3), S('브랜드', 3), S('사용량 (g)', 3), S('최저가 (원/g)', 3), S('평균가 (원/g)', 3),
+      S('적용 단가 (원/g)', 3), S('재료비 (원)', 3), S('최저가 금액', 3), S('평균가 금액', 3), S('등록 구매처 (URL)', 3)]);
     var first = t.next();
-    rows.forEach(function (r) {
+    data.forEach(function (d) {
       var rr = t.next();
-      t.add([S(txt(r.querySelector('.cName'))), N(val(r.querySelector('.cUse')), 5), N(f2(val(r.querySelector('.cUnit'))), 5),
-        F('IF(B' + rr + '*C' + rr + '>0,B' + rr + '*C' + rr + ',0)', val(r.querySelector('.cUse')) * val(r.querySelector('.cUnit')), 4)]);
+      t.add([S(d.name), S(d.brand), N(d.use, 5), N(f2(d.uL), 5), N(f2(d.uA), 5), N(f2(d.unit), 5),
+        F('IF(C' + rr + '*F' + rr + '>0,C' + rr + '*F' + rr + ',0)', d.amt, 4),
+        F('IF(C' + rr + '*D' + rr + '>0,C' + rr + '*D' + rr + ',0)', d.use * d.uL, 4),
+        F('IF(C' + rr + '*E' + rr + '>0,C' + rr + '*E' + rr + ',0)', d.use * d.uA, 4),
+        S(d.shops)]);
     });
     var last = t.n();
-    if (last < first) { t.add([S('(재료 없음)'), N(0, 5), N(0, 5), N(0, 4)]); last = first; }
-    var sumRow = t.add([S('재료비 합계', 1), S(''), S(''), F('SUM(D' + first + ':D' + last + ')', sum, 10)]);
-    var sumRef = 'D' + sumRow;
+    if (last < first) { t.add([S('(재료 없음)'), S(''), N(0, 5), N(0, 5), N(0, 5), N(0, 5), N(0, 4)]); last = first; }
+    var sumRow = t.add([S('재료비 합계', 1), S(''), F('SUM(C' + first + ':C' + last + ')', data.reduce(function (s, d) { return s + d.use; }, 0), 9),
+      S(''), S(''), S(''), F('SUM(G' + first + ':G' + last + ')', sum, 10),
+      F('SUM(H' + first + ':H' + last + ')', sumLow, 4), F('SUM(I' + first + ':I' + last + ')', sumAvg, 4)]);
+    var sumRef = 'G' + sumRow;
     t.add([]);
     var rq = t.add([S('생산 수량 (개·판)', 1), N(qty, 9)]);
     var rl = t.add([S('로스율 (%)', 1), N(loss, 5)]);
@@ -17306,17 +17347,36 @@ else SUB_CALC.init();
     t.add([S('개당 마진 (원)', 1), F('B' + rsell + '-B' + rper, sell - per, 8)]);
     var rtarget = t.add([S('목표 원가율 (%)', 1), N(target, 5)]);
     t.add([S('목표 원가율 기준 권장 판매가 (원)', 1), F('IF(B' + rtarget + '>0,ROUND(B' + rper + '/(B' + rtarget + '/100),0),0)', target > 0 ? Math.round(per / (target / 100)) : 0, 8)]);
+    t.add([]);
+    t.add([S('가격 기준 비교', 1)]);
+    t.add([S('총 원가 · 평균가 기준', 1), N(totalAvg, 10)]);
+    t.add([S('총 원가 · 최저가 기준', 1), N(totalLow, 10)]);
+    t.add([S('개당 원가 · 평균가 기준', 1), N(totalAvg / qty, 4)]);
+    t.add([S('개당 원가 · 최저가 기준', 1), N(totalLow / qty, 4)]);
+    t.add([]);
+    t.add([S('※ 적용 단가 열(F)을 고치면 금액·합계·개당 원가가 수식으로 다시 계산됩니다. 최저가·평균가 금액은 참고 비교용입니다.', 7)]);
     return {
-      main: { name: '원가계산', cols: [24, 14, 15, 15], rows: t.rows, freeze: 4, filter: 'A' + hr + ':D' + last },
+      main: { name: '원가계산', cols: [24, 18, 12, 12, 12, 13, 13, 14, 14, 44], rows: t.rows, freeze: 4, filter: 'A' + hr + ':J' + last },
       notes: [
-        ['D열', '=B행*C행', '사용량 × g당 단가 = 재료비'],
-        [sumRef, '=SUM(D' + first + ':D' + last + ')', '재료비 합계'],
+        ['G열', '=C행*F행', '사용량 × 적용 단가 = 재료비'],
+        ['H열', '=C행*D행', '사용량 × 최저가 원/g'],
+        ['I열', '=C행*E행', '사용량 × 평균가 원/g'],
+        [sumRef, '=SUM(G' + first + ':G' + last + ')', '재료비 합계'],
         ['B' + rloss, '=' + sumRef + '*(1+로스율/100)', '로스 반영 재료비'],
         ['B' + rtotal, '=재료비(로스)+포장비 합계', '총 원가'],
         ['B' + rper, '=총원가/생산수량', '개당 원가'],
         ['원가율', '=개당원가/판매가*100', '판매가를 고치면 바로 다시 계산됩니다']
       ]
     };
+  };
+
+  /* --- 1b) 🎂 조합·조각 (calc-cake.js 가 만든 시트를 그대로 쓴다) --- */
+  DEFS.cake = function (art) {
+    try {
+      var sh = (window.CAKE_XL && window.CAKE_XL.sheets) ? window.CAKE_XL.sheets() : null;
+      if (sh && sh.length) return { main: sh[0], notes: [] };
+    } catch (e) {}
+    return DEFS.generic(art);
   };
 
   /* --- 2) 매장 실마진 --- */
