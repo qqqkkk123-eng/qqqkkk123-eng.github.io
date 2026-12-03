@@ -12409,6 +12409,7 @@ DB.push({
       + videoLinksHTML(e.id)
       + ((typeof EXCOST !== 'undefined' && EXCOST[e.id]) ? excelCostHTML(e.id) : '') + tips + rel;
     wrapTables(mBody);
+    decorateTrLinks(mBody);
     initScale(mBody, e);
     hydratePhotos(mBody);
     highlightDOM(mBody, tokens());
