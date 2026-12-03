@@ -14837,7 +14837,7 @@ DB.push({
   function findMat(q) {
     q = String(q || '').trim();
     if (!q) return [];
-    /* 브랜드·발주처로도 찾는다 (cost-links.js) */
+    /* 브랜드·발주처로도 찾는다 */
     if (window.CostLinks && window.CostLinks.search) {
       var hit = window.CostLinks.search(q, 8);
       if (hit.length) return hit;
@@ -16597,6 +16597,15 @@ DB.push({
       if (mode === PRICE_MODE) return;
       PRICE_MODE = mode;
       try { localStorage.setItem('bakery.priceMode.v1', mode); } catch (e) {}
+      if (window.CostLinks && window.CostLinks.setMode) window.CostLinks.setMode(mode);
+      syncPriceModeUI();
+      refreshPriceBasis();
+    });
+    /* 원가 패널 등 다른 화면에서 기준을 바꾸면 여기도 따라간다 */
+    document.addEventListener('bakery:pricemode', function (ev) {
+      var m = ev && ev.detail && ev.detail.mode;
+      if ((m !== 'avg' && m !== 'low') || m === PRICE_MODE) return;
+      PRICE_MODE = m;
       syncPriceModeUI();
       refreshPriceBasis();
     });
