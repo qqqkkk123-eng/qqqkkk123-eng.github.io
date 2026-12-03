@@ -1783,6 +1783,20 @@ html[data-theme="dark"] .matTbl td.mThumb img{background:linear-gradient(180deg,
   background:linear-gradient(180deg,#fffdf9,#f5ecdf);display:flex;align-items:center;justify-content:center;overflow:hidden}
 html[data-theme="dark"] .miThumb{background:linear-gradient(180deg,#241d16,#1b1510)}
 .miThumb img{width:100%;height:100%;object-fit:contain;padding:3px}
+/* 전재료 사진은 어느 화면에서도 잘리지 않게 — contain + 흰 배경 */
+.miThumb img,.matTbl td.mThumb img,.tocThumb,.pillThumbs img,.mImg,.lbImg,.card.hasImg .hcImg{object-fit:contain}
+.miThumb img,.matTbl td.mThumb img{background:#fff}
+html[data-theme="dark"] .miThumb img,html[data-theme="dark"] .matTbl td.mThumb img{background:#241d16}
+/* 생크림 · 휘핑크림 구분 칩·배지 */
+.matKindBar{margin-top:2px}
+.mchip.kind{background:var(--surface2);border-style:dashed}
+.mchip.kind.on{background:var(--accent);color:#fff;border-style:solid}
+.mkBadge{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;font-style:normal;
+  font-size:9.5px;font-weight:750;letter-spacing:0;vertical-align:1px;border:1px solid;white-space:nowrap}
+.mkBadge.fresh{color:#1b6b45;background:#e8f6ee;border-color:#bfe3ce}
+.mkBadge.whip{color:#8a5a12;background:#fdf3e0;border-color:#f0dcb4}
+html[data-theme="dark"] .mkBadge.fresh{color:#a7e3c2;background:#173226;border-color:#2b5442}
+html[data-theme="dark"] .mkBadge.whip{color:#f0d29a;background:#332612;border-color:#5a4620}
 .miBody{flex:1 1 auto;min-width:0}
 @media (max-width:640px){
   .grid.hgrid{grid-template-columns:1fr}
@@ -9849,7 +9863,7 @@ DB.push({
   }
 
   var state = {
-    q: '', cat: 'all', tag: '', matcat: '',
+    q: '', cat: 'all', tag: '', matcat: '', matkind: '',
     bmOnly: false,
     bm: new Set(load(LS_BM, [])),
     view: (load(LS_VIEW, 'toc') === 'card' ? 'card' : 'toc'),
@@ -9897,7 +9911,7 @@ DB.push({
   function snap() {
     return {
       k: 0,
-      q: state.q, cat: state.cat, tag: state.tag, matcat: state.matcat, myg: state.myg, wk: state.wk,
+      q: state.q, cat: state.cat, tag: state.tag, matcat: state.matcat, matkind: state.matkind, myg: state.myg, wk: state.wk,
       tml: state.tml, tmt: state.tmt,
       bm: state.bmOnly, view: state.view,
       group: state.group ? state.group.k : null,
@@ -9942,7 +9956,7 @@ DB.push({
     if (!s) return;
     restoring = true;
     state.q = s.q || ''; qEl.value = state.q;
-    state.cat = s.cat || 'all'; state.tag = s.tag || ''; state.matcat = s.matcat || '';
+    state.cat = s.cat || 'all'; state.tag = s.tag || ''; state.matcat = s.matcat || ''; state.matkind = s.matkind || '';
     state.myg = s.myg || 'all';
     state.wk = s.wk || 'all';
     state.tml = s.tml || 'all';
@@ -9974,7 +9988,7 @@ DB.push({
   }
   function goHomeDirect() {
     state.group = null; state.cat = 'all'; state.tag = ''; state.bmOnly = false; state.wk = 'all';
-    state.q = ''; qEl.value = ''; state.matcat = '';
+    state.q = ''; qEl.value = ''; state.matcat = ''; state.matkind = '';
     resetLimit();
     renderTabs(); renderChips(); render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -10056,6 +10070,7 @@ DB.push({
     if (m.report) h += '<tr><th>품목보고번호</th><td>' + esc(m.report) + '</td></tr>';
     if (m.keep) h += '<tr><th>보관</th><td>' + esc(m.keep) + '</td></tr>';
     if (m.cup) h += '<tr><th>커핑노트</th><td>' + esc(m.cup) + '</td></tr>';
+    if (m.kind) h += '<tr><th>구분</th><td>' + esc(m.kind) + (m.kind === '생크림' ? ' · 유크림 100% 동물성 생크림' : ' · 가공유크림·휘핑용') + '</td></tr>';
     h += '<tr><th>분류</th><td>' + esc(m.c) + '</td></tr>';
     h += '</table>';
     h += '<h4>대체 재료</h4><p><strong>' + esc(m.a) + '</strong></p><p>' + esc(m.an) + '</p>';
@@ -10138,7 +10153,7 @@ DB.push({
     var u = unit(matAvg(m), m.s);
     if (u) tags.push(fmtUnit(u) + '원/g');
     DB.push({
-      id: 'm' + (matIndex < 100 ? '0' + matIndex : matIndex),
+      id: m.id || ('m' + (matIndex < 100 ? '0' + matIndex : matIndex)),
       cat: 'material', title: m.n, en: m.b,
       tags: tags, summary: m.b + ' · ' + m.u, body: matBody(m),
       tips: [], related: [m.c, m.a], exam: false, m: m
@@ -10642,7 +10657,7 @@ DB.push({
     if (k === state.cat && !state.tag && !state.group && !state.q) return;
     navDo(function () {
       state.cat = k;
-      state.tag = ''; state.matcat = ''; state.group = null; state.myg = 'all'; state.wk = 'all';
+      state.tag = ''; state.matcat = ''; state.matkind = ''; state.group = null; state.myg = 'all'; state.wk = 'all';
       state.tml = 'all'; state.tmt = 'all';
       state.q = ''; qEl.value = '';
       state.view = 'toc';
@@ -10872,6 +10887,12 @@ DB.push({
         if (state.cat !== 'all' && state.cat !== 'material') return false;
         if (state.bmOnly && !state.bm.has(e.id)) return false;
         if (state.matcat && e.m.c !== state.matcat) return false;
+        if (state.matkind && e.m.kind !== state.matkind) return false;
+        /* 검색어가 생크림/휘핑크림이면 다른 쪽 품목은 섞지 않는다 */
+        if (q) {
+          var qk = q.indexOf('생크림') >= 0 ? '생크림' : (q.indexOf('휘핑') >= 0 ? '휘핑크림' : '');
+          if (qk && e.m.kind && e.m.kind !== qk) return false;
+        }
         return matches(e, tks);
       }
       if (state.cat !== 'all' && e.cat !== state.cat) return false;
@@ -11030,8 +11051,8 @@ DB.push({
   }
 
   /* ---------- 전재료 목차 ---------- */
-  function matPhotoOf(idx) {
-    var id = 'm' + (idx < 100 ? '0' + idx : idx);
+  function matPhotoOf(idx, m) {
+    var id = (m && m.id) || ('m' + (idx < 100 ? '0' + idx : idx));
     return (typeof PHOTO !== 'undefined' && PHOTO && PHOTO[id]) ? PHOTO[id] : '';
   }
   function renderMatTOC(list, tks) {
@@ -11040,7 +11061,7 @@ DB.push({
       MAT.forEach(function (m, i) {
         if (m.c !== c) return;
         cnt++;
-        if (prev.length < 3) { var ph = matPhotoOf(i + 1); if (ph) prev.push(ph); }
+        if (prev.length < 3) { var ph = matPhotoOf(i + 1, m); if (ph) prev.push(ph); }
       });
       return '<li class="pillItem">' +
         '<button type="button" class="pillRow" data-matcat="' + esc(c) + '" aria-label="' + esc(c) + ' 분류 열기">' +
@@ -11068,6 +11089,20 @@ DB.push({
         esc(c) + '<b>' + (MAT_COUNT[c] || 0) + '</b></button>';
     });
     h += '</div>';
+    /* 생크림 · 휘핑크림 구분 — 같은 유제품이라도 쓰임이 다르므로 섞이지 않게 따로 고른다 */
+    var kindRows = DB.filter(function (e) { return e.cat === 'material' && e.m.kind && (!state.matcat || e.m.c === state.matcat); });
+    var kindNames = [];
+    kindRows.forEach(function (e) { if (kindNames.indexOf(e.m.kind) < 0) kindNames.push(e.m.kind); });
+    if (kindNames.length > 1) {
+      kindNames.sort(function (a, b) { return a === '생크림' ? -1 : (b === '생크림' ? 1 : 0); });
+      h += '<div class="matTools matKindBar" role="group" aria-label="생크림·휘핑크림 구분">' +
+        '<button type="button" class="mchip kind' + (state.matkind === '' ? ' on' : '') + '" data-matkind="">구분 전체<b>' + kindRows.length + '</b></button>';
+      kindNames.forEach(function (k) {
+        var cnt = kindRows.filter(function (e) { return e.m.kind === k; }).length;
+        h += '<button type="button" class="mchip kind' + (state.matkind === k ? ' on' : '') + '" data-matkind="' + esc(k) + '">' + esc(k) + '<b>' + cnt + '</b></button>';
+      });
+      h += '</div>';
+    }
     h += '<p class="matNote"><b>평균가</b>는 판매처 정상가 평균으로, 제품개발·원가계산의 기본 기준입니다(원/g도 평균가 기준). <b>최저가</b>는 세일·특가를 포함한 가장 싼 가격이고, ‘추정’ 표시는 판매처 가격이 1곳뿐이라 최저가에서 추정한 값입니다(‘—’는 자체 제작 또는 시세 미확인). 항목을 누르면 대체 재료·주의사항·브랜드 비교가 열립니다. 🏷️ 표시는 같은 재료의 브랜드 비교표가 있는 품목입니다.</p></div>';
 
     if (!list.length) { $('#matWrap').innerHTML = h; return; }
@@ -11097,7 +11132,7 @@ DB.push({
         var _mp = photoOf(e);
         rowsH += '<tr class="mrow" tabindex="0" role="button" data-id="' + e.id + '" aria-label="' + esc(m.n) + ' 상세 보기">' +
           '<td class="mThumb">' + (_mp ? '<img src="' + _mp + '" alt="" loading="lazy" decoding="async">' : '') + '</td>' +
-          '<th scope="row" class="name">' + highlight(m.n, tks) + (m.bv ? '<span class="cmpDot" title="브랜드 비교 있음">🏷️</span>' : '') +
+          '<th scope="row" class="name">' + highlight(m.n, tks) + (m.kind ? '<em class="mkBadge ' + (m.kind === '생크림' ? 'fresh' : 'whip') + '">' + esc(m.kind) + '</em>' : '') + (m.bv ? '<span class="cmpDot" title="브랜드 비교 있음">🏷️</span>' : '') +
           '<i class="up">' + unitLabel(m, u) + '</i></th>' +
           '<td class="mBrand">' + highlight(m.b, tks) + '</td>' +
           '<td>' + esc(m.sl) + '</td>' +
@@ -11108,7 +11143,7 @@ DB.push({
           '</tr>';
         listH += '<button type="button" class="matItem" data-id="' + e.id + '">' +
           (_mp ? '<span class="miThumb"><img src="' + _mp + '" alt="" loading="lazy" decoding="async"></span>' : '') +
-          '<span class="miBody"><span class="miTop"><b>' + highlight(m.n, tks) + '</b>' +
+          '<span class="miBody"><span class="miTop"><b>' + highlight(m.n, tks) + '</b>' + (m.kind ? '<em class="mkBadge ' + (m.kind === '생크림' ? 'fresh' : 'whip') + '">' + esc(m.kind) + '</em>' : '') +
           '<i>' + unitLabel(m, u) + '</i>' +
           (m.bv ? '<em title="브랜드 비교 있음">🏷️</em>' : '') + '</span>' +
           '<span class="miSub">' + highlight(m.b, tks) + ' · ' + esc(m.sl) +
@@ -11139,6 +11174,17 @@ DB.push({
       navDo(function () {
         state.matcat = c;
         if (c === '') state.matcat = '';
+        state.matkind = '';
+        resetLimit();
+        render();
+      });
+      return;
+    }
+    var kchip = ev.target.closest('[data-matkind]');
+    if (kchip) {
+      var kk = kchip.getAttribute('data-matkind');
+      navDo(function () {
+        state.matkind = kk;
         resetLimit();
         render();
       });
@@ -11408,7 +11454,7 @@ DB.push({
   function gotoTab(k) {
     navDo(function () {
       state.cat = k;
-      state.tag = ''; state.matcat = ''; state.group = null; state.myg = 'all'; state.wk = 'all';
+      state.tag = ''; state.matcat = ''; state.matkind = ''; state.group = null; state.myg = 'all'; state.wk = 'all';
       state.tml = 'all'; state.tmt = 'all';
       state.q = ''; if (qEl) qEl.value = '';
       state.view = 'toc';
@@ -11420,7 +11466,7 @@ DB.push({
 
   function gotoCalc() {
     navDo(function () {
-      state.cat = 'formula'; state.tag = ''; state.matcat = ''; state.group = null;
+      state.cat = 'formula'; state.tag = ''; state.matcat = ''; state.matkind = ''; state.group = null;
       resetLimit();
       renderTabs(); renderChips(); render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -11429,7 +11475,7 @@ DB.push({
 
   function gotoMat(c) {
     navDo(function () {
-      state.cat = 'material'; state.matcat = c || ''; state.tag = ''; state.bmOnly = false; state.group = null;
+      state.cat = 'material'; state.matcat = c || ''; state.matkind = ''; state.tag = ''; state.bmOnly = false; state.group = null;
       resetLimit();
       renderTabs(); renderChips(); render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -11469,7 +11515,7 @@ DB.push({
     var cb = ev.target.closest('[data-catback]');
     if (cb) {
       navDo(function () {
-        if (state.cat === 'material') { state.matcat = ''; }
+        if (state.cat === 'material') { state.matcat = ''; state.matkind = ''; }
         else { state.myg = 'all'; state.view = 'toc'; }
         resetLimit(); renderChips(); render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -11558,7 +11604,7 @@ DB.push({
   if (crumbEl) crumbEl.addEventListener('click', function (ev) {
     if (ev.target.closest('[data-catback]')) {
       navDo(function () {
-        if (state.cat === 'material') state.matcat = '';
+        if (state.cat === 'material') { state.matcat = ''; state.matkind = ''; }
         else { state.myg = 'all'; state.view = 'toc'; }
         resetLimit(); renderChips(); render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -13661,8 +13707,10 @@ DB.push({
       if (hit.length) return hit;
     }
     var ql = q.toLowerCase();
+    var qk = ql.indexOf('휘핑') >= 0 ? '휘핑크림' : (ql.indexOf('생크림') >= 0 ? '생크림' : '');
     var head = [], tail = [];
     MAT.forEach(function (m) {
+      if (qk && m.kind && m.kind !== qk) return;
       var n = m.n.toLowerCase();
       if (n === ql) head.unshift(m);
       else if (n.indexOf(ql) === 0) head.push(m);
