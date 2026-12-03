@@ -11365,6 +11365,7 @@ DB.push({
     { k: 'cafe', n: '카페음료', ic: '☕' },
     { k: 'etc', n: '전통떡·기타' }
   ];
+  /* 📝 원가 기록 모듈(비밀본 전용)이 있으면 칩을 붙인다 */
   /* ---------- 이론·재료·카페 하위 분류 (id 기준) ---------- */
   var CAT_GROUPS = {
     pastry: [
@@ -11942,7 +11943,7 @@ DB.push({
     if (worldMode()) { renderWorldChips(); return; }
     el.hidden = false;
     el.setAttribute('aria-label', (CATNAME[state.cat] || '항목') + ' 분류');
-    el.innerHTML = myGroupsNow().filter(function (g) { return g.k === 'all' || myCount(g.k) > 0; }).map(function (g) {
+    el.innerHTML = myGroupsNow().filter(function (g) { return g.k === 'all' || g.always || myCount(g.k) > 0; }).map(function (g) {
       var on = state.myg === g.k;
       return '<button type="button" class="mchip' + (on ? ' on' : '') + '" data-myg="' + g.k + '"' +
         ' aria-pressed="' + (on ? 'true' : 'false') + '">' +
@@ -14697,6 +14698,45 @@ DB.push({
       return MYG_BY_ID[e.id] || MYG_BY_C[(e.tags || [])[0]] || 'etc';
     },
     share: SHARE,
+    state: state,
+    /* 다른 모듈이 카드를 목록에 넣고 뺄 때 쓴다 */
+    addItem: function (e) {
+      if (!e || !e.id) return null;
+      e._i = DB.length;
+      var base = [e.title, e.en, (e.tags || []).join(' '), e.summary,
+        (e.tips || []).join(' '), (e.related || []).join(' '), strip(e.body || '')].join(' ');
+      e._t = norm(base);
+      e._t2 = e._t.replace(/\s/g, '');
+      e._cs = chosung([e.title, e.en, (e.tags || []).join(' ')].join(' '));
+      e._title = norm(e.title);
+      e._tags = norm((e.tags || []).join(' '));
+      DB.push(e);
+      indexed = true;
+      return e;
+    },
+    updateItem: function (e) {
+      if (!e || !e.id) return null;
+      for (var i = 0; i < DB.length; i++) {
+        if (DB[i].id !== e.id) continue;
+        e._i = i;
+        var base = [e.title, e.en, (e.tags || []).join(' '), e.summary,
+          (e.tips || []).join(' '), (e.related || []).join(' '), strip(e.body || '')].join(' ');
+        e._t = norm(base);
+        e._t2 = e._t.replace(/\s/g, '');
+        e._cs = chosung([e.title, e.en, (e.tags || []).join(' ')].join(' '));
+        e._title = norm(e.title);
+        e._tags = norm((e.tags || []).join(' '));
+        DB[i] = e;
+        return e;
+      }
+      return window.BakeryApp.addItem(e);
+    },
+    removeItem: function (id) {
+      for (var i = 0; i < DB.length; i++) {
+        if (DB[i].id === id) { DB.splice(i, 1); return true; }
+      }
+      return false;
+    },
     toast: function (msg, ms) {
       var el = document.getElementById('toast');
       if (!el) return;
@@ -16847,6 +16887,907 @@ var SUB_CALC = (function () {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { SUB_CALC.init(); });
 else SUB_CALC.init();
+/* ===== 계산기 → 엑셀(.xlsx) 저장 =====
+   · 외부 라이브러리(CDN) 없이 브라우저에서 바로 .xlsx 를 만든다 — 오프라인(PWA)에서도 동작한다.
+   · 값만 넣지 않고 실제 엑셀 수식(=SUM(...), =B4*C4 …)을 넣는다. 파일을 열어 중량·단가·수량·마진율을
+     고치면 합계·개당 원가·마진·BEP 가 자동으로 다시 계산된다(calcPr fullCalcOnLoad).
+   · 워크북은 [요약] + [파트별 표] + [입력값] + [수식·메모] 시트로 나뉜다.
+     모든 글자는 일반 텍스트 셀이라 엑셀에서 Ctrl+F 로 재료명·파트명·품목명을 바로 찾을 수 있다.
+   · 이 파일은 공유본에도 들어간다(개인 데이터는 담지 않는다). */
+(function () {
+  'use strict';
+  if (window.XL) return;
+
+  /* ============================ 1. xlsx 코어 ============================ */
+  function utf8(str) {
+    if (window.TextEncoder) return new TextEncoder().encode(str);
+    var out = [], i, c;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+      else out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return new Uint8Array(out);
+  }
+  var CRC_T = (function () {
+    var t = new Uint32Array(256), c, i, k;
+    for (i = 0; i < 256; i++) {
+      c = i;
+      for (k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(u) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function xesc(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function push2(a, v) { a.push(v & 255, (v >>> 8) & 255); }
+  function push4(a, v) { a.push(v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255); }
+
+  /* 저장 방식(무압축) ZIP — 엑셀·구글시트·LibreOffice 모두 읽는다 */
+  function zip(files) {
+    var out = [], central = [], offset = 0, i;
+    var d = new Date();
+    var dtime = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF;
+    var ddate = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+    for (i = 0; i < files.length; i++) {
+      var name = utf8(files[i].name);
+      var data = files[i].data;
+      var crc = crc32(data);
+      var head = [];
+      push4(head, 0x04034b50); push2(head, 20); push2(head, 0x0800); push2(head, 0);
+      push2(head, dtime); push2(head, ddate);
+      push4(head, crc); push4(head, data.length); push4(head, data.length);
+      push2(head, name.length); push2(head, 0);
+      for (var k = 0; k < name.length; k++) head.push(name[k]);
+      for (var h = 0; h < head.length; h++) out.push(head[h]);
+      for (var b = 0; b < data.length; b++) out.push(data[b]);
+
+      var cd = [];
+      push4(cd, 0x02014b50); push2(cd, 20); push2(cd, 20); push2(cd, 0x0800); push2(cd, 0);
+      push2(cd, dtime); push2(cd, ddate);
+      push4(cd, crc); push4(cd, data.length); push4(cd, data.length);
+      push2(cd, name.length); push2(cd, 0); push2(cd, 0); push2(cd, 0); push2(cd, 0);
+      push4(cd, 0); push4(cd, offset);
+      for (var n2 = 0; n2 < name.length; n2++) cd.push(name[n2]);
+      central.push(cd);
+      offset += head.length + data.length;
+    }
+    var cstart = out.length;
+    for (i = 0; i < central.length; i++) for (var j = 0; j < central[i].length; j++) out.push(central[i][j]);
+    var csize = out.length - cstart;
+    push4(out, 0x06054b50); push2(out, 0); push2(out, 0);
+    push2(out, files.length); push2(out, files.length);
+    push4(out, csize); push4(out, cstart); push2(out, 0);
+    return new Uint8Array(out);
+  }
+
+  function colRef(i) {
+    var s = '';
+    i = i + 1;
+    while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); }
+    return s;
+  }
+  function cellRef(r, c) { return colRef(c) + r; }
+
+  /* 셀: {t:'s'|'n'|'f', v, f, s} · s 는 스타일 번호 */
+  function S(v, st) { return { t: 's', v: (v == null ? '' : String(v)), s: st || 0 }; }
+  function N(v, st) { return { t: 'n', v: (isFinite(v) ? Number(v) : 0), s: st || 0 }; }
+  function F(f, v, st) { return { t: 'f', f: f, v: (isFinite(v) ? Number(v) : 0), s: st || 0 }; }
+
+  var STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="4">' +
+    '<numFmt numFmtId="164" formatCode="#,##0&quot;원&quot;"/>' +
+    '<numFmt numFmtId="165" formatCode="0.0"/>' +
+    '<numFmt numFmtId="166" formatCode="0.0&quot;%&quot;"/>' +
+    '<numFmt numFmtId="167" formatCode="#,##0"/>' +
+    '</numFmts>' +
+    '<fonts count="5">' +
+    '<font><sz val="10"/><name val="맑은 고딕"/><color rgb="FF2B2119"/></font>' +
+    '<font><b/><sz val="10"/><name val="맑은 고딕"/><color rgb="FF2B2119"/></font>' +
+    '<font><b/><sz val="14"/><name val="맑은 고딕"/><color rgb="FF7A4A24"/></font>' +
+    '<font><i/><sz val="9"/><name val="맑은 고딕"/><color rgb="FF7A6A58"/></font>' +
+    '<font><b/><sz val="10"/><name val="맑은 고딕"/><color rgb="FFFFFFFF"/></font>' +
+    '</fonts>' +
+    '<fills count="4">' +
+    '<fill><patternFill patternType="none"/></fill>' +
+    '<fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFF3E7D8"/><bgColor indexed="64"/></patternFill></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF8A5A2B"/><bgColor indexed="64"/></patternFill></fill>' +
+    '</fills>' +
+    '<borders count="2"><border/>' +
+    '<border><left style="thin"><color rgb="FFDCC9B2"/></left><right style="thin"><color rgb="FFDCC9B2"/></right>' +
+    '<top style="thin"><color rgb="FFDCC9B2"/></top><bottom style="thin"><color rgb="FFDCC9B2"/></bottom></border>' +
+    '</borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="12">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '<xf numFmtId="0" fontId="4" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>' +
+    '<xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/>' +
+    '<xf numFmtId="167" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="164" fontId="1" fillId="2" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>' +
+    '</cellXfs>' +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+    '<dxfs count="0"/><tableStyles count="0" defaultTableStyle="TableStyleMedium2"/></styleSheet>';
+
+  function sheetXML(sh) {
+    var rows = sh.rows || [], out = [];
+    out.push('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>');
+    out.push('<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">');
+    if (sh.freeze) {
+      out.push('<sheetViews><sheetView workbookViewId="0">' +
+        '<pane ySplit="' + sh.freeze + '" topLeftCell="A' + (sh.freeze + 1) + '" activePane="bottomLeft" state="frozen"/>' +
+        '<selection pane="bottomLeft" activeCell="A' + (sh.freeze + 1) + '" sqref="A' + (sh.freeze + 1) + '"/>' +
+        '</sheetView></sheetViews>');
+    }
+    out.push('<sheetFormatPr defaultRowHeight="15"/>');
+    if (sh.cols && sh.cols.length) {
+      out.push('<cols>');
+      for (var c = 0; c < sh.cols.length; c++) {
+        out.push('<col min="' + (c + 1) + '" max="' + (c + 1) + '" width="' + (sh.cols[c] || 12) + '" customWidth="1"/>');
+      }
+      out.push('</cols>');
+    }
+    out.push('<sheetData>');
+    for (var r = 0; r < rows.length; r++) {
+      var cells = rows[r] || [];
+      out.push('<row r="' + (r + 1) + '">');
+      for (var i = 0; i < cells.length; i++) {
+        var cell = cells[i];
+        if (cell == null || cell === '') continue;
+        if (typeof cell === 'string' || typeof cell === 'number') cell = (typeof cell === 'number') ? N(cell) : S(cell);
+        var ref = cellRef(r + 1, i);
+        var st = cell.s ? ' s="' + cell.s + '"' : '';
+        if (cell.t === 'f') {
+          out.push('<c r="' + ref + '"' + st + '><f>' + xesc(cell.f) + '</f><v>' + (isFinite(cell.v) ? cell.v : 0) + '</v></c>');
+        } else if (cell.t === 'n') {
+          out.push('<c r="' + ref + '"' + st + '><v>' + (isFinite(cell.v) ? cell.v : 0) + '</v></c>');
+        } else {
+          out.push('<c r="' + ref + '"' + st + ' t="inlineStr"><is><t xml:space="preserve">' + xesc(cell.v) + '</t></is></c>');
+        }
+      }
+      out.push('</row>');
+    }
+    out.push('</sheetData>');
+    if (sh.filter) out.push('<autoFilter ref="' + sh.filter + '"/>');
+    out.push('<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>');
+    out.push('</worksheet>');
+    return out.join('');
+  }
+
+  /* 시트 이름: 31자·금지문자 정리 + 중복 방지 */
+  function safeNames(sheets) {
+    var used = {};
+    sheets.forEach(function (sh) {
+      var n = String(sh.name || '시트').replace(/[\[\]\*\?\/\\:]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!n) n = '시트';
+      n = n.slice(0, 31);
+      var base = n, k = 2;
+      while (used[n]) { n = (base.slice(0, 28) + '(' + k + ')'); k++; }
+      used[n] = 1;
+      sh.name = n;
+    });
+  }
+
+  function build(sheets) {
+    sheets = (sheets || []).filter(function (s) { return s && s.rows && s.rows.length; });
+    if (!sheets.length) return null;
+    safeNames(sheets);
+    var files = [];
+    var ct = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">',
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>',
+      '<Default Extension="xml" ContentType="application/xml"/>',
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'];
+    var wbSheets = [], wbRels = [];
+    sheets.forEach(function (sh, i) {
+      var n = i + 1;
+      ct.push('<Override PartName="/xl/worksheets/sheet' + n + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>');
+      wbSheets.push('<sheet name="' + xesc(sh.name) + '" sheetId="' + n + '" r:id="rId' + n + '"/>');
+      wbRels.push('<Relationship Id="rId' + n + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + n + '.xml"/>');
+      files.push({ name: 'xl/worksheets/sheet' + n + '.xml', data: utf8(sheetXML(sh)) });
+    });
+    ct.push('</Types>');
+    files.unshift({ name: '[Content_Types].xml', data: utf8(ct.join('')) });
+    files.push({
+      name: '_rels/.rels', data: utf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+        '</Relationships>')
+    });
+    files.push({
+      name: 'xl/workbook.xml', data: utf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+        '<bookViews><workbookView activeTab="0"/></bookViews><sheets>' + wbSheets.join('') + '</sheets>' +
+        '<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>')
+    });
+    files.push({
+      name: 'xl/_rels/workbook.xml.rels', data: utf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        wbRels.join('') +
+        '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        '</Relationships>')
+    });
+    files.push({ name: 'xl/styles.xml', data: utf8(STYLES) });
+    return zip(files);
+  }
+
+  function today() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function toast(msg) {
+    if (window.BakeryApp && window.BakeryApp.toast) window.BakeryApp.toast(msg, 4600);
+  }
+  function save(fname, sheets, okMsg) {
+    var bytes = build(sheets);
+    if (!bytes) { toast('저장할 내용이 없습니다.'); return false; }
+    var name = String(fname || '계산').replace(/[\\\/:*?"<>|]/g, ' ') + '_' + today() + '.xlsx';
+    try {
+      var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      toast(okMsg || ('엑셀 파일을 내려받았습니다 — ' + name));
+      return true;
+    } catch (e) {
+      toast('엑셀 파일을 만들지 못했습니다. 다시 시도해 주세요.');
+      return false;
+    }
+  }
+  function won(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+  function f1(n) { return isFinite(n) ? Math.round(n * 10) / 10 : 0; }
+  function f2(n) { return isFinite(n) ? Math.round(n * 100) / 100 : 0; }
+
+  /* ============================ 2. 화면 읽기 도우미 ============================ */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function val(el) { if (!el) return 0; var v = parseFloat(el.value); return isFinite(v) ? v : 0; }
+  function txt(el) { return el ? String(el.value || '').trim() : ''; }
+  function labelOf(el) {
+    if (!el) return '';
+    if (el.getAttribute && el.getAttribute('aria-label')) return el.getAttribute('aria-label');
+    var l = el.id ? document.querySelector('label[for="' + el.id + '"]') : null;
+    if (l) return l.textContent.replace(/\s+/g, ' ').trim();
+    var p = el.parentNode;
+    if (p && p.querySelector && p.querySelector('label')) return p.querySelector('label').textContent.replace(/\s+/g, ' ').trim();
+    return el.getAttribute('placeholder') || '입력';
+  }
+  function outBlock(art) {
+    var box = art ? art.querySelector('.out') : null;
+    var res = { big: '', unit: '', items: [] };
+    if (!box) return res;
+    var b = box.querySelector('.bigNum');
+    if (b) {
+      var st = b.querySelector('strong'), sp = b.querySelector('span');
+      res.big = st ? st.textContent.trim() : '';
+      res.unit = sp ? sp.textContent.trim() : '';
+    }
+    $$('li', box).forEach(function (li) {
+      var a = li.querySelector('span'), v = li.querySelector('b');
+      if (a && v) res.items.push([a.textContent.replace(/\s+/g, ' ').trim(), v.textContent.replace(/\s+/g, ' ').trim()]);
+    });
+    return res;
+  }
+
+  /* 표 생성기 — 행 번호를 스스로 세면서 수식을 정확히 잡는다 */
+  function TB() { this.rows = []; }
+  TB.prototype.add = function (cells) { this.rows.push(cells || []); return this.rows.length; };
+  TB.prototype.n = function () { return this.rows.length; };
+  TB.prototype.next = function () { return this.rows.length + 1; };
+
+  function head(title, subs) {
+    var t = new TB();
+    t.add([S(title, 2)]);
+    if (subs && subs.length) t.add([S(subs.join(' · '), 7)]);
+    return t;
+  }
+
+  /* ============================ 3. 파트별 내보내기 ============================ */
+  var DEFS = {};
+
+  /* --- 1) 원가 계산기 --- */
+  DEFS.cost = function (art) {
+    var rows = $$('#costRows .cRow', art);
+    var sum = 0;
+    rows.forEach(function (r) { sum += val(r.querySelector('.cUse')) * val(r.querySelector('.cUnit')); });
+    var qty = val($('#costQty', art)) || 1;
+    var loss = val($('#costLoss', art));
+    var pack = val($('#costPack', art));
+    var packMode = $('#costPackMode', art) ? $('#costPackMode', art).value : 'total';
+    var sell = val($('#costPrice', art));
+    var target = val($('#costTarget', art));
+    var packTotal = (packMode === 'each') ? pack * qty : pack;
+    var total = sum * (1 + loss / 100) + packTotal;
+    var per = total / qty;
+
+    var t = head('원가 계산기 — 배합 1회분 → 개당 원가', ['값을 고치면 재료비·합계·개당 원가가 수식으로 다시 계산됩니다.']);
+    t.add([]);
+    var hr = t.add([S('재료명', 3), S('사용량 (g)', 3), S('g당 단가 (원)', 3), S('재료비 (원)', 3)]);
+    var first = t.next();
+    rows.forEach(function (r) {
+      var rr = t.next();
+      t.add([S(txt(r.querySelector('.cName'))), N(val(r.querySelector('.cUse')), 5), N(f2(val(r.querySelector('.cUnit'))), 5),
+        F('IF(B' + rr + '*C' + rr + '>0,B' + rr + '*C' + rr + ',0)', val(r.querySelector('.cUse')) * val(r.querySelector('.cUnit')), 4)]);
+    });
+    var last = t.n();
+    if (last < first) { t.add([S('(재료 없음)'), N(0, 5), N(0, 5), N(0, 4)]); last = first; }
+    var sumRow = t.add([S('재료비 합계', 1), S(''), S(''), F('SUM(D' + first + ':D' + last + ')', sum, 10)]);
+    var sumRef = 'D' + sumRow;
+    t.add([]);
+    var rq = t.add([S('생산 수량 (개·판)', 1), N(qty, 9)]);
+    var rl = t.add([S('로스율 (%)', 1), N(loss, 5)]);
+    var rpack = t.add([S('포장비·부자재 (원)', 1), N(pack, 9)]);
+    var rmode = t.add([S('포장비 기준 (개당 / 총액)', 1), S(packMode === 'each' ? '개당' : '총액')]);
+    var rloss = t.add([S('재료비 (로스 반영)', 1), F(sumRef + '*(1+B' + rl + '/100)', sum * (1 + loss / 100), 8)]);
+    var rpackt = t.add([S('포장비 합계', 1), F('IF(B' + rmode + '="개당",B' + rpack + '*B' + rq + ',B' + rpack + ')', packTotal, 8)]);
+    var rtotal = t.add([S('총 원가', 1), F('B' + rloss + '+B' + rpackt, total, 10)]);
+    var rper = t.add([S('개당 원가', 1), F('B' + rtotal + '/B' + rq, per, 10)]);
+    var rsell = t.add([S('예상 판매가 (원)', 1), N(sell, 9)]);
+    t.add([S('원가율 (%)', 1), F('IF(B' + rsell + '>0,B' + rper + '/B' + rsell + '*100,0)', sell > 0 ? per / sell * 100 : 0, 6)]);
+    t.add([S('개당 마진 (원)', 1), F('B' + rsell + '-B' + rper, sell - per, 8)]);
+    var rtarget = t.add([S('목표 원가율 (%)', 1), N(target, 5)]);
+    t.add([S('목표 원가율 기준 권장 판매가 (원)', 1), F('IF(B' + rtarget + '>0,ROUND(B' + rper + '/(B' + rtarget + '/100),0),0)', target > 0 ? Math.round(per / (target / 100)) : 0, 8)]);
+    return {
+      main: { name: '원가계산', cols: [24, 14, 15, 15], rows: t.rows, freeze: 4, filter: 'A' + hr + ':D' + last },
+      notes: [
+        ['D열', '=B행*C행', '사용량 × g당 단가 = 재료비'],
+        [sumRef, '=SUM(D' + first + ':D' + last + ')', '재료비 합계'],
+        ['B' + rloss, '=' + sumRef + '*(1+로스율/100)', '로스 반영 재료비'],
+        ['B' + rtotal, '=재료비(로스)+포장비 합계', '총 원가'],
+        ['B' + rper, '=총원가/생산수량', '개당 원가'],
+        ['원가율', '=개당원가/판매가*100', '판매가를 고치면 바로 다시 계산됩니다']
+      ]
+    };
+  };
+
+  /* --- 2) 매장 실마진 --- */
+  DEFS.margin = function (art) {
+    var vat = $('#mgVat', art) ? $('#mgVat', art).value : 'gen';
+    var fmode = $('#mgFixedMode', art) ? $('#mgFixedMode', art).value : 'month';
+    var vatName = { gen: '일반과세 · 부가세 포함', genx: '일반과세 · 부가세 별도', simple15: '간이과세 · 소매·음식점', simple20: '간이과세 · 제조', free: '면세사업자' }[vat] || '일반과세 · 부가세 포함';
+    var P = val($('#mgPrice', art)), mat = val($('#mgMat', art)), pack = val($('#mgPack', art));
+    var loss = val($('#mgLoss', art)), fr = val($('#mgFeeRate', art)), ff = val($('#mgFeeFix', art));
+    var fixed = val($('#mgFixed', art)), fixedEach = val($('#mgFixedEach', art));
+    var qd = val($('#mgQtyDay', art)), days = val($('#mgDays', art)), target = val($('#mgTarget', art));
+    var vk = (vat === 'genx') ? 1.1 : 1;
+    var va = vat === 'gen' ? 1 / 1.1 : vat === 'simple15' ? 0.985 : vat === 'simple20' ? 0.98 : 1;
+    var G = P * vk, Nv = G * va;
+    var matE = mat * (1 + loss / 100);
+    var fee = G * fr / 100 + ff;
+    var varc = matE + pack + fee;
+    var cm = Nv - varc;
+    var q = qd * days;
+    var fc = fmode === 'each' ? fixedEach * q : fixed;
+    var fp = q > 0 ? fc / q : 0;
+    var profit = cm - fp;
+    var den = vk * (va - fr / 100) - target / 100;
+    var fixedCost = matE + pack + ff + fp;
+    var recPrice = den > 0 ? fixedCost / den : 0;
+
+    var t = head('매장 실마진 계산기 — 판매가 → 실매출 → 업주 순수익', ['부가세·수수료·로스·고정비를 뺀 실마진과 BEP 를 수식으로 계산합니다.']);
+    t.add([]);
+    var rPrice = t.add([S('판매가 (원)', 1), N(P, 9)]);
+    var rVat = t.add([S('부가세 유형', 1), S(vatName)]);
+    var rMat = t.add([S('재료 원가 (원/개)', 1), N(mat, 9)]);
+    var rPack = t.add([S('포장·소모품비 (원/개)', 1), N(pack, 9)]);
+    var rLoss = t.add([S('로스·폐기율 (%)', 1), N(loss, 5)]);
+    var rFr = t.add([S('결제·배달 수수료 (%)', 1), N(fr, 5)]);
+    var rFf = t.add([S('건당 고정 수수료 (원)', 1), N(ff, 9)]);
+    var rMode = t.add([S('고정비 배분 방식 (월합계 / 개당)', 1), S(fmode === 'each' ? '개당' : '월합계')]);
+    var rFixed = t.add([S('월 고정비 합계 (원)', 1), N(fixed, 9)]);
+    var rFixedEach = t.add([S('개당 고정비 (원)', 1), N(fixedEach, 5)]);
+    var rQd = t.add([S('일 판매 수량 (개)', 1), N(qd, 9)]);
+    var rDays = t.add([S('월 영업일 (일)', 1), N(days, 9)]);
+    var rTarget = t.add([S('목표 실순마진율 (%)', 1), N(target, 5)]);
+    var b = function (r) { return 'B' + r; };
+    var kF = 'IF(' + b(rVat) + '="일반과세 · 부가세 별도",1.1,1)';
+    var aF = 'IF(' + b(rVat) + '="일반과세 · 부가세 포함",1/1.1,IF(' + b(rVat) + '="간이과세 · 소매·음식점",0.985,IF(' + b(rVat) + '="간이과세 · 제조",0.98,1)))';
+    t.add([]);
+    t.add([S('계산 결과 (수식)', 2)]);
+    var rG = t.add([S('고객 결제액 (수수료 기준)', 1), F(b(rPrice) + '*' + kF, G, 8)]);
+    var rN = t.add([S('실매출 (부가세 제외)', 1), F(b(rG) + '*' + aF, Nv, 8)]);
+    t.add([S('부가세 부담', 1), F(b(rG) + '-' + b(rN), G - Nv, 8)]);
+    var rQ = t.add([S('월 판매 수량 (일 × 영업일)', 1), F(b(rQd) + '*' + b(rDays), q, 9)]);
+    var rMatE = t.add([S('재료 (로스 반영)', 1), F(b(rMat) + '*(1+' + b(rLoss) + '/100)', matE, 8)]);
+    var rFee = t.add([S('결제·배달 수수료', 1), F(b(rG) + '*' + b(rFr) + '/100+' + b(rFf), fee, 8)]);
+    var rVar = t.add([S('변동비 합계', 1), F(b(rMatE) + '+' + b(rPack) + '+' + b(rFee), varc, 8)]);
+    var rCM = t.add([S('공헌이익 (실매출 − 변동비)', 1), F(b(rN) + '-' + b(rVar), cm, 8)]);
+    var rFP = t.add([S('개당 고정비 배분', 1), F('IF(' + b(rMode) + '="개당",' + b(rFixedEach) + ',IF(' + b(rQ) + '>0,' + b(rFixed) + '/' + b(rQ) + ',0))', fp, 8)]);
+    var rProfit = t.add([S('업주 순수익 (개당)', 1), F(b(rCM) + '-' + b(rFP), profit, 10)]);
+    t.add([S('실순마진율 (판매가 기준 %)', 1), F('IF(' + b(rPrice) + '>0,' + b(rProfit) + '/' + b(rPrice) + '*100,0)', P > 0 ? profit / P * 100 : 0, 6)]);
+    t.add([S('실순마진율 (실매출 기준 %)', 1), F('IF(' + b(rN) + '>0,' + b(rProfit) + '/' + b(rN) + '*100,0)', Nv > 0 ? profit / Nv * 100 : 0, 6)]);
+    t.add([S('실제 원가율 (변동비 ÷ 실매출 %)', 1), F('IF(' + b(rN) + '>0,' + b(rVar) + '/' + b(rN) + '*100,0)', Nv > 0 ? varc / Nv * 100 : 0, 6)]);
+    t.add([]);
+    t.add([S('손익분기점 (BEP)', 2)]);
+    var rBepM = t.add([S('월 BEP 수량 (개)', 1), F('IF(' + b(rCM) + '>0,' + b(rFixed) + '/' + b(rCM) + ',0)', cm > 0 ? fixed / cm : 0, 9)]);
+    t.add([S('일 BEP 수량 (개)', 1), F('IF(' + b(rDays) + '>0,' + b(rBepM) + '/' + b(rDays) + ',0)', cm > 0 && days > 0 ? fixed / cm / days : 0, 9)]);
+    t.add([S('BEP 매출 (원/월)', 1), F(b(rBepM) + '*' + b(rPrice), cm > 0 ? fixed / cm * P : 0, 8)]);
+    t.add([]);
+    t.add([S('권장 판매가 역산', 2)]);
+    var rDen = t.add([S('실매출 전환율 − 수수료율', 1), F(kF + '*' + aF + '-' + b(rFr) + '/100', vk * (va - fr / 100), 5)]);
+    t.add([S('고정비성 원가 (재료+포장+건당수수료+개당고정비)', 1), F(b(rMatE) + '+' + b(rPack) + '+' + b(rFf) + '+' + b(rFP), fixedCost, 8)]);
+    var rDen2 = t.add([S('위 값 − 목표 마진율/100', 1), F(b(rDen) + '-' + b(rTarget) + '/100', den, 5)]);
+    var rCalc = t.add([S('목표 마진 기준 계산가 (원)', 1), F('IF(' + b(rDen2) + '>0,' + b(rDen2 - 1) + '/' + b(rDen2) + ',0)', recPrice, 8)]);
+    t.add([S('권장 판매가 (100원 올림)', 1), F('IF(' + b(rCalc) + '>0,ROUNDUP(' + b(rCalc) + '/100,0)*100,0)', recPrice > 0 ? Math.ceil(recPrice / 100) * 100 : 0, 10)]);
+    return {
+      main: { name: '실마진', cols: [36, 22, 16, 16], rows: t.rows, freeze: 3 },
+      notes: [
+        ['고객 결제액', '=판매가×(1.1 또는 1)', '부가세 별도일 때만 1.1'],
+        ['실매출', '=고객결제액×전환율', '부가세 포함 1/1.1 · 간이 0.985/0.98 · 면세·별도 1'],
+        ['변동비', '=재료×(1+로스%)+포장+수수료', '수수료는 고객 결제액 기준'],
+        ['순수익', '=실매출−변동비−개당 고정비', '개당 고정비 = 월 고정비 ÷ (일 판매 × 영업일)'],
+        ['실순마진율', '=순수익/판매가×100', '실매출 기준은 순수익/실매출×100'],
+        ['BEP', '=월 고정비/공헌이익', '일 BEP = 월 BEP ÷ 영업일'],
+        ['권장가', '=(재료+포장+건당수수료+고정비)/(전환율−수수료율−목표마진)', '100원 단위 올림']
+      ]
+    };
+  };
+
+  /* --- 3) 로스 보정 --- */
+  DEFS.loss = function (art) {
+    var loss = val($('#lsLoss', art)), from = val($('#lsFrom', art)), to = val($('#lsTo', art));
+    var fac = from > 0 ? (to / from) * (1 + loss / 100) : 0;
+    var t = head('로스 보정 · 배합 증감 계산기', ['실제 배합 배율 = (목표 수량 ÷ 기준 수량) × (1 + 로스율)']);
+    t.add([]);
+    var rLoss = t.add([S('로스율 (%)', 1), N(loss, 5)]);
+    var rFrom = t.add([S('기준 수량 (개)', 1), N(from, 9)]);
+    var rTo = t.add([S('목표 수량 (개)', 1), N(to, 9)]);
+    var rFac = t.add([S('실제 배합 배율', 1), F('IF(B' + rFrom + '>0,(B' + rTo + '/B' + rFrom + ')*(1+B' + rLoss + '/100),0)', fac, 5)]);
+    t.add([]);
+    var hr = t.add([S('재료명', 3), S('기준 중량 (g)', 3), S('로스 반영 (g)', 3), S('변환 후 (g)', 3)]);
+    var first = t.next(), baseSum = 0;
+    $$('#lsRows .lsRow', art).forEach(function (r) {
+      var g = val(r.querySelector('.lsG'));
+      baseSum += g;
+      var rr = t.next();
+      t.add([S(txt(r.querySelector('.lsName'))), N(g, 5),
+        F('B' + rr + '*(1+$B$' + rLoss + '/100)', g * (1 + loss / 100), 5),
+        F('B' + rr + '*$B$' + rFac, g * fac, 5)]);
+    });
+    var last = t.n();
+    if (last < first) { t.add([S('(재료 없음)'), N(0, 5), N(0, 5), N(0, 5)]); last = first; }
+    t.add([S('합계', 1), F('SUM(B' + first + ':B' + last + ')', baseSum, 10), S(''), F('SUM(D' + first + ':D' + last + ')', baseSum * fac, 10)]);
+    return {
+      main: { name: '로스보정', cols: [26, 15, 15, 15], rows: t.rows, freeze: 8, filter: 'A' + hr + ':D' + last },
+      notes: [['배율', '=(목표/기준)×(1+로스%)', '예: 12→30개, 로스 4% → ×2.6'], ['D열', '=B열×배율', '변환 후 중량']]
+    };
+  };
+
+  /* --- 4) 레시피 변형 --- */
+  DEFS.recipe = function (art) {
+    var rows = $$('#rsRows .rsRow', art);
+    var total = 0;
+    rows.forEach(function (r) { total += val(r.querySelector('.rsG')); });
+    var out = outBlock(art);
+    var fac = parseFloat(String(out.big).replace(/[^0-9.\-]/g, '')) || 1;
+    var t = head('레시피 변형 계산기 — 배수·팬·기준재료', ['배율을 고치면 변환 후 중량이 수식으로 다시 계산됩니다.']);
+    t.add([]);
+    var rFac = t.add([S('변환 배율', 1), N(f2(fac), 5)]);
+    t.add([]);
+    var hr = t.add([S('재료명', 3), S('원본 (g)', 3), S('변환 후 (g)', 3)]);
+    var first = t.next();
+    rows.forEach(function (r) {
+      var rr = t.next();
+      t.add([S(txt(r.querySelector('.rsName'))), N(val(r.querySelector('.rsG')), 5), F('B' + rr + '*$B$' + rFac, val(r.querySelector('.rsG')) * fac, 5)]);
+    });
+    var last = t.n();
+    if (last < first) { t.add([S('(재료 없음)'), N(0, 5), N(0, 5)]); last = first; }
+    t.add([S('합계', 1), F('SUM(B' + first + ':B' + last + ')', total, 10), F('SUM(C' + first + ':C' + last + ')', total * fac, 10)]);
+    return {
+      main: { name: '레시피변형', cols: [26, 15, 15], rows: t.rows, freeze: 5, filter: 'A' + hr + ':C' + last },
+      notes: [['C열', '=B열×배율', '변환 후 중량'], ['배율', '원본 → 목표', '팬 크기·기준재료 모드는 화면 계산값을 그대로 넣었습니다']]
+    };
+  };
+
+  /* --- 5) 반죽배합 --- */
+  DEFS.dough = function (art) {
+    var data = $$('#bpRows .bpRow', art).map(function (r) {
+      return { kind: r.querySelector('.bpKind').value, name: txt(r.querySelector('.bpName')), g: val(r.querySelector('.bpG')) };
+    });
+    var flour = 0, total = 0;
+    data.forEach(function (d) { total += d.g; if (d.kind === 'main') flour += d.g; });
+    var t = head('반죽배합 계산기 — 베이커스% · 수분율 · 분할', ['주분말 합계가 100% 기준입니다.']);
+    t.add([]);
+    var hr = t.add([S('구분', 3), S('재료명', 3), S('중량 (g)', 3), S('베이커스%', 3)]);
+    var first = t.next();
+    data.forEach(function (d) {
+      var rr = t.next();
+      t.add([S(d.kind === 'main' ? '주분말' : '재료'), S(d.name), N(d.g, 5),
+        F('IF(SUMIF($A$' + first + ':$A$' + (first + data.length - 1) + ',"주분말",$C$' + first + ':$C$' + (first + data.length - 1) + ')>0,C' + rr + '/SUMIF($A$' + first + ':$A$' + (first + data.length - 1) + ',"주분말",$C$' + first + ':$C$' + (first + data.length - 1) + ')*100,0)', flour > 0 ? d.g / flour * 100 : 0, 6)]);
+    });
+    var last = t.n();
+    if (last < first) { t.add([S('재료'), S('(없음)'), N(0, 5), N(0, 6)]); last = first; }
+    t.add([S('합계', 1), S(''), F('SUM(C' + first + ':C' + last + ')', total, 10), S('')]);
+    t.add([]);
+    var rFlour = t.add([S('주분말 합계 (g)', 1), F('SUMIF($A$' + first + ':$A$' + last + ',"주분말",$C$' + first + ':$C$' + last + ')', flour, 9)]);
+    t.add([S('총 반죽 (g)', 1), F('SUM(C' + first + ':C' + last + ')', total, 9)]);
+    var nSplit = val($('#bpSplitN', art)), wSplit = val($('#bpSplitW', art)), target = val($('#bpTotal', art));
+    var rN = t.add([S('분할 개수', 1), N(nSplit, 9)]);
+    var rW = t.add([S('개당 중량 (g)', 1), N(wSplit, 9)]);
+    t.add([S('분할 총중량 (g)', 1), F('B' + rN + '*B' + rW, nSplit * wSplit, 9)]);
+    var rTarget = t.add([S('목표 총 반죽량 (g)', 1), N(target, 9)]);
+    t.add([S('목표 기준 계수', 1), F('IF(B' + rTarget + '>0,B' + rTarget + '/B' + (rFlour + 1) + ',1)', target > 0 && total > 0 ? target / total : 1, 5)]);
+    return {
+      main: { name: '반죽배합', cols: [14, 24, 14, 13], rows: t.rows, freeze: 4, filter: 'A' + hr + ':D' + last },
+      notes: [['D열', '=C÷주분말합계×100', '베이커스%'], ['주분말', 'SUMIF(구분="주분말")', '밀가루 합계가 100% 기준']]
+    };
+  };
+
+  /* --- 6) 비건 변환 --- */
+  DEFS.vegan = function (art) {
+    var t = head('비건 배합 변환 계산기 — 기본 배합 → 비건 대체', ['대체 계수는 화면에서 고른 방식의 결과를 역산해 넣었습니다.']);
+    t.add([]);
+    var hr = t.add([S('재료 분류', 3), S('기본 중량 (g)', 3), S('대체 방식', 3), S('대체 결과', 3), S('대체 계수', 3), S('변환 후 (g)', 3)]);
+    var first = t.next(), orig = 0, conv = 0;
+    $$('#vegRows .vRow', art).forEach(function (r) {
+      var cat = r.querySelector('.vCat');
+      var catTxt = cat && cat.options[cat.selectedIndex] ? cat.options[cat.selectedIndex].textContent : '';
+      var g = val(r.querySelector('.vG'));
+      var resEl = r.querySelector('.vRes');
+      var resTxt = resEl ? resEl.textContent.replace(/^\s*→\s*/, '').replace(/\s+/g, ' ').trim() : '';
+      var sumG = 0;
+      var nM = resTxt.match(/([\d,\.]+)\s*g/g);
+      if (nM) nM.forEach(function (x) { sumG += parseFloat(x.replace(/[^\d.]/g, '')) || 0; });
+      var coef = g > 0 ? sumG / g : 1;
+      orig += g; conv += sumG;
+      var rr = t.next();
+      t.add([S(catTxt), N(g, 5), S(resTxt.split(' ')[0] || '대체'), S(resTxt, 11), N(f2(coef), 5), F('B' + rr + '*E' + rr, sumG, 5)]);
+    });
+    var last = t.n();
+    if (last < first) { t.add([S('재료'), N(0, 5), S(''), S(''), N(1, 5), N(0, 5)]); last = first; }
+    t.add([S('합계', 1), F('SUM(B' + first + ':B' + last + ')', orig, 10), S(''), S(''), S(''), F('SUM(F' + first + ':F' + last + ')', conv, 10)]);
+    return {
+      main: { name: '비건변환', cols: [16, 14, 20, 34, 12, 13], rows: t.rows, freeze: 4, filter: 'A' + hr + ':F' + last },
+      notes: [['F열', '=B열×E열', '기본 중량 × 대체 계수 = 변환 후 중량'], ['합계', '원본 대비 증감', '원본 ' + won(orig) + 'g → 변환 ' + won(conv) + 'g']]
+    };
+  };
+
+  /* --- 7) 재료 대체 --- */
+  DEFS.sub = function (art) {
+    var from = $('#sbFrom', art), to = $('#sbTo', art), g = val($('#sbG', art));
+    var fromTxt = from && from.options[from.selectedIndex] ? from.options[from.selectedIndex].textContent : '';
+    var toTxt = to && to.options[to.selectedIndex] ? to.options[to.selectedIndex].textContent : '';
+    var out = outBlock(art);
+    var conv = 0;
+    out.items.forEach(function (x) {
+      var m = String(x[1]).match(/([\d,\.]+)\s*g/);
+      if (m && !conv) conv = parseFloat(m[1].replace(/,/g, ''));
+    });
+    var t = head('재료 대체 환산 계산기', ['같은 결과를 내는 대체재료 g수와 조절량입니다.']);
+    t.add([]);
+    t.add([S('원재료', 1), S(fromTxt)]);
+    t.add([S('대체재료', 1), S(toTxt)]);
+    var rG = t.add([S('원재료 중량 (g)', 1), N(g, 5)]);
+    var coef = g > 0 ? conv / g : 0;
+    var rC = t.add([S('환산 계수', 1), N(f2(coef), 5)]);
+    t.add([S('대체재료 필요량 (g)', 1), F('IF(B' + rG + '>0,B' + rG + '*B' + rC + ',0)', conv, 10)]);
+    t.add([]);
+    t.add([S('화면 계산 결과', 2)]);
+    out.items.forEach(function (x) { t.add([S(x[0]), S(x[1])]); });
+    return {
+      main: { name: '재료대체', cols: [26, 24, 28], rows: t.rows, freeze: 2 },
+      notes: [['필요량', '=원재료 g × 환산 계수', '화면 계산값을 계수로 넣었습니다']]
+    };
+  };
+
+  /* --- 8) 카페 음료 --- */
+  DEFS.cafe = function (art) {
+    var t = head('카페 음료 원가 계산기 — 1잔 기준', ['재료비·부자재비를 합쳐 잔당 원가와 원가율을 계산합니다.']);
+    t.add([]);
+    var hr = t.add([S('재료명', 3), S('사용량 (g·ml)', 3), S('단가 (원/g·ml)', 3), S('재료비 (원)', 3)]);
+    var first = t.next(), sum = 0;
+    $$('#cafeRows .kRow', art).forEach(function (r) {
+      var u = val(r.querySelector('.kUse')), c = val(r.querySelector('.kUnit'));
+      sum += u * c;
+      var rr = t.next();
+      t.add([S(txt(r.querySelector('.kName'))), N(u, 5), N(f2(c), 5), F('B' + rr + '*C' + rr, u * c, 4)]);
+    });
+    var last = t.n();
+    if (last < first) { t.add([S('(재료 없음)'), N(0, 5), N(0, 5), N(0, 4)]); last = first; }
+    var rSum = t.add([S('재료비 합계', 1), S(''), S(''), F('SUM(D' + first + ':D' + last + ')', sum, 10)]);
+    t.add([]);
+    var cup = val($('#cafeCup', art)), lid = val($('#cafeLid', art)), holder = val($('#cafeHolder', art)), straw = val($('#cafeStraw', art)), ice = val($('#cafeIce', art)), sell = val($('#cafePrice', art));
+    var rCup = t.add([S('컵 (원/잔)', 1), N(cup, 9)]);
+    var rLid = t.add([S('리드 (원/잔)', 1), N(lid, 9)]);
+    var rHd = t.add([S('홀더 (원/잔)', 1), N(holder, 9)]);
+    var rSt = t.add([S('빨대 (원/잔)', 1), N(straw, 9)]);
+    var rIce = t.add([S('얼음 (원/잔)', 1), N(ice, 9)]);
+    var rPack = t.add([S('부자재 합계', 1), F('SUM(B' + rCup + ':B' + rIce + ')', cup + lid + holder + straw + ice, 8)]);
+    var tot = sum + cup + lid + holder + straw + ice;
+    var rTot = t.add([S('잔당 총 원가', 1), F('D' + rSum + '+B' + rPack, tot, 10)]);
+    var rSell = t.add([S('판매가 (원)', 1), N(sell, 9)]);
+    t.add([S('원가율 (%)', 1), F('IF(B' + rSell + '>0,B' + rTot + '/B' + rSell + '*100,0)', sell > 0 ? tot / sell * 100 : 0, 6)]);
+    t.add([S('잔당 마진 (원)', 1), F('B' + rSell + '-B' + rTot, sell - tot, 8)]);
+    return {
+      main: { name: '카페음료', cols: [26, 16, 16, 15], rows: t.rows, freeze: 4, filter: 'A' + hr + ':D' + last },
+      notes: [['D열', '=B열×C열', '사용량 × 단가'], ['총원가', '=재료비+부자재', '컵·리드·홀더·빨대·얼음']]
+    };
+  };
+
+  /* --- 9) R&D --- */
+  DEFS.rnd = function (art) {
+    var rows = $$('#rdRows .rdItem', art);
+    var base = val($('#rdBase', art));
+    var t = head('신메뉴 R&D 개발 계산기 — g ↔ 베이커스%', ['기준 재료 합계가 100% 기준입니다.']);
+    t.add([]);
+    var rBase = t.add([S('기준 재료 합계 (g)', 1), N(base, 9)]);
+    var rTotalG = t.add([S('목표 총 배합 중량 (g)', 1), N(val($('#rdTotal', art)), 9)]);
+    var rCount = t.add([S('목표 개수', 1), N(val($('#rdCount', art)), 9)]);
+    var rPiece = t.add([S('개당 중량 (g)', 1), N(val($('#rdPiece', art)), 9)]);
+    t.add([]);
+    var hr = t.add([S('재료명', 3), S('베이커스%', 3), S('g', 3), S('권장 범위', 3)]);
+    var first = t.next(), total = 0;
+    rows.forEach(function (it) {
+      var pct = val(it.querySelector('.rdPctIn'));
+      var g = val(it.querySelector('.rdGIn'));
+      total += g;
+      var rr = t.next();
+      t.add([S(txt(it.querySelector('.rdName'))), N(f1(pct), 5),
+        F('IF($B$' + rBase + '>0,B' + rr + '*$B$' + rBase + '/100,0)', g, 5),
+        S(it.querySelector('i') ? it.querySelector('i').textContent : '', 7)]);
+    });
+    var last = t.n();
+    if (last < first) { t.add([S('(재료 없음)'), N(0, 5), N(0, 5), S('')]); last = first; }
+    t.add([S('합계', 1), S(''), F('SUM(C' + first + ':C' + last + ')', total, 10), S('')]);
+    return {
+      main: { name: 'R&D', cols: [26, 14, 14, 24], rows: t.rows, freeze: 8, filter: 'A' + hr + ':D' + last },
+      notes: [['C열', '=B열×기준재료합계/100', '베이커스% → g'], ['기준', '기준 재료 합계 = 100%', 'B' + rBase]]
+    };
+  };
+
+  /* --- 10) 물온도(DDP) --- */
+  DEFS.ddp = function (art) {
+    var usePre = $('#cUsePre', art) && $('#cUsePre', art).checked;
+    var ddt = val($('#cDdt', art)), room = val($('#cRoom', art)), flour = val($('#cFlour', art)), fric = val($('#cFric', art));
+    var tap = val($('#cTap', art)), water = val($('#cWater', art)), pre = val($('#cPre', art));
+    var n = usePre ? 4 : 3;
+    var sum = room + flour + fric + (usePre ? pre : 0);
+    var tw = ddt * n - sum;
+    var t = head('반죽 물 온도 계산기 (DDP)', ['물온도 = 희망 반죽온도 × 인자 − (실온 + 밀가루 + [르방] + 마찰계수)']);
+    t.add([]);
+    var rDdt = t.add([S('희망 반죽온도 (°C)', 1), N(ddt, 5)]);
+    var rRoom = t.add([S('실온 (°C)', 1), N(room, 5)]);
+    var rFlour = t.add([S('밀가루 온도 (°C)', 1), N(flour, 5)]);
+    var rFric = t.add([S('마찰계수 (°C)', 1), N(fric, 5)]);
+    var rPre = t.add([S('르방·스펀지 온도 (°C)', 1), N(pre, 5)]);
+    var rUse = t.add([S('르방 사용 (1=사용)', 1), N(usePre ? 1 : 0, 9)]);
+    var rN = t.add([S('인자 (3 또는 4)', 1), F('IF(B' + rUse + '=1,4,3)', n, 9)]);
+    var rSum = t.add([S('빼는 온도 합계 (°C)', 1), F('B' + rRoom + '+B' + rFlour + '+B' + rFric + '+IF(B' + rUse + '=1,B' + rPre + ',0)', sum, 5)]);
+    var rTw = t.add([S('필요한 물 온도 (°C)', 1), F('B' + rDdt + '*B' + rN + '-B' + rSum, tw, 10)]);
+    t.add([]);
+    var rTap = t.add([S('수돗물 온도 (°C)', 1), N(tap, 5)]);
+    var rWater = t.add([S('총 물량 (g)', 1), N(water, 5)]);
+    var ice = tw < 0 || tap <= 0 ? 0 : water * (tap - tw) / (80 + tap);
+    if (ice < 0) ice = 0;
+    if (ice > water) ice = water;
+    var rIce = t.add([S('얼음 (g)', 1), F('IF(AND(B' + rTw + '<=B' + rTap + ',B' + rTap + '>0),MIN(B' + rWater + ',MAX(0,B' + rWater + '*(B' + rTap + '-B' + rTw + ')/(80+B' + rTap + '))),0)', ice, 9)]);
+    t.add([S('사용할 물 (g)', 1), F('B' + rWater + '-B' + rIce, water - ice, 9)]);
+    return {
+      main: { name: '물온도', cols: [30, 16], rows: t.rows, freeze: 2 },
+      notes: [['필요 물온도', '=희망×인자−(실온+밀가루+마찰+[르방])', '인자: 르방 없으면 3, 있으면 4'], ['얼음', '=물량×(수돗물−필요물온도)/(80+수돗물)', '80 = 얼음 잠열 환산값']]
+    };
+  };
+
+  /* --- 11) 오븐 환산 --- */
+  DEFS.oven = function (art) {
+    var seg = $('#ovSeg .on', art);
+    var toFan = seg ? seg.getAttribute('data-dir') === 'toFan' : true;
+    var T = val($('#ovTemp', art)), M = val($('#ovMin', art));
+    var t = head('오븐 온도 환산 — 일반 ↔ 컨벡션', ['컨벡션은 같은 온도에서 더 세게 익습니다.']);
+    t.add([]);
+    t.add([S('방향', 1), S(toFan ? '일반 → 컨벡션' : '컨벡션 → 일반')]);
+    var rT = t.add([S('기준 온도 (°C)', 1), N(T, 9)]);
+    var rM = t.add([S('기준 시간 (분)', 1), N(M, 9)]);
+    var rOut = t.add([S('환산 온도 (°C)', 1), F('B' + rT + (toFan ? '-20' : '+20'), T + (toFan ? -20 : 20), 10)]);
+    t.add([S('환산 시간 (분)', 1), F('ROUND(B' + rM + '*' + (toFan ? '0.9' : '1.1') + ',0)', toFan ? M * 0.9 : M * 1.1, 9)]);
+    t.add([S('화씨 (°F)', 1), F('ROUND(B' + rOut + '*9/5+32,0)', (T + (toFan ? -20 : 20)) * 9 / 5 + 32, 9)]);
+    return {
+      main: { name: '오븐환산', cols: [24, 18], rows: t.rows, freeze: 2 },
+      notes: [['온도', '=기준 ∓ 20°C', '일반→컨벡션 −20, 컨벡션→일반 +20'], ['시간', '=기준×0.9 (또는 ×1.1)', '오븐마다 편차가 큽니다']]
+    };
+  };
+
+  /* --- 기타: 새 계산기가 생겨도 기본 표로 내보낸다 --- */
+  DEFS.generic = function (art) {
+    var h3 = art ? art.querySelector('h3') : null;
+    var t = head(h3 ? h3.textContent.replace(/\s+/g, ' ').trim() : '계산기', ['화면에 입력한 값과 계산 결과입니다.']);
+    t.add([]);
+    var hr = t.add([S('구분', 3), S('항목', 3), S('값', 3)]);
+    $$('.field', art).forEach(function (fd) {
+      var inp = fd.querySelector('input, select');
+      var lab = fd.querySelector('label');
+      if (!inp) return;
+      t.add([S('입력'), S(lab ? lab.textContent.trim() : labelOf(inp)), S(inp.value)]);
+    });
+    var out = outBlock(art);
+    if (out.big) t.add([S('결과'), S(out.unit || '값'), S(out.big)]);
+    out.items.forEach(function (x) { t.add([S('결과'), S(x[0]), S(x[1])]); });
+    return {
+      main: { name: '계산표', cols: [10, 32, 24], rows: t.rows, filter: 'A' + hr + ':C' + t.n() },
+      notes: []
+    };
+  };
+
+  /* ============================ 4. 공통 시트 ============================ */
+  function summarySheet(title, def, art) {
+    var t = new TB();
+    t.add([S('제과제빵 이론 백과 · 계산기 엑셀', 7)]);
+    t.add([S('계산기', 1), S(title.replace(/\s+/g, ' ').trim())]);
+    t.add([S('파트', 1), S(def.main.name)]);
+    t.add([S('내보낸 시각', 1), S(new Date().toLocaleString('ko-KR'))]);
+    t.add([S('시트 구성', 1), S('요약 · ' + def.main.name + ' · 입력값 · 수식·메모')]);
+    t.add([]);
+    /* 화면에 보이는 계산 결과를 그대로 옮겨 적는다 (파일을 열자마자 같은 값이 보이게) */
+    var out = art ? outBlock(art) : null;
+    if (out && (out.big || out.items.length)) {
+      t.add([S('화면 계산 결과', 2)]);
+      if (out.big) t.add([S(out.unit || '값', 1), S(out.big)]);
+      out.items.forEach(function (x) { t.add([S(x[0]), S(x[1])]); });
+      t.add([]);
+    }
+    t.add([S('※ ' + def.main.name + ' 시트에서 중량·단가·수량을 고치면 합계·개당 원가가 수식으로 다시 계산됩니다.', 7)]);
+    t.add([S('※ 모든 글자가 일반 텍스트 셀이라 Ctrl+F 로 재료명·항목명을 바로 찾을 수 있습니다.', 7)]);
+    return { name: '요약', cols: [18, 70], rows: t.rows };
+  }
+
+  function inputSheet(art) {
+    var t = head('화면에 입력된 값', ['지금 화면 상태 그대로입니다.']);
+    t.add([]);
+    t.add([S('항목', 3), S('값', 3)]);
+    var seen = {};
+    $$('.field', art).forEach(function (fd) {
+      var inp = fd.querySelector('input, select');
+      if (!inp) return;
+      var lab = fd.querySelector('label');
+      var k = (lab ? lab.textContent : '') + '|' + inp.id;
+      if (seen[k]) return;
+      seen[k] = 1;
+      var v = inp.type === 'checkbox' ? (inp.checked ? '예' : '아니오')
+        : (inp.tagName === 'SELECT' ? (inp.options[inp.selectedIndex] ? inp.options[inp.selectedIndex].textContent : '') : inp.value);
+      t.add([S(lab ? lab.textContent.replace(/\s+/g, ' ').trim() : labelOf(inp)), S(v)]);
+    });
+    $$('.cRow, .kRow, .bpRow, .rsRow, .lsRow, .vRow, .rdItem', art).forEach(function (row) {
+      var nm = row.querySelector('input[type="text"]');
+      if (!nm || !nm.value) return;
+      var parts = [];
+      $$('input[type="number"]', row).forEach(function (n) { if (n.value) parts.push(labelOf(n) + ' ' + n.value); });
+      t.add([S('재료 행'), S(nm.value + (parts.length ? ' · ' + parts.join(' · ') : ''))]);
+    });
+    return { name: '입력값', cols: [28, 60], rows: t.rows };
+  }
+
+  function formulaSheet(notes) {
+    var t = head('수식·메모', ['엑셀 파일에 들어간 수식과 계산 기준입니다.']);
+    t.add([]);
+    t.add([S('셀', 3), S('수식', 3), S('설명', 3)]);
+    (notes || []).forEach(function (n) { if (n && n[0]) t.add([S(n[0]), S(n[1]), S(n[2])]); });
+    t.add([]);
+    t.add([S('계산 기준', 7)]);
+    t.add([S('· 단가는 전재료 평균가(판매처 정상가 평균) 기준입니다.', 7)]);
+    t.add([S('· 로스·포장·수수료는 화면에서 입력한 값을 그대로 썼습니다.', 7)]);
+    t.add([S('· 자체 제작 반제품처럼 단가가 없는 재료는 0원으로 잡혀 실제보다 낮게 나옵니다.', 7)]);
+    return { name: '수식·메모', cols: [18, 48, 52], rows: t.rows };
+  }
+
+  /* ============================ 5. 화면 연결 ============================ */
+  function articleOf(key) { return document.getElementById('calc-' + key); }
+  function titleOf(art, key) {
+    var h3 = art ? art.querySelector('h3') : null;
+    return h3 ? h3.textContent.replace(/\s+/g, ' ').trim() : key;
+  }
+  function exportPart(key) {
+    var art = articleOf(key);
+    if (!art) { toast('계산기를 찾지 못했습니다.'); return; }
+    var def = (DEFS[key] || DEFS.generic)(art);
+    var sheets = [summarySheet(titleOf(art, key), def, art), def.main, inputSheet(art), formulaSheet(def.notes)];
+    save('계산기_' + def.main.name, sheets, '[' + def.main.name + '] 엑셀 파일을 내려받았습니다 — 수식으로 바로 다시 계산됩니다.');
+  }
+  function exportAll() {
+    var parts = listParts(), sheets = [], t = new TB();
+    t.add([S('제과제빵 이론 백과 · 계산기 전체', 2)]);
+    t.add([S('내보낸 시각', 1), S(new Date().toLocaleString('ko-KR'))]);
+    t.add([S('파트 수', 1), S(String(parts.length))]);
+    t.add([]);
+    t.add([S('파트', 3), S('시트', 3), S('핵심 결과', 3)]);
+    parts.forEach(function (p) {
+      var def;
+      try { def = (DEFS[p.key] || DEFS.generic)(p.art); } catch (e) { return; }
+      var out = outBlock(p.art);
+      t.add([S(p.title), S(def.main.name), S((out.big || '') + (out.unit ? ' ' + out.unit : ''))]);
+      sheets.push(def.main);
+    });
+    sheets.unshift({ name: '요약', cols: [16, 44, 44], rows: t.rows });
+    save('계산기_전체', sheets, '계산기 ' + parts.length + '개 파트를 시트별로 담았습니다.');
+  }
+  function listParts() {
+    var out = [];
+    $$('#calcPanel article[data-calcview]').forEach(function (art) {
+      var key = art.getAttribute('data-calcview');
+      out.push({ key: key, art: art, title: titleOf(art, key) });
+    });
+    return out;
+  }
+
+  function injectStyle() {
+    if (document.getElementById('xlStyle')) return;
+    var st = document.createElement('style');
+    st.id = 'xlStyle';
+    st.textContent = '.xlBtn{display:inline-flex;align-items:center;gap:5px;margin:8px 0 2px;padding:7px 11px;' +
+      'border:1px solid #d8c4a8;background:#fdf7ee;color:#7a4a24;border-radius:9px;font-size:11.5px;font-weight:750;' +
+      'line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}' +
+      '.xlBtn:active{transform:scale(.98)}' +
+      'html[data-theme="dark"] .xlBtn{background:#2a211a;border-color:#4a3826;color:#f0d9bf}' +
+      '#xlAll{margin-left:auto}';
+    document.head.appendChild(st);
+  }
+  function attachButtons() {
+    injectStyle();
+    $$('#calcPanel article[data-calcview]').forEach(function (art) {
+      if (art.querySelector('.xlBtn')) return;
+      var h3 = art.querySelector('h3');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'xlBtn';
+      btn.setAttribute('data-xl', art.getAttribute('data-calcview'));
+      btn.innerHTML = '📥 엑셀 저장 (.xlsx)';
+      btn.setAttribute('aria-label', '이 계산기를 엑셀 파일로 저장');
+      if (h3 && h3.parentNode) h3.parentNode.insertBefore(btn, h3.nextSibling);
+      else art.insertBefore(btn, art.firstChild);
+    });
+    var parts = document.getElementById('calcParts');
+    if (parts && !document.getElementById('xlAll')) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.id = 'xlAll'; b.className = 'xlBtn';
+      b.innerHTML = '📥 전체 엑셀';
+      b.setAttribute('aria-label', '계산기 전체를 엑셀 파일로 저장');
+      parts.appendChild(b);
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#xlAll')) { ev.preventDefault(); exportAll(); return; }
+    var b = t.closest('[data-xl]');
+    if (!b) return;
+    ev.preventDefault();
+    exportPart(b.getAttribute('data-xl'));
+  });
+
+  window.XL = {
+    build: build, save: save, cellRef: cellRef, colRef: colRef,
+    S: S, N: N, F: F, TB: TB, won: won, today: today, head: head, outBlock: outBlock,
+    val: val, txt: txt, $$: $$, $: $,
+    exportPart: exportPart, exportAll: exportAll, attachButtons: attachButtons, listParts: listParts
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attachButtons);
+  else attachButtons();
+  window.addEventListener('load', attachButtons);
+  setTimeout(attachButtons, 800);
+})();
 </script>
 </body>
 </html>
