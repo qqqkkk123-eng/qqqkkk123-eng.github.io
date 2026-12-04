@@ -1134,8 +1134,16 @@ img.rowImg{width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px 
 .edPart{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px}
 .edPartHead{display:grid;grid-template-columns:1fr 1fr 26px;gap:5px;margin-bottom:6px}
 .edPartHead input,.edRow input{height:32px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);padding:0 7px;font-size:12.5px;font-weight:600;min-width:0;width:100%}
-.edRow{display:grid;grid-template-columns:minmax(0,1.2fr) 64px minmax(0,1fr) 26px;gap:4px;margin-bottom:4px}
-.edRow .cDel{width:26px;height:32px}
+.edRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.95fr) 56px 24px;gap:4px 4px;margin-bottom:6px;align-items:start}
+.edRow .edIng{grid-area:1/1/2/2}
+.edRow .edNote{grid-area:1/2/2/3}
+.edRow .edG{grid-area:1/3/2/4}
+.edRow .edDelRow{grid-area:1/4/2/5}
+.edRow .edBrand{grid-area:2/1/3/3;border-style:dashed;border-color:var(--accent);color:var(--accent);font-weight:700}
+.edRow .cDel{width:24px;height:32px}
+@media (max-width:420px){.edRow{grid-template-columns:minmax(0,1fr) minmax(0,0.9fr) 52px 24px}}
+/* 레시피 배합표의 브랜드 배지 */
+.rBrand{display:inline-block;margin-left:4px;padding:1px 5px;border:1px solid var(--accent);border-radius:6px;color:var(--accent);font-size:10px;font-weight:700;font-style:normal;vertical-align:1px;white-space:nowrap}
 .edAddRow{width:100%;border:1px dashed var(--line);background:transparent;color:var(--accent);border-radius:8px;padding:5px;font-size:11px;font-weight:700}
 .edSteps{display:grid;gap:6px;margin:4px 0 10px}
 .edSteps label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:var(--muted)}
@@ -7244,7 +7252,7 @@ function recipeBody(r) {
     part.rows.forEach(function (row) {
       var pct = baseSum > 0 ? row[1] / baseSum * 100 : 0;
       partTotal += Number(row[1]) || 0;
-      h += '<tr><td>' + recipeEsc(row[0]) + '</td><td>' + (typeof row[1] === 'string' ? recipeEsc(row[1]) : row[1] + ' g') + '</td><td>' +
+      h += '<tr><td>' + recipeEsc(row[0]) + (row[3] ? '<em class="rBrand">' + recipeEsc(String(row[3])) + '</em>' : '') + '</td><td>' + (typeof row[1] === 'string' ? recipeEsc(row[1]) : row[1] + ' g') + '</td><td>' +
         (pct ? pct.toFixed(1) + '%' : '—') + '</td><td>' + recipeEsc(row[2] || '') + '</td></tr>';
     });
     h += '<tr class="tot"><td>파트 합계</td><td>' + partTotal + ' g</td><td>—</td><td></td></tr></table>';
@@ -15268,13 +15276,49 @@ DB.push({
     };
   }
 
-  function editorPartHTML(part, pi) {
-    var rows = (part.rows || []).map(function (row) {
-      return '<div class="edRow"><input class="edIng" type="text" value="' + esc(row[0] || '') + '" placeholder="재료">' +
-        '<input class="edG" type="number" inputmode="decimal" min="0" step="0.1" value="' + (row[1] != null ? row[1] : '') + '" placeholder="g">' +
-        '<input class="edNote" type="text" value="' + esc(row[2] || '') + '" placeholder="비고">' +
-        '<button type="button" class="cDel edDelRow" aria-label="재료 삭제">✕</button></div>';
+  /* 재료 한 줄 HTML — [재료명, g, 비고, 브랜드(선택)]
+     브랜드는 전재료에서 같은 품목군의 브랜드를 골라 넣거나 직접 적는다(원가 패널 단가가 그 브랜드로 잡힌다). */
+  function editorRowHTML(row) {
+    row = row || [];
+    return '<div class="edRow"><input class="edIng" type="text" value="' + esc(row[0] || '') + '" placeholder="재료">' +
+      '<input class="edNote" type="text" value="' + esc(row[2] || '') + '" placeholder="비고">' +
+      '<input class="edG" type="number" inputmode="decimal" min="0" step="0.1" value="' + (row[1] != null ? row[1] : '') + '" placeholder="g">' +
+      '<button type="button" class="cDel edDelRow" aria-label="재료 삭제">✕</button>' +
+      '<input class="edBrand" type="text" list="edBrandList" autocomplete="off" spellcheck="false" value="' + esc(row[3] || '') + '" placeholder="브랜드 (비우면 자동)" aria-label="브랜드 — 전재료에서 선택하거나 직접 입력">' +
+      '</div>';
+  }
+  /* 그 재료와 같은 품목군의 전재료 브랜드 목록(전재료·원가 라이브러리가 있을 때만) */
+  function brandOptions(name) {
+    var out = [];
+    if (typeof MAT === 'undefined' || !MAT || !MAT.length) return out;
+    var CL = window.CostLinks;
+    if (!CL || !CL.familyOf) return out;
+    var fam = CL.familyOf(name);
+    var base = '';
+    if (CL.baseName) { try { base = CL.baseName(name); } catch (e) { base = ''; } }
+    MAT.forEach(function (m) {
+      if (!m || !m.n) return;
+      if (m.v === '자체' || /자체\s*제작/.test(m.n)) return;
+      var same = fam ? CL.familyOf(m.n) === fam : false;
+      if (!same && base && base.length > 1) same = String(m.n).indexOf(base) >= 0 || base.indexOf(String(m.n)) >= 0;
+      if (!same) return;
+      var label = CL.brandShort ? CL.brandShort(m) : String(m.b || '');
+      var u = CL.unitAvg ? CL.unitAvg(m) : 0;
+      out.push({ v: label || m.n,
+        l: (label || m.n) + ' · ' + (m.sl || '') + (u > 0 ? ' · ' + (Math.round(u * 100) / 100) + '원/g' : ' · 시세 미확인') });
+    });
+    return out;
+  }
+  function fillBrandList(name) {
+    var dl = $('#edBrandList');
+    if (!dl) return;
+    dl.innerHTML = brandOptions(name).map(function (o) {
+      return '<option value="' + esc(o.v) + '">' + esc(o.l) + '</option>';
     }).join('');
+  }
+
+  function editorPartHTML(part, pi) {
+    var rows = (part.rows || []).map(editorRowHTML).join('');
     return '<div class="edPart" data-pi="' + pi + '">' +
       '<div class="edPartHead"><input class="edPartName" type="text" value="' + esc(part.p || '') + '" placeholder="파트 이름(예: 반죽)">' +
       '<input class="edPartBase" type="text" value="' + esc((part.base || []).join(', ')) + '" placeholder="기준 재료(쉼표)">' +
@@ -15293,7 +15337,8 @@ DB.push({
       '<div class="field"><label>생산 단위</label><input id="edUnit" type="text" value="' + esc(d.unit || '') + '"></div>' +
       '<div class="field"><label>생산 수량</label><input id="edBatch" type="number" min="1" step="1" value="' + (d.batch || 1) + '"></div>' +
       '<div class="field"><label>메모</label><input id="edNote" type="text" value="' + esc(d.note || '') + '"></div>' +
-      '</div><h4>재료 · 파트</h4><div id="edParts">' +
+      '</div><h4>재료 · 파트 <span class="wUnit">브랜드까지 적으면 원가 단가가 그 브랜드로 잡힙니다</span></h4>' +
+      '<datalist id="edBrandList"></datalist><div id="edParts">' +
       (d.parts || []).map(editorPartHTML).join('') + '</div>' +
       '<button type="button" class="addBtn" id="edAddPart">＋ 파트 추가</button>' +
       '<h4>만드는 방법</h4><div class="edSteps">' +
@@ -15334,8 +15379,12 @@ DB.push({
         base: p.querySelector('.edPartBase').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
         note: '',
         rows: $$('.edRow', p).map(function (r) {
-          return [r.querySelector('.edIng').value.trim(), parseFloat(r.querySelector('.edG').value) || 0,
+          var row = [r.querySelector('.edIng').value.trim(), parseFloat(r.querySelector('.edG').value) || 0,
             r.querySelector('.edNote').value.trim()];
+          var bEl = r.querySelector('.edBrand');
+          var br = bEl ? bEl.value.trim() : '';
+          if (br) row[3] = br;   /* 브랜드(선택) — 원가 패널이 이 브랜드 단가를 먼저 찾는다 */
+          return row;
         }).filter(function (row) { return row[0]; })
       };
     });
@@ -15416,14 +15465,23 @@ DB.push({
       var addRow = ev.target.closest('.edAddRow');
       if (addRow) {
         var rows = addRow.previousElementSibling;
-        rows.insertAdjacentHTML('beforeend', '<div class="edRow"><input class="edIng" type="text" placeholder="재료">' +
-          '<input class="edG" type="number" min="0" step="0.1" placeholder="g">' +
-          '<input class="edNote" type="text" placeholder="비고">' +
-          '<button type="button" class="cDel edDelRow" aria-label="재료 삭제">✕</button></div>');
+        rows.insertAdjacentHTML('beforeend', editorRowHTML(['', '', '']));
         return;
       }
       var delRow = ev.target.closest('.edDelRow');
       if (delRow) delRow.closest('.edRow').remove();
+    });
+    /* 브랜드 칸에 포커스하면 그 재료의 품목군 브랜드를 채운다 */
+    partsBox.addEventListener('focusin', function (ev) {
+      var bEl = ev.target.closest('.edBrand');
+      if (!bEl) return;
+      var row = bEl.closest('.edRow');
+      fillBrandList((row && row.querySelector('.edIng')) ? row.querySelector('.edIng').value.trim() : '');
+    });
+    partsBox.addEventListener('input', function (ev) {
+      if (!ev.target.closest('.edIng')) return;
+      var row = ev.target.closest('.edRow');
+      if (row && document.activeElement === row.querySelector('.edBrand')) fillBrandList(ev.target.value.trim());
     });
     $('#edAddPart').addEventListener('click', function () {
       var n = $$('#edParts .edPart').length;
