@@ -15039,12 +15039,27 @@ DB.push({
      ========================================================= */
   var costRowsEl = $('#costRows');
 
+  /* 입력한 이름 → 전재료. 정확한 이름이 없으면(예: '아몬드가루' → 브랜드별로 나뉜 품목)
+     이름이 그 검색어로 시작하는 품목을 골라 준다. 그래야 바로 아래 브랜드 선택이 뜬다. */
+  function resolveTyped(q) {
+    var s = String(q || '').trim();
+    if (!s) return null;
+    if (MATMAP[s]) return MATMAP[s];
+    var CL = window.CostLinks;
+    if (!CL || !CL.best) return null;
+    var m = CL.best(s);
+    if (!m || !m.n) return null;
+    var nn = String(m.n).toLowerCase().replace(/[\s\.\,\-_\/\(\)\[\]·'"~!?]/g, '');
+    var nq = s.toLowerCase().replace(/[\s\.\,\-_\/\(\)\[\]·'"~!?]/g, '');
+    return (nn.indexOf(nq) === 0) ? m : null;
+  }
+
   function costRowHTML(d) {
     return '<div class="cRow"><div class="cTop">' +
       '<input class="cName" type="text" autocomplete="off" spellcheck="false" ' +
       'placeholder="재료명 · 브랜드 검색 (예: 무염버터, 앵커)" aria-label="재료명" value="' + esc(d.name || '') + '">' +
       '<button type="button" class="cDel" aria-label="행 삭제">✕</button></div>' +
-      '<div class="cSug" hidden></div><div class="cMeta"></div>' +
+      '<div class="cSug" hidden></div><div class="cBrand"></div><div class="cMeta"></div>' +
       '<div class="cPxs"></div>' +
       '<div class="cGrid">' +
       '<div class="field"><label>사용량 (g)</label><input class="cUse" type="number" inputmode="decimal" min="0" step="1" value="' + (d.use != null ? d.use : '') + '"></div>' +
@@ -15056,7 +15071,8 @@ DB.push({
 
   function applyMatToRow(row, name, keepNumbers) {
     var CL = window.CostLinks;
-    var m = MATMAP[name];
+    var m = MATMAP[name] || (CL && CL.best ? CL.best(name) : null);
+    if (m) name = m.n;
     var meta = row.querySelector('.cMeta');
     var px = row.querySelector('.cPxs');
     var lk = row.querySelector('.cLinks');
@@ -15079,13 +15095,14 @@ DB.push({
     }
     row.setAttribute('data-mat', name);
     meta.textContent = matMetaText(m);
+    var brandBox = row.querySelector('.cBrand');
+    if (brandBox && CL) brandBox.innerHTML = CL.brandSelectHTML(m, name);
     if (px && CL) px.innerHTML = CL.pairHTML(m, PRICE_MODE);
     if (lk && CL) lk.innerHTML = CL.linksHTML(m, name);
     return true;
   }
 
-  function showCostSug(row, q) {
-    var box = row.querySelector('.cSug');
+  function showCostSug(row, q) {    var box = row.querySelector('.cSug');
     var CL = window.CostLinks;
     if (!String(q).trim()) { box.hidden = true; box.innerHTML = ''; return; }
     if (CL && CL.sugHTML) {
@@ -15203,7 +15220,7 @@ DB.push({
     if (!row) return;
     if (ev.target.classList.contains('cName')) {
       var q = ev.target.value;
-      var matched = MATMAP[q.trim()];
+      var matched = resolveTyped(q);
       if (matched) {
         applyMatToRow(row, matched.n);
         /* 같은 품목 다른 브랜드가 있으면 브랜드 칩을 계속 보여 준다 */
@@ -15217,6 +15234,8 @@ DB.push({
           row.querySelector('.cMeta').textContent = '';
           row.setAttribute('data-mat', '');
           row.removeAttribute('data-manual');
+          var bd0 = row.querySelector('.cBrand');
+          if (bd0) bd0.innerHTML = '';
         }
         var px0 = row.querySelector('.cPxs');
         if (px0) px0.innerHTML = '';
@@ -15249,6 +15268,13 @@ DB.push({
     var name = sg.getAttribute('data-mat');
     row.querySelector('.cName').value = name;
     applyMatToRow(row, name);
+    showCostSug(row, '');
+    costCompute();
+  });
+  /* 행 브랜드 선택 → 그 브랜드 규격·단가로 바로 재계산 */
+  if (window.CostLinks) window.CostLinks.bindBrandSelects(costRowsEl, function (m, row) {
+    row.querySelector('.cName').value = m.n;
+    applyMatToRow(row, m.n);
     showCostSug(row, '');
     costCompute();
   });
@@ -15738,7 +15764,7 @@ DB.push({
       '<div class="cTop"><input class="cName kName" type="text" autocomplete="off" spellcheck="false" ' +
       'placeholder="재료명 검색 (예: 원두, 우유, 시럽)" aria-label="음료 재료명" value="' + esc(d.name || '') + '">' +
       '<button type="button" class="cDel" aria-label="행 삭제">✕</button></div>' +
-      '<div class="cSug kSug" hidden></div><div class="cMeta kMeta"></div>' +
+      '<div class="cSug kSug" hidden></div><div class="cBrand kBrand"></div><div class="cMeta kMeta"></div>' +
       '<div class="cPxs"></div>' +
       '<div class="cGrid">' +
       '<div class="field"><label>사용량 (g·ml)</label><input class="kUse" type="number" inputmode="decimal" min="0" step="1" value="' + (d.use != null ? d.use : '') + '"></div>' +
@@ -15747,7 +15773,8 @@ DB.push({
   }
 
   function applyCafeMat(row, name) {
-    var m = MATMAP[name];
+    var m = MATMAP[name] || (window.CostLinks && window.CostLinks.best ? window.CostLinks.best(name) : null);
+    if (m) name = m.n;
     var meta = row.querySelector('.kMeta');
     var px = row.querySelector('.cPxs');
     var lk = row.querySelector('.cLinks');
@@ -15763,6 +15790,8 @@ DB.push({
     if (u) row.querySelector('.kUnit').value = Math.round(u * 100) / 100;
     row.setAttribute('data-mat', name);
     meta.textContent = u ? matMetaText(m) : (m.b + ' · ' + m.sl + ' · 시세 미확인 — 단가 직접 입력');
+    var brandBox2 = row.querySelector('.kBrand');
+    if (brandBox2 && CL) brandBox2.innerHTML = CL.brandSelectHTML(m, name);
     if (px && CL) px.innerHTML = CL.pairHTML(m, PRICE_MODE);
     if (lk && CL) lk.innerHTML = CL.linksHTML(m, name);
     return true;
@@ -15896,7 +15925,7 @@ DB.push({
     }
     if (ev.target.classList.contains('kName')) {
       var q = ev.target.value;
-      var m = MATMAP[q.trim()];
+      var m = resolveTyped(q);
       if (m) {
         applyCafeMat(row, m.n);
         var moreC = (window.CostLinks && window.CostLinks.search(q, 10).length > 1);
@@ -15906,6 +15935,8 @@ DB.push({
           row.querySelector('.kUnit').value = '';
           row.querySelector('.kMeta').textContent = '';
           row.setAttribute('data-mat', '');
+          var bd1 = row.querySelector('.kBrand');
+          if (bd1) bd1.innerHTML = '';
         }
         var px0 = row.querySelector('.cPxs');
         if (px0) px0.innerHTML = '';
@@ -15928,12 +15959,18 @@ DB.push({
     showCafeSug(row, '');
     cafeCompute();
   });
+  if (window.CostLinks) window.CostLinks.bindBrandSelects(cafeRowsEl, function (m, row) {
+    row.querySelector('.kName').value = m.n;
+    applyCafeMat(row, m.n);
+    showCafeSug(row, '');
+    cafeCompute();
+  });
   cafeRowsEl.addEventListener('focusout', function (ev) {
     var row = ev.target.closest('.kRow');
     if (!row) return;
     setTimeout(function () {
       if (!row.contains(document.activeElement)) row.querySelector('.kSug').hidden = true;
-    }, 180);
+    }, 350);
   });
   $('#cafeAdd').addEventListener('click', function () {
     cafeRowsEl.insertAdjacentHTML('beforeend', cafeRowHTML({ name: '', use: '' }));
