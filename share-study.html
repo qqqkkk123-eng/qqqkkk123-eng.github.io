@@ -12619,9 +12619,10 @@ DB.push({
       '<td class="xcNum">' + won0(x.tc) + '원</td><td class="xcNum">—</td></tr></table></div>';
     kids.push(t);
 
-    var note = '<p class="xcNote">원본 엑셀《' + esc(x.sheet || '') + '》 시트 기준 · 재료 행 ' + x.nrows +
+    var note = '<p class="xcNote">' + (x.sheet ? '출처 《' + esc(x.sheet) + '》 배합 · ' : '') +
+      '🧮 원가계산 패널과 같은 기준(전재료 평균가 · 2026-12 시세)으로 계산해 두 숫자가 같습니다. 재료 행 ' + x.nrows +
       '개 중 <b>' + x.np + '개</b>에 단가가 적용됐습니다. 자체 제작 반제품(커드·잼·자체 초크생크림 등)은 ' +
-      '단가가 없어 원가에서 빠져 있어 실제보다 낮게 집계됩니다. 단가는 2026-11 전재료 기준가 ÷ 규격입니다.</p>';
+      '단가가 없어 원가에서 빠져 있어 실제보다 낮게 집계됩니다.</p>';
     kids.push(note);
 
     return '<div class="xcBlock" data-ex="' + id + '">' +
