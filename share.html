@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf6f0">
-<meta name="description" content="제과·제빵·레시피 185종·클래식 18종·재료학·카페 음료·전재료 322품목·브랜드 비교 29표·용어 사전 306개·참고 영상 23개·오븐·믹서 장비·트러블슈팅·계산기 9종을 한 파일에서 쓰는 파티쉐 실무 사전">
+<meta name="description" content="제과·제빵·레시피 185종·클래식 18종·재료학·카페 음료·전재료 365품목·브랜드 비교 29표·용어 사전 306개·참고 영상 23개·오븐·믹서 장비·트러블슈팅·계산기 9종을 한 파일에서 쓰는 파티쉐 실무 사전">
 <title>제과제빵 이론 백과 · 검색 사전</title>
 <style>
 :root{
@@ -1690,6 +1690,33 @@ html[data-theme="dark"] .hcThumb{background:linear-gradient(180deg,#241d16,#1b15
 .card.hasImg .star{background:rgba(255,255,255,.86);border-radius:999px;width:24px;height:24px;top:7px;right:7px;backdrop-filter:blur(2px)}
 html[data-theme="dark"] .card.hasImg .star{background:rgba(20,16,12,.7)}
 .grid.hgrid{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+/* 📦 전재료 카드 — 브랜드·최저/평균·바로 구매 링크 */
+.card.hasImg .hcPrice{margin:1px 0 0;font-size:10.5px;font-weight:750;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.45}
+.card.hasImg .hcPrice em{font-style:normal;color:var(--muted);font-weight:650}
+.card .hcPrice{margin:3px 0 0;font-size:10.5px;font-weight:750;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.45}
+.card .hcPrice em{font-style:normal;color:var(--muted);font-weight:650}
+.card .clWrap{margin-top:3px}
+.card .clBtns{gap:3px}
+.card .clBtn{height:22px;padding:0 6px;font-size:9px}
+.miLinks{padding:0 12px 9px;margin-top:-3px}
+.miLinks .clWrap,.mLinks .clWrap{margin:0}
+.miLinks .clBtn,.mLinks .clBtn{height:20px;font-size:8.5px;padding:0 5px}
+.miLinks .clAmt,.mLinks .clAmt{display:none}
+td.mLinks{min-width:168px;vertical-align:top}
+/* 상세 모달 — 같은 품목 다른 브랜드 */
+.mbGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0 4px}
+.mbCard{display:flex;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:8px;min-width:0}
+.mbCard.on{border-color:var(--accent);background:var(--accent-soft)}
+.mbThumb{flex:0 0 74px;width:74px;height:74px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+html[data-theme="dark"] .mbThumb{background:#241d16}
+.mbThumb img{width:100%;height:100%;object-fit:contain;padding:3px}
+.mbNoImg{font-size:9px;color:var(--muted)}
+.mbBody{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mbName{font-size:12px;font-weight:800;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+.mbBrand{font-size:10px;color:var(--ink2);line-height:1.4;overflow-wrap:anywhere}
+.mbSpec{font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.45;overflow-wrap:anywhere}
+.mbVend{font-size:9.5px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:520px){.mbGrid{grid-template-columns:1fr}}
 /* 🌍 세계 제과제빵 품목 카드 — 사진을 더 크게 */
 .card.wcard .hcThumb{width:124px;height:124px;border-radius:12px}
 .card.wcard .hcImg{width:100%;height:100%;object-fit:cover}
@@ -2085,6 +2112,7 @@ table.icTbl th,table.icTbl td{padding:6px 8px}
         <div class="field"><label for="cafeIce">얼음 (원/잔)</label><input id="cafeIce" type="number" inputmode="decimal" min="0" step="10" value="50"></div>
         <div class="field"><label for="cafePrice">판매가 (원)</label><input id="cafePrice" type="number" inputmode="numeric" min="0" step="100" value="4500"></div>
       </div>
+      <div id="cafePackLinks" class="packLinksBox"></div>
       <div class="out" id="cafeOut"></div>
     </article>
 
@@ -11608,6 +11636,72 @@ DB.push({
     if (MATCATS.indexOf(m.c) < 0) MATCATS.push(m.c);
   });
 
+  /* ---------- 같은 품목 다른 브랜드 묶기 ----------
+     품목명에서 괄호·규격을 떼고 마지막 낱말(예: 고메버터·아몬드가루·박력분·생크림)이 같은 것끼리 묶는다. */
+  function matBaseName(n) {
+    return String(n || '').replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function matKey(n) {
+    var b = matBaseName(n);
+    var w = b.split(' ').filter(function (x) { return x; });
+    return w.length ? w[w.length - 1] : b;
+  }
+  function matIdOf(x) {
+    if (typeof MAT === 'undefined') return '';
+    var i = MAT.indexOf(x);
+    if (i < 0) return '';
+    var n = i + 1;
+    return 'm' + (n < 100 ? '0' + n : n);
+  }
+  function sibPhotoOf(x) {
+    var k = matIdOf(x);
+    return (k && typeof PHOTO !== 'undefined' && PHOTO && PHOTO[k]) ? PHOTO[k] : '';
+  }
+  function matSiblings(m) {
+    if (typeof MAT === 'undefined' || !m || !m.n) return [m];
+    /* 품목군 판정은 원가계산기(cost-links.js)와 같은 규칙을 쓴다 — 이름 형식과 상관없이 같은 품목이면 묶는다 */
+    var CL = window.CostLinks;
+    var out;
+    if (CL && CL.familyOf) {
+      var fam = CL.familyOf(m.n);
+      out = fam ? MAT.filter(function (x) { return x && x.n && CL.familyOf(x.n) === fam; }) : [m];
+    } else {
+      var k = matKey(m.n), b = matBaseName(m.n);
+      if (!k || k.length < 2) return [m];
+      out = MAT.filter(function (x) {
+        if (!x || !x.n) return false;
+        return matKey(x.n) === k || matBaseName(x.n) === b;
+      });
+    }
+    if (out.indexOf(m) < 0) out.unshift(m);
+    return out.length ? out : [m];
+  }
+  /* 상세 모달 — 같은 품목 다른 브랜드를 사진·가격·구매처와 함께 나란히 */
+  function sibBlockHTML(m) {
+    var sib = matSiblings(m);
+    if (!sib.length) return '';
+    var CL = window.CostLinks;
+    var h = '<h4>같은 품목 다른 브랜드 <em class="pcTag">' + sib.length + '종</em></h4>';
+    h += '<p class="note">“' + esc(matBaseName(m.n)) + '”으로 묶이는 품목입니다. 사진·규격·최저가·평균가·발주처를 나란히 보고 바로 구매처로 갈 수 있습니다.</p>';
+    h += '<div class="mbGrid">';
+    sib.forEach(function (x) {
+      var ph = sibPhotoOf(x);
+      var lo = x.p > 0 ? won(x.p) : 0, av = matAvg(x) > 0 ? won(matAvg(x)) : 0;
+      var ua = unit(matAvg(x), x.s);
+      h += '<div class="mbCard' + (x === m ? ' on' : '') + '">';
+      h += '<div class="mbThumb">' + (ph ? '<img src="' + ph + '" alt="' + esc(x.n) + ' 제품 사진" loading="lazy" decoding="async">' : '<span class="mbNoImg">사진 없음</span>') + '</div>';
+      h += '<div class="mbBody"><b class="mbName">' + esc(x.n) + '</b>';
+      h += '<span class="mbBrand">' + esc(x.b) + '</span>';
+      h += '<span class="mbSpec">' + esc(x.sl) + ' · 최저 ' + (lo ? lo + '원' : '미확인') + ' · 평균 ' + (av ? av + '원' : '미확인') + (ua ? ' · ' + fmtUnit(ua) + '원/g' : '') + '</span>';
+      if (x.v) h += '<span class="mbVend">발주처 ' + esc(x.v) + '</span>';
+      h += (CL ? CL.linksHTML(x, x.n) : '');
+      h += '</div></div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
   function matBody(m) {
     var uLow = unit(m.p, m.s), uAvg = unit(matAvg(m), m.s);
     var h = '<h4>재료 정보</h4><table>';
@@ -11642,6 +11736,7 @@ DB.push({
     if (m.bv) {
       h += '<div class="brandLink"><button type="button" class="brandBtn" data-openbrand="' + m.bv + '">🏷️ 같은 재료 브랜드 비교표 보기</button></div>';
     }
+    h += sibBlockHTML(m);
     return h;
   }
 
@@ -12426,6 +12521,17 @@ DB.push({
       else { list[i].hidden = true; }
     }
   }
+  /* 전재료 카드 — 최저/평균가와 바로 구매 링크 */
+  function matCardExtra(e) {
+    if (!e || e.cat !== 'material' || !e.m) return '';
+    var m = e.m;
+    var lo = m.p > 0 ? m.p : 0, av = matAvg(m) > 0 ? matAvg(m) : 0, u = unit(matAvg(m), m.s);
+    var h = '<p class="hcPrice"><em>최저</em> ' + (lo ? won(lo) + '원' : '미확인') +
+      ' · <em>평균</em> ' + (av ? won(av) + '원' : '미확인') + (u ? ' · ' + fmtUnit(u) + '원/g' : '') + '</p>';
+    if (window.CostLinks && window.CostLinks.linksHTML) h += window.CostLinks.linksHTML(m, m.n);
+    return h;
+  }
+
   function cardHTML(e, tks) {
     var on = state.bm.has(e.id);
     var tags = e.tags.slice(0, 3).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
@@ -12446,6 +12552,7 @@ DB.push({
         '<h3>' + highlight(e.title, tks) + '</h3>' +
         (e.spec ? '<p class="hcSpec">' + esc(e.spec) + '</p>' : '') +
         '<p class="sum">' + highlight(e.summary, tks) + '</p>' +
+        matCardExtra(e) +
         (isW ? '' : '<div class="tagrow">' + tags + '</div>') +
         '</div>' +
         '<button class="star' + (on ? ' on' : '') + '" data-star="' + e.id + '" aria-label="즐겨찾기" aria-pressed="' + on + '">★</button>' +
@@ -12458,6 +12565,7 @@ DB.push({
       '<h3>' + highlight(e.title, tks) + '</h3>' +
       (e.en && !dupEn ? '<p class="en">' + esc(e.en) + '</p>' : '') +
       '<p class="sum">' + highlight(e.summary, tks) + '</p>' +
+      matCardExtra(e) +
       '<div class="tagrow">' + tags + '</div>' +
       '</article>';
   }
@@ -12901,14 +13009,14 @@ DB.push({
     h += '<div class="matScroll"><table class="matTbl"><thead><tr>' +
       '<th scope="col" class="thThumb">사진</th>' +
       '<th scope="col">재료 · 평균 원/g</th><th scope="col">브랜드·원산지</th><th scope="col">규격</th>' +
-      '<th scope="col">최저 / 평균가</th><th scope="col">발주처</th><th scope="col">용도</th>' +
+      '<th scope="col">최저 / 평균가</th><th scope="col">발주처</th><th scope="col">용도</th><th scope="col">구매·검색</th>' +
       '</tr></thead><tbody>';
     /* 목록은 한 페이지 PS(10)품목씩 — 페이지 번호로 이동 */
     var rowsH = '', listH = '';
     groups.forEach(function (g) {
       var arr = g.arr;
       var groupTotal = list.filter(function (e) { return e.m.c === g.c; }).length;
-      rowsH += '<tr class="grp"><th colspan="7" scope="colgroup">' + esc(g.c) + '<i>' + groupTotal + '</i></th></tr>';
+      rowsH += '<tr class="grp"><th colspan="8" scope="colgroup">' + esc(g.c) + '<i>' + groupTotal + '</i></th></tr>';
       listH += '<div class="mlGrp">' + esc(g.c) + '<i>' + groupTotal + '</i></div>';
       arr.forEach(function (e) {
         var m = e.m, u = unit(matAvg(m), m.s);
@@ -12923,6 +13031,7 @@ DB.push({
             (m.pab === 'est' ? ' <em class="pEst">추정</em>' : '') + '</b>' : '—') + '</td>' +
           '<td class="vend">' + esc(m.v) + '</td>' +
           '<td class="use">' + esc(m.u) + '</td>' +
+          '<td class="mLinks">' + (window.CostLinks ? window.CostLinks.linksHTML(m, m.n) : '') + '</td>' +
           '</tr>';
         listH += '<button type="button" class="matItem" data-id="' + e.id + '">' +
           (_mp ? '<span class="miThumb"><img src="' + _mp + '" alt="" loading="lazy" decoding="async"></span>' : '') +
@@ -12932,7 +13041,8 @@ DB.push({
           '<span class="miSub">' + highlight(m.b, tks) + ' · ' + esc(m.sl) +
           (m.p ? ' · <b class="pAvg">평균 ' + won(matAvg(m)) + '원' + (m.pab === 'est' ? '(추정)' : '') +
             '</b><span class="pLow"> · 최저 ' + won(m.p) + '원</span>' : ' · —') + '</span>' +
-          '<span class="miUse">' + esc(m.u) + '</span></span></button>';
+          '<span class="miUse">' + esc(m.u) + '</span></span></button>' +
+          '<div class="miLinks">' + (window.CostLinks ? window.CostLinks.linksHTML(m, m.n) : '') + '</div>';
       });
     });
     h += rowsH + '</tbody></table></div>';
@@ -12973,6 +13083,8 @@ DB.push({
       });
       return;
     }
+    /* 구매·검색 링크는 상세를 열지 않고 그 링크를 연다 */
+    if (ev.target.closest('a[href]') || ev.target.closest('.clStBtn')) return;
     var item = ev.target.closest('.matItem, .mrow');
     if (item) openModal(item.getAttribute('data-id'));
   });
@@ -13028,7 +13140,7 @@ DB.push({
     { k:'g9', n:'참고 영상 · 세미나', s:'명장·크리에이터·기업 테크닉 영상', cats:['video'], ic:'🎥' },
     { k:'gdev', n:'제품개발 참고 사이트', s:'13곳 · 국내 협회·트렌드 → 글로벌 R&D → 셰프 매거진 → 일본 구움과자 → 결함 진단(한국어 정리)', cats:['devsite'], ic:'🔗' },
     { k:'g10', n:'세계 제과·제빵', s:'프랑스·이탈리아·독일·영미·일본·한국', cats:['world'], ic:'🌍' },
-    { k:'gshop', n:'판매처·원부재료', s:'B2B 발주·제조사 4 · 전문몰 6 · 마트/온라인 · 전재료 322 시세', cats:['shop'], ic:'🛒' },
+    { k:'gshop', n:'판매처·원부재료', s:'B2B 발주·제조사 4 · 전문몰 6 · 마트/온라인 · 전재료 365 시세', cats:['shop'], ic:'🛒' },
     { k:'gstudy', n:'베이킹 공부', s:'장별 핵심 정리 · 도해', cats:['study'], ic:'🎓' },
     { k:'gexamp', n:'제과기능사 실기', s:'제과 20과제 · 배합·분할·굽기·감점 포인트', cats:['exam_p'], ic:'🍰' },
     { k:'gexamb', n:'제빵기능사 실기', s:'제빵 20과제 · 배합·발효·굽기·감점 포인트', cats:['exam_b'], ic:'🍞' },
@@ -13408,6 +13520,8 @@ DB.push({
       toggleBm(st, st.getAttribute('data-star'));
       return;
     }
+    /* 카드 안의 구매 링크·원부재료몰 버튼은 모달을 열지 않고 그 링크를 연다 */
+    if (ev.target.closest('a[href]') || ev.target.closest('.clStBtn')) return;
     var card = ev.target.closest('.card');
     if (card) openModal(card.getAttribute('data-id'));
   });
@@ -15540,12 +15654,27 @@ DB.push({
      ========================================================= */
   var costRowsEl = $('#costRows');
 
+  /* 입력한 이름 → 전재료. 정확한 이름이 없으면(예: '아몬드가루' → 브랜드별로 나뉜 품목)
+     이름이 그 검색어로 시작하는 품목을 골라 준다. 그래야 바로 아래 브랜드 선택이 뜬다. */
+  function resolveTyped(q) {
+    var s = String(q || '').trim();
+    if (!s) return null;
+    if (MATMAP[s]) return MATMAP[s];
+    var CL = window.CostLinks;
+    if (!CL || !CL.best) return null;
+    var m = CL.best(s);
+    if (!m || !m.n) return null;
+    var nn = String(m.n).toLowerCase().replace(/[\s\.\,\-_\/\(\)\[\]·'"~!?]/g, '');
+    var nq = s.toLowerCase().replace(/[\s\.\,\-_\/\(\)\[\]·'"~!?]/g, '');
+    return (nn.indexOf(nq) === 0) ? m : null;
+  }
+
   function costRowHTML(d) {
     return '<div class="cRow"><div class="cTop">' +
       '<input class="cName" type="text" autocomplete="off" spellcheck="false" ' +
       'placeholder="재료명 · 브랜드 검색 (예: 무염버터, 앵커)" aria-label="재료명" value="' + esc(d.name || '') + '">' +
       '<button type="button" class="cDel" aria-label="행 삭제">✕</button></div>' +
-      '<div class="cSug" hidden></div><div class="cMeta"></div>' +
+      '<div class="cSug" hidden></div><div class="cBrand"></div><div class="cMeta"></div>' +
       '<div class="cPxs"></div>' +
       '<div class="cGrid">' +
       '<div class="field"><label>사용량 (g)</label><input class="cUse" type="number" inputmode="decimal" min="0" step="1" value="' + (d.use != null ? d.use : '') + '"></div>' +
@@ -15557,7 +15686,8 @@ DB.push({
 
   function applyMatToRow(row, name, keepNumbers) {
     var CL = window.CostLinks;
-    var m = MATMAP[name];
+    var m = MATMAP[name] || (CL && CL.best ? CL.best(name) : null);
+    if (m) name = m.n;
     var meta = row.querySelector('.cMeta');
     var px = row.querySelector('.cPxs');
     var lk = row.querySelector('.cLinks');
@@ -15580,29 +15710,31 @@ DB.push({
     }
     row.setAttribute('data-mat', name);
     meta.textContent = matMetaText(m);
+    var brandBox = row.querySelector('.cBrand');
+    if (brandBox && CL) brandBox.innerHTML = CL.brandSelectHTML(m, name);
     if (px && CL) px.innerHTML = CL.pairHTML(m, PRICE_MODE);
     if (lk && CL) lk.innerHTML = CL.linksHTML(m, name);
     return true;
   }
 
-  function showCostSug(row, q) {
-    var box = row.querySelector('.cSug');
+  function showCostSug(row, q) {    var box = row.querySelector('.cSug');
     var CL = window.CostLinks;
     if (!String(q).trim()) { box.hidden = true; box.innerHTML = ''; return; }
+    if (CL && CL.sugHTML) {
+      box.innerHTML = CL.sugHTML(q);
+      box.hidden = false;
+      return;
+    }
     var list = findMat(q);
     if (!list.length) {
       box.innerHTML = '<div class="none">전재료에 없는 이름입니다. 규격(g)·기준가(원)를 직접 넣거나 단가를 입력하세요.</div>';
       box.hidden = false;
       return;
     }
-    if (CL) {
-      box.innerHTML = list.map(function (m) { return CL.itemHTML(m); }).join('');
-    } else {
-      box.innerHTML = list.map(function (m) {
-        return '<button type="button" data-mat="' + esc(m.n) + '"><span>' + esc(m.n) + '</span><i>' +
-          unitText(matUnit(m)) + '</i></button>';
-      }).join('');
-    }
+    box.innerHTML = list.map(function (m) {
+      return '<button type="button" data-mat="' + esc(m.n) + '"><span>' + esc(m.n) + '</span><i>' +
+        unitText(matUnit(m)) + '</i></button>';
+    }).join('');
     box.hidden = false;
   }
 
@@ -15703,10 +15835,12 @@ DB.push({
     if (!row) return;
     if (ev.target.classList.contains('cName')) {
       var q = ev.target.value;
-      var matched = MATMAP[q.trim()];
+      var matched = resolveTyped(q);
       if (matched) {
         applyMatToRow(row, matched.n);
-        showCostSug(row, '');
+        /* 같은 품목 다른 브랜드가 있으면 브랜드 칩을 계속 보여 준다 */
+        var more = (window.CostLinks && window.CostLinks.search(q, 10).length > 1);
+        showCostSug(row, more ? q : '');
       } else {
         if (row.getAttribute('data-mat')) {
           row.querySelector('.cPack').value = '';
@@ -15715,6 +15849,8 @@ DB.push({
           row.querySelector('.cMeta').textContent = '';
           row.setAttribute('data-mat', '');
           row.removeAttribute('data-manual');
+          var bd0 = row.querySelector('.cBrand');
+          if (bd0) bd0.innerHTML = '';
         }
         var px0 = row.querySelector('.cPxs');
         if (px0) px0.innerHTML = '';
@@ -15727,6 +15863,11 @@ DB.push({
       if (pack > 0 && price > 0) {
         row.querySelector('.cUnit').value = Math.round(price / pack * 100) / 100;
         row.setAttribute('data-manual', '1');
+        /* 전재료에 없는 이름 — 규격·가격을 넣으면 저장해 다른 계산기에서도 쓴다 */
+        if (!row.getAttribute('data-mat') && window.CostLinks && window.CostLinks.custSave) {
+          var nm0 = String((row.querySelector('.cName') || {}).value || '').trim();
+          if (nm0) window.CostLinks.custSave(nm0, { pack: pack, price: price });
+        }
       }
     } else if (ev.target.classList.contains('cUnit')) {
       row.setAttribute('data-manual', '1');
@@ -15742,6 +15883,13 @@ DB.push({
     var name = sg.getAttribute('data-mat');
     row.querySelector('.cName').value = name;
     applyMatToRow(row, name);
+    showCostSug(row, '');
+    costCompute();
+  });
+  /* 행 브랜드 선택 → 그 브랜드 규격·단가로 바로 재계산 */
+  if (window.CostLinks) window.CostLinks.bindBrandSelects(costRowsEl, function (m, row) {
+    row.querySelector('.cName').value = m.n;
+    applyMatToRow(row, m.n);
     showCostSug(row, '');
     costCompute();
   });
@@ -16231,30 +16379,51 @@ DB.push({
       '<div class="cTop"><input class="cName kName" type="text" autocomplete="off" spellcheck="false" ' +
       'placeholder="재료명 검색 (예: 원두, 우유, 시럽)" aria-label="음료 재료명" value="' + esc(d.name || '') + '">' +
       '<button type="button" class="cDel" aria-label="행 삭제">✕</button></div>' +
-      '<div class="cSug kSug" hidden></div><div class="cMeta kMeta"></div>' +
+      '<div class="cSug kSug" hidden></div><div class="cBrand kBrand"></div><div class="cMeta kMeta"></div>' +
+      '<div class="cPxs"></div>' +
       '<div class="cGrid">' +
       '<div class="field"><label>사용량 (g·ml)</label><input class="kUse" type="number" inputmode="decimal" min="0" step="1" value="' + (d.use != null ? d.use : '') + '"></div>' +
       '<div class="field"><label>단가 (원/g·ml)</label><input class="kUnit" type="number" inputmode="decimal" min="0" step="0.01"></div>' +
-      '</div><div class="cAmt"><span>재료비</span><b>0원</b></div></div>';
+      '</div><div class="cAmt"><span>재료비</span><b>0원</b></div><div class="cLinks kLinks"></div></div>';
   }
 
   function applyCafeMat(row, name) {
-    var m = MATMAP[name];
+    var m = MATMAP[name] || (window.CostLinks && window.CostLinks.best ? window.CostLinks.best(name) : null);
+    if (m) name = m.n;
     var meta = row.querySelector('.kMeta');
-    if (!m) { row.setAttribute('data-mat', ''); meta.textContent = ''; return false; }
+    var px = row.querySelector('.cPxs');
+    var lk = row.querySelector('.cLinks');
+    var CL = window.CostLinks;
+    if (!m) {
+      row.setAttribute('data-mat', '');
+      meta.textContent = '';
+      if (px) px.innerHTML = '';
+      if (lk && CL) lk.innerHTML = CL.linksHTML(null, name || (row.querySelector('.kName') || {}).value || '');
+      return false;
+    }
     var u = matUnit(m);
     if (u) row.querySelector('.kUnit').value = Math.round(u * 100) / 100;
     row.setAttribute('data-mat', name);
     meta.textContent = u ? matMetaText(m) : (m.b + ' · ' + m.sl + ' · 시세 미확인 — 단가 직접 입력');
+    var brandBox2 = row.querySelector('.kBrand');
+    if (brandBox2 && CL) brandBox2.innerHTML = CL.brandSelectHTML(m, name);
+    if (px && CL) px.innerHTML = CL.pairHTML(m, PRICE_MODE);
+    if (lk && CL) lk.innerHTML = CL.linksHTML(m, name);
     return true;
   }
 
   function showCafeSug(row, q) {
     var box = row.querySelector('.kSug');
+    var CL = window.CostLinks;
     if (!String(q).trim()) { box.hidden = true; box.innerHTML = ''; return; }
+    if (CL && CL.sugHTML) {
+      box.innerHTML = CL.sugHTML(q);
+      box.hidden = false;
+      return;
+    }
     var list = findMat(q);
     if (!list.length) {
-      box.innerHTML = '<div class="none">전재료에 없는 이름입니다. 단가를 직접 입력하세요.</div>';
+      box.innerHTML = '<div class="none">전재료에 없는 이름입니다. 단가를 직접 입력하거나 아래 링크로 시세를 확인하세요.</div>';
       box.hidden = false;
       return;
     }
@@ -16333,6 +16502,20 @@ DB.push({
     $('#cafePresets').innerHTML = CAFE_PRESETS.map(function (p) {
       return '<button type="button" data-cpreset="' + p.id + '">' + esc(p.n) + '</button>';
     }).join('');
+    /* 컵·리드·홀더·빨대·얼음 — 숫자만 받던 부자재 칸에 발주처·검색 링크를 붙인다 */
+    var CL = window.CostLinks;
+    var pb = $('#cafePackLinks');
+    if (pb && CL && CL.packLinksHTML) {
+      pb.innerHTML = '<div class="plTitle">🍶 컵·리드·홀더·빨대 부자재 — 브랜드+이름으로 검색하면 발주처·포장몰 링크가 바로 나옵니다</div>' +
+        CL.packLinksHTML([
+          { k: '컵', q: '테이크아웃 컵 16oz' },
+          { k: '리드', q: '테이크아웃 컵 리드 16oz' },
+          { k: '홀더', q: '컵 홀더 16oz' },
+          { k: '빨대', q: '빨대 6mm' },
+          { k: '얼음', q: '얼음 3kg' }
+        ]);
+      CL.bindPack(pb);
+    }
     applyCafePreset(CAFE_PRESETS[1]);
   }
 
@@ -16345,18 +16528,35 @@ DB.push({
   cafeRowsEl.addEventListener('input', function (ev) {
     var row = ev.target.closest('.kRow');
     if (!row) return;
+    if (ev.target.classList.contains('kUnit')) {
+      /* 전재료에 없는 재료 — 원/g 단가를 넣으면 저장해 둔다 */
+      if (!row.getAttribute('data-mat') && window.CostLinks && window.CostLinks.custSave) {
+        var nm1 = String((row.querySelector('.kName') || {}).value || '').trim();
+        var u1 = val(ev.target);
+        if (nm1 && u1 > 0) window.CostLinks.custSave(nm1, { unit: u1 });
+      }
+      cafeCompute();
+      return;
+    }
     if (ev.target.classList.contains('kName')) {
       var q = ev.target.value;
-      var m = MATMAP[q.trim()];
+      var m = resolveTyped(q);
       if (m) {
         applyCafeMat(row, m.n);
-        showCafeSug(row, '');
+        var moreC = (window.CostLinks && window.CostLinks.search(q, 10).length > 1);
+        showCafeSug(row, moreC ? q : '');
       } else {
         if (row.getAttribute('data-mat')) {
           row.querySelector('.kUnit').value = '';
           row.querySelector('.kMeta').textContent = '';
           row.setAttribute('data-mat', '');
+          var bd1 = row.querySelector('.kBrand');
+          if (bd1) bd1.innerHTML = '';
         }
+        var px0 = row.querySelector('.cPxs');
+        if (px0) px0.innerHTML = '';
+        var lk0 = row.querySelector('.cLinks');
+        if (lk0 && window.CostLinks) lk0.innerHTML = window.CostLinks.linksHTML(null, q);
         showCafeSug(row, q);
       }
     }
@@ -16374,12 +16574,18 @@ DB.push({
     showCafeSug(row, '');
     cafeCompute();
   });
+  if (window.CostLinks) window.CostLinks.bindBrandSelects(cafeRowsEl, function (m, row) {
+    row.querySelector('.kName').value = m.n;
+    applyCafeMat(row, m.n);
+    showCafeSug(row, '');
+    cafeCompute();
+  });
   cafeRowsEl.addEventListener('focusout', function (ev) {
     var row = ev.target.closest('.kRow');
     if (!row) return;
     setTimeout(function () {
       if (!row.contains(document.activeElement)) row.querySelector('.kSug').hidden = true;
-    }, 180);
+    }, 350);
   });
   $('#cafeAdd').addEventListener('click', function () {
     cafeRowsEl.insertAdjacentHTML('beforeend', cafeRowHTML({ name: '', use: '' }));

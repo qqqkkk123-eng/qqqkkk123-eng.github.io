@@ -11287,12 +11287,21 @@ DB.push({
   }
   function matSiblings(m) {
     if (typeof MAT === 'undefined' || !m || !m.n) return [m];
-    var k = matKey(m.n), b = matBaseName(m.n);
-    if (!k || k.length < 2) return [m];
-    var out = MAT.filter(function (x) {
-      if (!x || !x.n) return false;
-      return matKey(x.n) === k || matBaseName(x.n) === b;
-    });
+    /* 품목군 판정은 원가계산기(cost-links.js)와 같은 규칙을 쓴다 — 이름 형식과 상관없이 같은 품목이면 묶는다 */
+    var CL = window.CostLinks;
+    var out;
+    if (CL && CL.familyOf) {
+      var fam = CL.familyOf(m.n);
+      out = fam ? MAT.filter(function (x) { return x && x.n && CL.familyOf(x.n) === fam; }) : [m];
+    } else {
+      var k = matKey(m.n), b = matBaseName(m.n);
+      if (!k || k.length < 2) return [m];
+      out = MAT.filter(function (x) {
+        if (!x || !x.n) return false;
+        return matKey(x.n) === k || matBaseName(x.n) === b;
+      });
+    }
+    if (out.indexOf(m) < 0) out.unshift(m);
     return out.length ? out : [m];
   }
   /* 상세 모달 — 같은 품목 다른 브랜드를 사진·가격·구매처와 함께 나란히 */
