@@ -11286,6 +11286,7 @@ DB.push({
   }
   function matIdOf(x) {
     if (typeof MAT === 'undefined') return '';
+    if (x && x.id) return x.id;   /* 뒤에 MAT.push로 붙은 품목처럼 id를 직접 준 경우 그 id를 쓴다 */
     var i = MAT.indexOf(x);
     if (i < 0) return '';
     var n = i + 1;
