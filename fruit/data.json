@@ -1,0 +1,1267 @@
+{
+  "as_of": "2026-12-26",
+  "as_of_note": "2026년 12월 26일(토) 오전, 최근 거래일 12월 25일(금)·12월 26일 새벽 경매. 12월 24일 전국 정산 기준 일부 포함.",
+  "updated_at": "2026-12-28 17:44 KST",
+  "meta": {
+    "title": "청과시장 과일 시세 & 선별 가이드",
+    "subtitle": "가락시장 도매시세 기준 · 베이커리·케이크 매장 실무용",
+    "market": "서울 가락시장(서울시농수산식품공사) 중심 · 전국 공영도매시장 시세 보조",
+    "price_type": "도매 경락가(등급 평균 또는 보통 나간 값) · 소매·납품가 아님",
+    "currency": "KRW",
+    "note": "가격은 2026-12-26 확인 기준. 하루 단위로 변동하므로 구매 전 최신 시세 재확인."
+  },
+  "highlights": [
+    {
+      "id": "banana",
+      "emoji": "🍌",
+      "name": "바나나",
+      "dir": "up",
+      "label": "▲ 40.7%",
+      "text": "12/26 13kg 상 31,500원 — 전일 22,392원 대비 급등, 30일 평균 20,200원"
+    },
+    {
+      "id": "grapefruit",
+      "emoji": "🍊",
+      "name": "자몽",
+      "dir": "up",
+      "label": "▲ 62.4%",
+      "text": "15kg 45,000원 — 30일 전 27,714원 대비, 거래 적어 청과별 차이 큼"
+    },
+    {
+      "id": "lemon",
+      "emoji": "🍋",
+      "name": "레몬",
+      "dir": "up",
+      "label": "▲ 37.9%",
+      "text": "미국 17kg 57,000원 — 30일 전 35,021원 대비, 칠레산은 40,000원"
+    },
+    {
+      "id": "orange",
+      "emoji": "🍊",
+      "name": "오렌지",
+      "dir": "up",
+      "label": "▲ 28%",
+      "text": "네이블 18kg 상 84,751원 — 30일 평균 66,090원보다 높음"
+    },
+    {
+      "id": "strawberry",
+      "emoji": "🍓",
+      "name": "딸기",
+      "dir": "up",
+      "label": "▲ 22.5%",
+      "text": "설향 2kg 상 45,996원 — 30일 평균 37,554원보다 높고 4월 평균의 3배"
+    },
+    {
+      "id": "kiwi",
+      "emoji": "🥝",
+      "name": "키위",
+      "dir": "up",
+      "label": "▲ 15.3%",
+      "text": "그린 10kg 상 41,375원 — 30일 평균 35,895원보다 높음"
+    },
+    {
+      "id": "apple",
+      "emoji": "🍎",
+      "name": "사과",
+      "dir": "down",
+      "label": "▼ 14.9%",
+      "text": "사과 10kg 상 45,554원 — 30일 평균 53,501원보다 낮고 저장 물량 풍부"
+    },
+    {
+      "id": "cherry",
+      "emoji": "🍒",
+      "name": "체리",
+      "dir": "down",
+      "label": "▼ 3.5%",
+      "text": "수입 5kg 상 101,634원 — 30일 평균 105,345원보다 낮지만 칠레산 고가"
+    },
+    {
+      "id": "shine_muscat",
+      "emoji": "🍇",
+      "name": "샤인머스캣",
+      "dir": "down",
+      "label": "저렴",
+      "text": "2kg 상 9,285원(100g 464원) — 12월 저장 물량"
+    },
+    {
+      "id": "fig",
+      "emoji": "🫒",
+      "name": "무화과",
+      "dir": "off",
+      "label": "비수기",
+      "text": "12월 거래 없음 — 마지막 시세 11/25 1kg 상 8,116원"
+    },
+    {
+      "id": "peach",
+      "emoji": "🍑",
+      "name": "복숭아",
+      "dir": "off",
+      "label": "비수기",
+      "text": "12월 거래 없음 — 제철 시세 황도 4kg 상 26,604원 · 백도 35,500원"
+    }
+  ],
+  "fruits": [
+    {
+      "id": "strawberry",
+      "no": 1,
+      "emoji": "🍓",
+      "name": "딸기",
+      "badge": "국산 · 겨울 제철",
+      "status": "12월 출하 초기 · 가격 높음",
+      "status_type": "in",
+      "spec": "설향 2kg 상자 · 상",
+      "price_text": "설향 2kg 상 45,996원",
+      "amount": "45,996원",
+      "per_100g_text": "2,300원",
+      "per_100g_value": 2300,
+      "per_piece": "1알 약 460원 (20g)",
+      "memo": "12월 출하 초기 고가 · 4월의 3배",
+      "date": "12/25",
+      "delta": {
+        "dir": "up",
+        "label": "▲ 22.5%"
+      },
+      "search_kw": "딸기",
+      "domaesise_ok": true,
+      "price_rows": [
+        {
+          "spec": "설향 · 2kg 상자",
+          "grade": "특",
+          "price": 56151,
+          "unit_kg": 2,
+          "price_text": "56,151원",
+          "per_100g": 2808,
+          "per_100g_text": "2,808원",
+          "date": "12/25",
+          "note": "대과(25g↑) · 데코용"
+        },
+        {
+          "spec": "설향 · 2kg 상자",
+          "grade": "상",
+          "price": 45996,
+          "unit_kg": 2,
+          "price_text": "45,996원",
+          "per_100g": 2300,
+          "per_100g_text": "2,300원",
+          "date": "12/25",
+          "note": "케이크 샌드·데코 기본"
+        },
+        {
+          "spec": "설향 · 2kg 상자",
+          "grade": "중",
+          "price": 40527,
+          "unit_kg": 2,
+          "price_text": "40,527원",
+          "per_100g": 2026,
+          "per_100g_text": "2,026원",
+          "date": "12/25",
+          "note": "중과 · 슬라이스·필링"
+        },
+        {
+          "spec": "설향 · 2kg 상자",
+          "grade": "하",
+          "price": 29547,
+          "unit_kg": 2,
+          "price_text": "29,547원",
+          "per_100g": 1477,
+          "per_100g_text": "1,477원",
+          "date": "12/25",
+          "note": "소과·알 크기 · 퓨레·조리"
+        },
+        {
+          "spec": "설향 · 1kg 상자",
+          "grade": "상",
+          "price": 27375,
+          "unit_kg": 1,
+          "price_text": "27,375원",
+          "per_100g": 2738,
+          "per_100g_text": "2,738원",
+          "date": "12/25",
+          "note": "소량 구매용"
+        }
+      ],
+      "price_extra": "킹스베리 2kg 상 49,439원·특 67,125원 / 금실 2kg 상 67,746원 / 딸기(품종 통칭) 2kg 상 45,994원 (12/25)",
+      "trend": "30일 평균(상) 37,554원 · 최저 21,180원(12/8) · 최고 64,139원(11/27) → 12/25는 평균보다 22.5% 높음. 같은 날 청과별 '보통 나간 값'은 농협 36,000원 ~ 서울 43,000원.",
+      "sources": "오늘가락 · garakprice.com · garakprice.kr · 칼로리딱찾기"
+    },
+    {
+      "id": "mango",
+      "no": 2,
+      "emoji": "🥭",
+      "name": "망고",
+      "badge": "수입 · 연중",
+      "status": "수입 연중 · 애플망고 안정",
+      "status_type": "imported",
+      "spec": "애플망고 5kg 상자 · 상",
+      "price_text": "애플망고(수입) 5kg 상 67,064원",
+      "amount": "67,064원",
+      "per_100g_text": "1,341원",
+      "per_100g_value": 1341,
+      "per_piece": "1개 약 5,600원",
+      "memo": "일반 망고 5kg 상 37,500원",
+      "date": "12/25",
+      "delta": {
+        "dir": "down",
+        "label": "▼ 3.8%"
+      },
+      "search_kw": "망고",
+      "domaesise_ok": true,
+      "price_rows": [
+        {
+          "spec": "애플망고(수입) · 5kg",
+          "grade": "특",
+          "price": 72000,
+          "unit_kg": 5,
+          "price_text": "72,000원",
+          "per_100g": 1440,
+          "per_100g_text": "1,440원",
+          "date": "12/25",
+          "note": "대과 · 선물용"
+        },
+        {
+          "spec": "애플망고(수입) · 5kg",
+          "grade": "상",
+          "price": 67064,
+          "unit_kg": 5,
+          "price_text": "67,064원",
+          "per_100g": 1341,
+          "per_100g_text": "1,341원",
+          "date": "12/25",
+          "note": "케이크 데코 기본"
+        },
+        {
+          "spec": "애플망고(수입) · 5kg",
+          "grade": "보통",
+          "price": 59500,
+          "unit_kg": 5,
+          "price_text": "59,500원",
+          "per_100g": 1190,
+          "per_100g_text": "1,190원",
+          "date": "12/25",
+          "note": "가공·퓨레용"
+        },
+        {
+          "spec": "망고(수입) · 5kg",
+          "grade": "상",
+          "price": 37500,
+          "unit_kg": 5,
+          "price_text": "37,500원",
+          "per_100g": 750,
+          "per_100g_text": "750원",
+          "date": "12/24",
+          "note": "일반 망고(태국·페루 등) · 변동 큼"
+        },
+        {
+          "spec": "망고(국산) · 3kg",
+          "grade": "상",
+          "price": 101970,
+          "unit_kg": 3,
+          "price_text": "101,970원",
+          "per_100g": 3399,
+          "per_100g_text": "3,399원",
+          "date": "최근",
+          "note": "12월 거래 적음"
+        }
+      ],
+      "price_extra": "애플망고 5kg 무등급 64,028원 · 하 58,000원 (12/25)",
+      "trend": "애플망고 30일 평균 69,697원 · 최저 57,690원(12/5) · 최고 77,395원(11/27) → 12/25는 평균보다 3.8% 낮음. 일반 망고 5kg 상은 30일 사이 13,128~58,915원으로 하루 변동이 큼.",
+      "sources": "오늘가락 · 값지기 · 농사원펀치(KAMIS)"
+    },
+    {
+      "id": "blueberry",
+      "no": 3,
+      "emoji": "🫐",
+      "name": "블루베리",
+      "badge": "수입(12월) · 국산 여름",
+      "status": "12월은 수입 중심 · 변동 큼",
+      "status_type": "imported",
+      "spec": "수입 1.5kg(칠레)",
+      "price_text": "수입 1.5kg 38,000원",
+      "amount": "38,000원",
+      "per_100g_text": "2,533원",
+      "per_100g_value": 2533,
+      "per_piece": "125g 팩 ≈ 3,170원",
+      "memo": "10kg 벌크 73,000원 · 국산 비수기",
+      "date": "12/24~25",
+      "delta": {
+        "dir": "flat",
+        "label": "변동 큼"
+      },
+      "search_kw": "블루베리",
+      "domaesise_ok": true,
+      "price_rows": [
+        {
+          "spec": "블루베리(수입·칠레) · 1.5kg",
+          "grade": "거래",
+          "price": 40000,
+          "unit_kg": 1.5,
+          "price_text": "40,000원",
+          "per_100g": 2667,
+          "per_100g_text": "2,667원",
+          "date": "12/25",
+          "note": "37,000·40,000원 두 거래"
+        },
+        {
+          "spec": "블루베리(수입·페루) · 10kg",
+          "grade": "거래",
+          "price": 73000,
+          "unit_kg": 10,
+          "price_text": "73,000원",
+          "per_100g": 730,
+          "per_100g_text": "730원",
+          "date": "12/25",
+          "note": "벌크 · 100g 730원"
+        },
+        {
+          "spec": "블루베리(수입·칠레) · 1kg",
+          "grade": "거래",
+          "price": 32000,
+          "unit_kg": 1,
+          "price_text": "32,000원",
+          "per_100g": 3200,
+          "per_100g_text": "3,200원",
+          "date": "12/25",
+          "note": "소포장"
+        },
+        {
+          "spec": "블루베리(국산) · 1kg",
+          "grade": "상",
+          "price": 36760,
+          "unit_kg": 1,
+          "price_text": "36,760원",
+          "per_100g": 3676,
+          "per_100g_text": "3,676원",
+          "date": "11/25",
+          "note": "최근 한 달 거래 없음 · 마지막 시세"
+        },
+        {
+          "spec": "수입 1.5kg 대표",
+          "grade": "평균",
+          "price": 38234,
+          "unit_kg": 1.5,
+          "price_text": "38,234원",
+          "per_100g": 2549,
+          "per_100g_text": "2,549원",
+          "date": "12/24",
+          "note": "가락 대표 단위 · kg당 7,879원"
+        }
+      ],
+      "price_extra": "국산 1kg 특 45,000원·중 28,041원·하 20,000원 / 칠레 1.5kg 37,000원(kg 24,667원) (12/25)",
+      "trend": "전국 1.5kg 30일 평균 41,516원(11/25~12/24). 가락시장 kg당은 12/22 17,527원 → 12/24 7,879원으로 일별 변동이 큼. 소매 KAMIS 전국 kg당 13,131원(12/24).",
+      "sources": "도매시세 · 오늘가락 · 값지기 · 시세봄 · garakprice.com"
+    },
+    {
+      "id": "shine_muscat",
+      "no": 4,
+      "emoji": "🍇",
+      "name": "샤인머스캣",
+      "badge": "국산 · 가을 수확·겨울 저장",
+      "status": "12월 저장 물량 · 저렴한 편",
+      "status_type": "in",
+      "spec": "2kg 상자 · 상",
+      "price_text": "2kg 상 9,285원",
+      "amount": "9,285원",
+      "per_100g_text": "464원",
+      "per_100g_value": 464,
+      "per_piece": "1송이 2,300~3,100원",
+      "memo": "9월 2kg 상 평균 7,476원",
+      "date": "12/25",
+      "delta": {
+        "dir": "down",
+        "label": "저렴"
+      },
+      "search_kw": "샤인머스캣",
+      "domaesise_ok": false,
+      "price_rows": [
+        {
+          "spec": "샤인머스캣 · 2kg 상자",
+          "grade": "특",
+          "price": 11307,
+          "unit_kg": 2,
+          "price_text": "11,307원",
+          "per_100g": 565,
+          "per_100g_text": "565원",
+          "date": "12/25",
+          "note": "대과·큰 송이"
+        },
+        {
+          "spec": "샤인머스캣 · 2kg 상자",
+          "grade": "상",
+          "price": 9285,
+          "unit_kg": 2,
+          "price_text": "9,285원",
+          "per_100g": 464,
+          "per_100g_text": "464원",
+          "date": "12/25",
+          "note": "케이크 데코 기본"
+        },
+        {
+          "spec": "샤인머스캣 · 2kg 상자",
+          "grade": "중",
+          "price": 7310,
+          "unit_kg": 2,
+          "price_text": "7,310원",
+          "per_100g": 366,
+          "per_100g_text": "366원",
+          "date": "12/25",
+          "note": "가공·주스용"
+        },
+        {
+          "spec": "샤인머스캣 · 4kg 상자",
+          "grade": "상",
+          "price": 20236,
+          "unit_kg": 4,
+          "price_text": "20,236원",
+          "per_100g": 506,
+          "per_100g_text": "506원",
+          "date": "12/25",
+          "note": "송이 큰 것(kg당 5,059원)"
+        },
+        {
+          "spec": "샤인머스캣 · 2kg 상자",
+          "grade": "하",
+          "price": 4859,
+          "unit_kg": 2,
+          "price_text": "4,859원",
+          "per_100g": 243,
+          "per_100g_text": "243원",
+          "date": "12/25",
+          "note": "알 작음·잔알 · 조리용"
+        }
+      ],
+      "price_extra": "4kg 특 29,042원·중 17,112원·하 12,342원 (12/25). 12/25 낙찰 보통 값: 2kg 특 8,000원 · 4kg 특 18,000원(한국 14,000 ↔ 서울 19,000)",
+      "trend": "30일간 2kg 상 8,257원(12/1) → 9,285원(12/25). 2026년 9월 추석 대목 상품 2kg 평균 7,476원(평년 18,535원의 절반 수준) — 공급 과잉·품질 편차로 시세 약세.",
+      "sources": "garakprice.com · garakprice.kr · 시세봄 · 한국농어민신문(2026-09-29)"
+    },
+    {
+      "id": "lemon",
+      "no": 5,
+      "emoji": "🍋",
+      "name": "레몬",
+      "badge": "수입 · 연중",
+      "status": "12월 미국산 중심 · 오름세",
+      "status_type": "imported",
+      "spec": "미국산 17kg 상자",
+      "price_text": "미국 17kg 57,000원",
+      "amount": "57,000원",
+      "per_100g_text": "335원",
+      "per_100g_value": 335,
+      "per_piece": "1개 약 440원",
+      "memo": "30일 전보다 +37.9% · 칠레 40,000원",
+      "date": "12/26",
+      "delta": {
+        "dir": "up",
+        "label": "▲ 37.9%"
+      },
+      "search_kw": "레몬",
+      "domaesise_ok": true,
+      "price_rows": [
+        {
+          "spec": "레몬(수입·미국) · 17kg",
+          "grade": "특",
+          "price": 57000,
+          "unit_kg": 17,
+          "price_text": "57,000원",
+          "per_100g": 335,
+          "per_100g_text": "335원",
+          "date": "12/26",
+          "note": "kg당 3,353원"
+        },
+        {
+          "spec": "레몬(수입·미국) · 17kg",
+          "grade": "특",
+          "price": 56000,
+          "unit_kg": 17,
+          "price_text": "56,000원",
+          "per_100g": 329,
+          "per_100g_text": "329원",
+          "date": "12/25",
+          "note": "kg당 3,294원"
+        },
+        {
+          "spec": "레몬(수입·미국) · 18kg",
+          "grade": "특",
+          "price": 55000,
+          "unit_kg": 18,
+          "price_text": "55,000원",
+          "per_100g": 306,
+          "per_100g_text": "306원",
+          "date": "12/24",
+          "note": "kg당 3,056원"
+        },
+        {
+          "spec": "레몬(수입·칠레) · 17kg",
+          "grade": "특",
+          "price": 40000,
+          "unit_kg": 17,
+          "price_text": "40,000원",
+          "per_100g": 235,
+          "per_100g_text": "235원",
+          "date": "12/24",
+          "note": "kg당 2,353원 · 저렴·산미 강"
+        },
+        {
+          "spec": "가락 대표 · 17kg",
+          "grade": "평균",
+          "price": 48301,
+          "unit_kg": 17,
+          "price_text": "48,301원",
+          "per_100g": 284,
+          "per_100g_text": "284원",
+          "date": "12/24",
+          "note": "거래량 가중 평균"
+        }
+      ],
+      "price_extra": "12/26 미국 17kg 1상자 5,000원 거래 1건은 이상치(kg당 294원)로 제외 / 2026년 kg당 평균 2,910원",
+      "trend": "가락 17kg 대표 경락가 12/17 55,710원 → 12/24 48,301원. 30일 전(11/26) 35,021원보다 37.9% 높음.",
+      "sources": "도매시세 · 값지기 · 시세봄 · garakprice.kr"
+    },
+    {
+      "id": "orange",
+      "no": 6,
+      "emoji": "🍊",
+      "name": "오렌지",
+      "badge": "수입 · 연중",
+      "status": "12월 네이블 중심 · 30일 평균보다 ↑",
+      "status_type": "imported",
+      "spec": "네이블 18kg 상자 · 상",
+      "price_text": "네이블 18kg 상 84,751원",
+      "amount": "84,751원",
+      "per_100g_text": "471원",
+      "per_100g_value": 471,
+      "per_piece": "1개 약 850원",
+      "memo": "30일 평균 66,090원보다 28% 높음",
+      "date": "12/25",
+      "delta": {
+        "dir": "up",
+        "label": "▲ 28%"
+      },
+      "search_kw": "오렌지",
+      "domaesise_ok": true,
+      "price_rows": [
+        {
+          "spec": "네이블(수입) · 18kg",
+          "grade": "특",
+          "price": 86877,
+          "unit_kg": 18,
+          "price_text": "86,877원",
+          "per_100g": 483,
+          "per_100g_text": "483원",
+          "date": "12/25",
+          "note": "대과"
+        },
+        {
+          "spec": "네이블(수입) · 18kg",
+          "grade": "상",
+          "price": 84751,
+          "unit_kg": 18,
+          "price_text": "84,751원",
+          "per_100g": 471,
+          "per_100g_text": "471원",
+          "date": "12/25",
+          "note": "케이크·주스용 기본"
+        },
+        {
+          "spec": "네이블(수입) · 18kg",
+          "grade": "보통",
+          "price": 77585,
+          "unit_kg": 18,
+          "price_text": "77,585원",
+          "per_100g": 431,
+          "per_100g_text": "431원",
+          "date": "12/25",
+          "note": "가공용"
+        },
+        {
+          "spec": "네이블(수입) · 17kg",
+          "grade": "상",
+          "price": 85456,
+          "unit_kg": 17,
+          "price_text": "85,456원",
+          "per_100g": 503,
+          "per_100g_text": "503원",
+          "date": "12/25",
+          "note": "kg당 5,027원"
+        },
+        {
+          "spec": "발렌시아 · kg당",
+          "grade": "평균",
+          "price": 3026,
+          "unit_kg": 1,
+          "price_text": "3,026원",
+          "per_100g": 303,
+          "per_100g_text": "303원",
+          "date": "12/23",
+          "note": "전국 평균(가락 3,000원) · 과즙·주스용"
+        }
+      ],
+      "price_extra": "네이블 18kg 하 75,000원 / 네이블 17kg 특 93,000원 (12/25)",
+      "trend": "30일 평균(18kg 상) 66,090원 · 12/22 57,500원 → 12/24 86,992원 → 12/25 84,751원으로 급등. 가락시장 12/24 kg당 평균 4,619원.",
+      "sources": "오늘가락 · 값지기 · 우아도매시장 · 시세봄"
+    },
+    {
+      "id": "grapefruit",
+      "no": 7,
+      "emoji": "🍊",
+      "name": "자몽",
+      "badge": "수입 · 겨울~봄",
+      "status": "거래 적은 품목 · 청과별 차이 큼",
+      "status_type": "imported",
+      "spec": "15kg 상자 · 특",
+      "price_text": "15kg 45,000원 (특 중심)",
+      "amount": "45,000원",
+      "per_100g_text": "300원",
+      "per_100g_value": 300,
+      "per_piece": "1개 약 800원",
+      "memo": "18kg 특 50,000원 · 거래 적음",
+      "date": "12/23",
+      "delta": {
+        "dir": "up",
+        "label": "▲ 62.4%"
+      },
+      "search_kw": "자몽",
+      "domaesise_ok": true,
+      "price_rows": [
+        {
+          "spec": "자몽(수입) · 15kg",
+          "grade": "특",
+          "price": 45000,
+          "unit_kg": 15,
+          "price_text": "45,000원",
+          "per_100g": 300,
+          "per_100g_text": "300원",
+          "date": "12/23",
+          "note": "가락 대표 거래 (45,000~52,221원)"
+        },
+        {
+          "spec": "자몽(수입) · 15kg",
+          "grade": "특",
+          "price": 51000,
+          "unit_kg": 15,
+          "price_text": "51,000원",
+          "per_100g": 340,
+          "per_100g_text": "340원",
+          "date": "12/21",
+          "note": "12/21 가락"
+        },
+        {
+          "spec": "자몽(수입) · 18kg",
+          "grade": "특",
+          "price": 50000,
+          "unit_kg": 18,
+          "price_text": "50,000원",
+          "per_100g": 278,
+          "per_100g_text": "278원",
+          "date": "12/25",
+          "note": "가락 최근 특 거래"
+        },
+        {
+          "spec": "자몽(수입) · 15kg",
+          "grade": "전국 평균",
+          "price": 32788,
+          "unit_kg": 15,
+          "price_text": "32,788원",
+          "per_100g": 219,
+          "per_100g_text": "219원",
+          "date": "12/24",
+          "note": "전국 17건 — 저가 거래 포함"
+        },
+        {
+          "spec": "자몽(수입) · 15kg",
+          "grade": "전국 잠정",
+          "price": 48500,
+          "unit_kg": 15,
+          "price_text": "48,500원",
+          "per_100g": 323,
+          "per_100g_text": "323원",
+          "date": "12/25",
+          "note": "3개 시장 12건"
+        }
+      ],
+      "price_extra": "가락 15kg: 12/15 52,221원 · 12/17 50,143원 · 12/22 45,000원 · 12/23 45,000원 / 18kg 상 25,500원(거래 저조)",
+      "trend": "가락 15kg: 12/15 52,221원 → 12/21 51,000원 → 12/23 45,000원. 30일 전(11/23) 27,714원보다 62.4% 높음. 전국 15kg 30일 평균 30,267원(등외·저가 거래 포함).",
+      "sources": "값지기 · 시세봄 · 오늘가락 · The Ag Digest · sisepan"
+    },
+    {
+      "id": "lime",
+      "no": 8,
+      "emoji": "🍋",
+      "name": "라임",
+      "badge": "수입 · 연중",
+      "status": "거래량 적음 · 소포장 활용",
+      "status_type": "imported",
+      "spec": "18kg 특 / 5kg 특",
+      "price_text": "18kg 특 140,000원 / 5kg 특 30,000원",
+      "amount": "140,000 / 30,000원",
+      "per_100g_text": "778 / 600원",
+      "per_100g_value": 778,
+      "per_piece": "1개 560~1,300원",
+      "memo": "거래 적은 품목 · 소포장 위주",
+      "date": "12/9~15",
+      "delta": {
+        "dir": "flat",
+        "label": "거래 적음"
+      },
+      "search_kw": "라임",
+      "domaesise_ok": true,
+      "price_rows": [
+        {
+          "spec": "라임(수입) · 18kg",
+          "grade": "특",
+          "price": 140000,
+          "unit_kg": 18,
+          "price_text": "140,000원",
+          "per_100g": 778,
+          "per_100g_text": "778원",
+          "date": "12/15",
+          "note": "가락 · kg당 7,778원"
+        },
+        {
+          "spec": "라임(수입) · 5kg",
+          "grade": "특",
+          "price": 30000,
+          "unit_kg": 5,
+          "price_text": "30,000원",
+          "per_100g": 600,
+          "per_100g_text": "600원",
+          "date": "12/9",
+          "note": "가락 · kg당 6,000원"
+        },
+        {
+          "spec": "라임(수입) · 3kg",
+          "grade": "상",
+          "price": 34000,
+          "unit_kg": 3,
+          "price_text": "34,000원",
+          "per_100g": 1133,
+          "per_100g_text": "1,133원",
+          "date": "12/23",
+          "note": "대구북부 · kg당 11,333원"
+        },
+        {
+          "spec": "라임(수입) · 4kg",
+          "grade": "특",
+          "price": 44000,
+          "unit_kg": 4,
+          "price_text": "44,000원",
+          "per_100g": 1100,
+          "per_100g_text": "1,100원",
+          "date": "12/14",
+          "note": "청주 · kg당 11,000원"
+        },
+        {
+          "spec": "라임(수입) · 0.1kg",
+          "grade": "특",
+          "price": 1250,
+          "unit_kg": 0.1,
+          "price_text": "1,250원",
+          "per_100g": 1250,
+          "per_100g_text": "1,250원",
+          "date": "12/22",
+          "note": "소포장 1~2개 · 개당 1,200~1,300원"
+        }
+      ],
+      "price_extra": "가락 12/1 18kg 10,000원 거래 1건은 이상치 / 2026년 kg당 평균 7,586원(770건·10.18톤)",
+      "trend": "거래가 적어 일별·청과별 가격 차이가 큼. 가락시장 사례로 18kg 140,000원(12/15), 5kg 30,000원(12/9)이 확인됨.",
+      "sources": "sisepan · 시세봄 · 우아도매시장"
+    },
+    {
+      "id": "kiwi",
+      "no": 9,
+      "emoji": "🥝",
+      "name": "키위 (그린·골드)",
+      "badge": "국산 · 겨울 제철 (+수입 연중)",
+      "status": "국산 저장 출하 · 겨울이 제철",
+      "status_type": "in",
+      "spec": "그린 10kg 상 / 골드 5kg 상",
+      "price_text": "그린 10kg 상 41,375원 · 골드 5kg 상 12,217원",
+      "amount": "41,375 / 12,217원",
+      "per_100g_text": "414 / 244원",
+      "per_100g_value": 414,
+      "per_piece": "그린 400원 · 골드 220원",
+      "memo": "겨울 제철 · 그린 30일 평균 35,895원",
+      "date": "12/25",
+      "delta": {
+        "dir": "up",
+        "label": "▲ 15.3%"
+      },
+      "search_kw": "키위",
+      "domaesise_ok": true,
+      "price_rows": [
+        {
+          "spec": "그린키위(국산) · 10kg",
+          "grade": "특",
+          "price": 45750,
+          "unit_kg": 10,
+          "price_text": "45,750원",
+          "per_100g": 458,
+          "per_100g_text": "458원",
+          "date": "12/25",
+          "note": "털 있는 그린"
+        },
+        {
+          "spec": "그린키위(국산) · 10kg",
+          "grade": "상",
+          "price": 41375,
+          "unit_kg": 10,
+          "price_text": "41,375원",
+          "per_100g": 414,
+          "per_100g_text": "414원",
+          "date": "12/25",
+          "note": "케이크·샐러드 기본"
+        },
+        {
+          "spec": "그린키위(국산) · 10kg",
+          "grade": "보통",
+          "price": 36083,
+          "unit_kg": 10,
+          "price_text": "36,083원",
+          "per_100g": 361,
+          "per_100g_text": "361원",
+          "date": "12/25",
+          "note": "가공·퓨레용"
+        },
+        {
+          "spec": "골드키위(국산) · 5kg",
+          "grade": "상",
+          "price": 12217,
+          "unit_kg": 5,
+          "price_text": "12,217원",
+          "per_100g": 244,
+          "per_100g_text": "244원",
+          "date": "12/25",
+          "note": "더 달고 부드러움(28건)"
+        },
+        {
+          "spec": "골드키위(수입) · 5.8kg",
+          "grade": "특",
+          "price": 42000,
+          "unit_kg": 5.8,
+          "price_text": "42,000원",
+          "per_100g": 724,
+          "per_100g_text": "724원",
+          "date": "12/16",
+          "note": "kg당 7,241원 · 거래 적음"
+        }
+      ],
+      "price_extra": "그린 10kg 하 21,338원 / 골드 국산 10kg 특 21,000~22,000원 · 5kg 특 11,000~14,000원 (12/25)",
+      "trend": "그린키위 30일 평균 35,895원, 12/25 41,375원(평균보다 15.3% 높음). 시세봄 기준 12/25 서울가락 그린 10kg 32,986원(43건).",
+      "sources": "오늘가락 · 시세봄 · garakprice.kr · 값지기"
+    },
+    {
+      "id": "banana",
+      "no": 10,
+      "emoji": "🍌",
+      "name": "바나나",
+      "badge": "수입 · 연중",
+      "status": "12/26 새벽 급등 · 당일 시세 확인",
+      "status_type": "imported",
+      "spec": "13kg 상자 · 상",
+      "price_text": "13kg 상 31,500원",
+      "amount": "31,500원",
+      "per_100g_text": "242원",
+      "per_100g_value": 242,
+      "per_piece": "1개 350~450원",
+      "memo": "12/26 +40.7% 급등 · 30일 평균 20,200원",
+      "date": "12/26",
+      "delta": {
+        "dir": "up",
+        "label": "▲ 40.7%"
+      },
+      "search_kw": "바나나",
+      "domaesise_ok": true,
+      "price_rows": [
+        {
+          "spec": "바나나(수입) · 13kg",
+          "grade": "특",
+          "price": 32000,
+          "unit_kg": 13,
+          "price_text": "32,000원",
+          "per_100g": 246,
+          "per_100g_text": "246원",
+          "date": "12/26",
+          "note": "당일 최상급"
+        },
+        {
+          "spec": "바나나(수입) · 13kg",
+          "grade": "상",
+          "price": 31500,
+          "unit_kg": 13,
+          "price_text": "31,500원",
+          "per_100g": 242,
+          "per_100g_text": "242원",
+          "date": "12/26",
+          "note": "전일 22,392원 대비 +40.7%"
+        },
+        {
+          "spec": "바나나(수입) · 13kg",
+          "grade": "보통",
+          "price": 24415,
+          "unit_kg": 13,
+          "price_text": "24,415원",
+          "per_100g": 188,
+          "per_100g_text": "188원",
+          "date": "12/26",
+          "note": "가공·스무디용"
+        },
+        {
+          "spec": "바나나(수입) · 13kg",
+          "grade": "상",
+          "price": 21693,
+          "unit_kg": 13,
+          "price_text": "21,693원",
+          "per_100g": 167,
+          "per_100g_text": "167원",
+          "date": "12/24",
+          "note": "30일 평균 20,200원"
+        },
+        {
+          "spec": "바나나(수입) · 7kg",
+          "grade": "상",
+          "price": 6000,
+          "unit_kg": 7,
+          "price_text": "6,000원",
+          "per_100g": 86,
+          "per_100g_text": "86원",
+          "date": "12/26",
+          "note": "소량용 7kg 상자"
+        }
+      ],
+      "price_extra": "13kg 하 23,000원 / 7kg 특 8,769원 (12/26) / 12/24 가락 13kg 대표 18,513원(kg당 1,422원)",
+      "trend": "12/26 새벽 경매에서 13kg 상 31,500원으로 전일(22,392원)보다 40.7% 급등 — 30일 최고. 30일 최저는 17,101원(11/28). 발주 전 최신 시세 재확인.",
+      "sources": "오늘가락 · 값지기 · The Ag Digest(agrimetric)"
+    },
+    {
+      "id": "apple",
+      "no": 11,
+      "emoji": "🍎",
+      "name": "사과 · 청사과",
+      "badge": "국산 · 가을 수확·겨울 저장",
+      "status": "겨울 제철 · 저장 물량 풍부",
+      "status_type": "in",
+      "spec": "사과 10kg 상 / 부사 10kg 상",
+      "price_text": "사과 10kg 상 45,554원 · 부사 상 56,270원",
+      "amount": "45,554 / 56,270원",
+      "per_100g_text": "456 / 563원",
+      "per_100g_value": 456,
+      "per_piece": "1개 1,300 / 1,600원",
+      "memo": "청사과는 홍옥·미시마로 대체",
+      "date": "12/25",
+      "delta": {
+        "dir": "down",
+        "label": "▼ 14.9%"
+      },
+      "search_kw": "사과",
+      "domaesise_ok": true,
+      "price_rows": [
+        {
+          "spec": "사과 · 10kg",
+          "grade": "특",
+          "price": 89570,
+          "unit_kg": 10,
+          "price_text": "89,570원",
+          "per_100g": 896,
+          "per_100g_text": "896원",
+          "date": "12/25",
+          "note": "대과 · 선물용"
+        },
+        {
+          "spec": "사과 · 10kg",
+          "grade": "상",
+          "price": 45554,
+          "unit_kg": 10,
+          "price_text": "45,554원",
+          "per_100g": 456,
+          "per_100g_text": "456원",
+          "date": "12/25",
+          "note": "파이·타르트·생과 기본"
+        },
+        {
+          "spec": "사과 · 10kg",
+          "grade": "보통",
+          "price": 28018,
+          "unit_kg": 10,
+          "price_text": "28,018원",
+          "per_100g": 280,
+          "per_100g_text": "280원",
+          "date": "12/25",
+          "note": "조리·컴포트용 가성비"
+        },
+        {
+          "spec": "부사 · 10kg",
+          "grade": "상",
+          "price": 56270,
+          "unit_kg": 10,
+          "price_text": "56,270원",
+          "per_100g": 563,
+          "per_100g_text": "563원",
+          "date": "12/25",
+          "note": "단맛·식감 좋음(특 97,041원)"
+        },
+        {
+          "spec": "홍옥 · 10kg",
+          "grade": "상",
+          "price": 52702,
+          "unit_kg": 10,
+          "price_text": "52,702원",
+          "per_100g": 527,
+          "per_100g_text": "527원",
+          "date": "12/25",
+          "note": "산미 강한 품종 — 청사과 대체"
+        }
+      ],
+      "price_extra": "미시마 10kg 상 43,261원 / 감홍 10kg 상 52,250원 / 시나노스위트 10kg 상 20,489원 / 아오리(여름 풋사과) 10kg 상 34,753원 / 사과 10kg 하 17,908원 (12/25)",
+      "trend": "30일 평균(사과 상) 53,501원 · 최저 43,788원(12/11) · 최고 91,161원(12/19) → 12/25는 평균보다 14.9% 낮음. 부사 상 12/23 63,693원 → 12/25 56,270원.",
+      "sources": "오늘가락 · garakprice.com · garakprice.kr"
+    },
+    {
+      "id": "cherry",
+      "no": 12,
+      "emoji": "🍒",
+      "name": "체리",
+      "badge": "수입 · 12월 겨울 비수기",
+      "status": "수입 칠레산 · 고가",
+      "status_type": "imported",
+      "spec": "수입 5kg 상자 · 상",
+      "price_text": "체리(수입) 5kg 상 101,634원",
+      "amount": "101,634원",
+      "per_100g_text": "2,033원",
+      "per_100g_value": 2033,
+      "per_piece": "1알 약 200원",
+      "memo": "칠레산 · 겨울 비수기",
+      "date": "12/26",
+      "delta": {
+        "dir": "down",
+        "label": "▼ 3.5%"
+      },
+      "search_kw": "체리",
+      "domaesise_ok": true,
+      "price_rows": [
+        {
+          "spec": "체리(수입) · 5kg",
+          "grade": "특",
+          "price": 108824,
+          "unit_kg": 5,
+          "price_text": "108,824원",
+          "per_100g": 2176,
+          "per_100g_text": "2,176원",
+          "date": "12/26",
+          "note": "대과"
+        },
+        {
+          "spec": "체리(수입) · 5kg",
+          "grade": "상",
+          "price": 101634,
+          "unit_kg": 5,
+          "price_text": "101,634원",
+          "per_100g": 2033,
+          "per_100g_text": "2,033원",
+          "date": "12/26",
+          "note": "케이크 데코 기본"
+        },
+        {
+          "spec": "체리(수입) · 5kg",
+          "grade": "보통",
+          "price": 91131,
+          "unit_kg": 5,
+          "price_text": "91,131원",
+          "per_100g": 1823,
+          "per_100g_text": "1,823원",
+          "date": "12/26",
+          "note": "가공·잼용"
+        },
+        {
+          "spec": "체리(수입) · 2.5kg",
+          "grade": "대표",
+          "price": 46500,
+          "unit_kg": 2.5,
+          "price_text": "46,500원",
+          "per_100g": 1860,
+          "per_100g_text": "1,860원",
+          "date": "12/24",
+          "note": "가락 · kg당 18,600원"
+        },
+        {
+          "spec": "체리(수입) · 5kg",
+          "grade": "하",
+          "price": 73503,
+          "unit_kg": 5,
+          "price_text": "73,503원",
+          "per_100g": 1470,
+          "per_100g_text": "1,470원",
+          "date": "12/26",
+          "note": "터짐·멍 있는 것 · 조리용"
+        }
+      ],
+      "price_extra": "12/22 5kg 92,894원 · 12/15 100,034원 / 작년 12월 중앙값 104,000원",
+      "trend": "30일 평균 105,345원 · 최저 100,591원(12/11) · 최고 121,037원(11/28) → 12/26은 평균보다 3.5% 낮음. 12/24 가락 kg당 평균 15,392원.",
+      "sources": "오늘가락 · 값지기 · 시세봄"
+    },
+    {
+      "id": "fig",
+      "no": 13,
+      "emoji": "🫒",
+      "name": "무화과",
+      "badge": "국산 · 7~11월 제철 (12월 비수기)",
+      "status": "12월 거래 거의 없음 · 비수기",
+      "status_type": "off",
+      "spec": "국산 1kg · 상 (11/25)",
+      "price_text": "11월 말 1kg 상 8,116원 (마지막 시세)",
+      "amount": "8,116원",
+      "per_100g_text": "812원",
+      "per_100g_value": 812,
+      "per_piece": "1개 약 370~580원",
+      "memo": "12월 거래 없음 · 제철 9월 12,724원",
+      "date": "11/25",
+      "delta": {
+        "dir": "off",
+        "label": "비수기"
+      },
+      "search_kw": "무화과",
+      "domaesise_ok": true,
+      "price_rows": [
+        {
+          "spec": "무화과(국산) · 1kg",
+          "grade": "특",
+          "price": 8500,
+          "unit_kg": 1,
+          "price_text": "8,500원",
+          "per_100g": 850,
+          "per_100g_text": "850원",
+          "date": "11/25",
+          "note": "12월 거래 없음 — 마지막 시세"
+        },
+        {
+          "spec": "무화과(국산) · 1kg",
+          "grade": "상",
+          "price": 8116,
+          "unit_kg": 1,
+          "price_text": "8,116원",
+          "per_100g": 812,
+          "per_100g_text": "812원",
+          "date": "11/25",
+          "note": "11월 말"
+        },
+        {
+          "spec": "무화과(국산) · 1kg",
+          "grade": "중",
+          "price": 5453,
+          "unit_kg": 1,
+          "price_text": "5,453원",
+          "per_100g": 545,
+          "per_100g_text": "545원",
+          "date": "11/25",
+          "note": "가공용"
+        },
+        {
+          "spec": "무화과(국산) · 1kg",
+          "grade": "상",
+          "price": 9566,
+          "unit_kg": 1,
+          "price_text": "9,566원",
+          "per_100g": 957,
+          "per_100g_text": "957원",
+          "date": "10/31",
+          "note": "제철 10월 말"
+        },
+        {
+          "spec": "무화과(국산) · 1kg",
+          "grade": "상",
+          "price": 15831,
+          "unit_kg": 1,
+          "price_text": "15,831원",
+          "per_100g": 1583,
+          "per_100g_text": "1,583원",
+          "date": "09/30",
+          "note": "제철 9월 말"
+        }
+      ],
+      "price_extra": "2026년 1kg 상 월평균: 9월 12,724원 · 10월 10,499원 · 8월 10,018원 · 11월 5,967원(전국) / 2026년 연간 kg당 평균 7,186원(3,580톤)",
+      "trend": "제철 9월 말 15,831원 → 10월 말 9,566원 → 11월 말 8,116원. 12월은 전국 거래 2.25톤으로 사실상 비수기(가락 최근 한 달 거래 없음).",
+      "sources": "garakprice.com · 오늘가락 · 칼로리딱찾기 · 시세봄"
+    },
+    {
+      "id": "peach",
+      "no": 14,
+      "emoji": "🍑",
+      "name": "복숭아 (황도·백도)",
+      "badge": "국산 · 6~9월 제철 (12월 비수기)",
+      "status": "12월 거래 없음 · 제철 시세 기준",
+      "status_type": "off",
+      "spec": "황도 4kg 상 / 백도 4kg 상",
+      "price_text": "황도 4kg 상 26,604원 · 백도 4kg 상 35,500원",
+      "amount": "26,604 / 35,500원",
+      "per_100g_text": "665 / 888원",
+      "per_100g_value": 665,
+      "per_piece": "1개 1,480 / 1,970원",
+      "memo": "12월 거래 없음 · 제철 7~9월",
+      "date": "마지막 시세",
+      "delta": {
+        "dir": "off",
+        "label": "비수기"
+      },
+      "search_kw": "복숭아",
+      "domaesise_ok": true,
+      "price_rows": [
+        {
+          "spec": "황도 · 4kg",
+          "grade": "특",
+          "price": 29000,
+          "unit_kg": 4,
+          "price_text": "29,000원",
+          "per_100g": 725,
+          "per_100g_text": "725원",
+          "date": "마지막 시세",
+          "note": "여름 시세 이월"
+        },
+        {
+          "spec": "황도 · 4kg",
+          "grade": "상",
+          "price": 26604,
+          "unit_kg": 4,
+          "price_text": "26,604원",
+          "per_100g": 665,
+          "per_100g_text": "665원",
+          "date": "마지막 시세",
+          "note": "필링·타르트·통조림용"
+        },
+        {
+          "spec": "백도 · 4kg",
+          "grade": "특",
+          "price": 41000,
+          "unit_kg": 4,
+          "price_text": "41,000원",
+          "per_100g": 1025,
+          "per_100g_text": "1,025원",
+          "date": "마지막 시세",
+          "note": "생과·데코용"
+        },
+        {
+          "spec": "백도 · 4kg",
+          "grade": "상",
+          "price": 35500,
+          "unit_kg": 4,
+          "price_text": "35,500원",
+          "per_100g": 888,
+          "per_100g_text": "888원",
+          "date": "마지막 시세",
+          "note": "생과·데코용 기본"
+        },
+        {
+          "spec": "백도 · 4kg",
+          "grade": "상",
+          "price": 24507,
+          "unit_kg": 4,
+          "price_text": "24,507원",
+          "per_100g": 613,
+          "per_100g_text": "613원",
+          "date": "09/30",
+          "note": "제철 9월 가락 평균"
+        }
+      ],
+      "price_extra": "황도 10kg 상 35,458원 / 백도 10kg 상 48,500원 / 유명백도 4kg 상 19,275원 / 황도 4kg 보통 20,779원·하 12,148원 / 원백도 4kg 상 18,500원(8/31)",
+      "trend": "제철(백도 4kg 상) 2026년 9월 평균 24,507원 · 8월 22,773원 · 7월 20,851원 · 6월 15,557원. 9월 7일 백도 4kg 상 22,075원·황도 22,629원(한국농어민신문). 10~5월 가락시장 거래 없음.",
+      "sources": "오늘가락 · garakprice.com · 칼로리딱찾기 · 한국농어민신문"
+    }
+  ]
+}
