@@ -12686,12 +12686,13 @@ DB.push({
         pillThumbsHTML(prev) +
         '<span class="pillCnt">' + items.length + '개</span></button></li>';
     }).join('');
+    var extra = '';
     $('#toc').innerHTML = '<div class="pillToc">' +
       pillHeadHTML({
         title: CATNAME[cat] || '목차', accent: '목차',
         label: groups.length + '분류 · ' + list.length + '개 항목',
         sub: '분류를 누르면 사진 카드와 상세가 열립니다.'
-      }) + pillBandHTML(rows) + '</div>';
+      }, extra) + pillBandHTML(rows) + '</div>';
   }
   function countCatMg(cat, mg) {
     var n = 0;
